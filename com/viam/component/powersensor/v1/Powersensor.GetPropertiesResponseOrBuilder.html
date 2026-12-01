@@ -121,6 +121,12 @@ extends com.google.protobuf.MessageLiteOrBuilder</span></div>
 <div class="block">
  Whether the power sensor supports GetBatteryPercent</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getIsChargingSupported()" class="member-name-link">getIsChargingSupported</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">
+ Whether GetBatteryPercent reports a meaningful is_charging</div>
+</div>
 </div>
 </div>
 </div>
@@ -150,6 +156,21 @@ extends com.google.protobuf.MessageLiteOrBuilder</span></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The isBatteryPercentSupported.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getIsChargingSupported()">
+<h3>getIsChargingSupported</h3>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">getIsChargingSupported</span>()</div>
+<div class="block"><pre>
+ Whether GetBatteryPercent reports a meaningful is_charging
+ </pre>
+
+ <code>bool is_charging_supported = 2 [json_name = "isChargingSupported"];</code></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The isChargingSupported.</dd>
 </dl>
 </section>
 </li>

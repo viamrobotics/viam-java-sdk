@@ -115,9 +115,15 @@ extends com.google.protobuf.MessageLiteOrBuilder</span></div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPercent()" class="member-name-link">getPercent</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getIsCharging()" class="member-name-link">getIsCharging</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">
+ Whether the battery is charging.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPercent()" class="member-name-link">getPercent</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">
  Remaining battery charge, from 0 to 100</div>
 </div>
@@ -150,6 +156,21 @@ extends com.google.protobuf.MessageLiteOrBuilder</span></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The percent.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getIsCharging()">
+<h3>getIsCharging</h3>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">getIsCharging</span>()</div>
+<div class="block"><pre>
+ Whether the battery is charging. Only meaningful when GetProperties reports is_charging_supported.
+ </pre>
+
+ <code>bool is_charging = 2 [json_name = "isCharging"];</code></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The isCharging.</dd>
 </dl>
 </section>
 </li>

@@ -135,17 +135,35 @@ implements <a href="Powersensor.GetPropertiesResponseOrBuilder.html" title="inte
 <div class="block">
  Whether the power sensor supports GetBatteryPercent</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIsBatteryPercentSupported()" class="member-name-link">getIsBatteryPercentSupported</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetPropertiesResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetPropertiesResponse.Builder</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearIsChargingSupported()" class="member-name-link">clearIsChargingSupported</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
+ Whether GetBatteryPercent reports a meaningful is_charging</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIsBatteryPercentSupported()" class="member-name-link">getIsBatteryPercentSupported</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
  Whether the power sensor supports GetBatteryPercent</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIsChargingSupported()" class="member-name-link">getIsChargingSupported</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Whether GetBatteryPercent reports a meaningful is_charging</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetPropertiesResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetPropertiesResponse.Builder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setIsBatteryPercentSupported(boolean)" class="member-name-link">setIsBatteryPercentSupported</a><wbr>(boolean&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Whether the power sensor supports GetBatteryPercent</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetPropertiesResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetPropertiesResponse.Builder</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setIsChargingSupported(boolean)" class="member-name-link">setIsChargingSupported</a><wbr>(boolean&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Whether GetBatteryPercent reports a meaningful is_charging</div>
 </div>
 </div>
 </div>
@@ -216,6 +234,55 @@ implements <a href="Powersensor.GetPropertiesResponseOrBuilder.html" title="inte
  </pre>
 
  <code>bool is_battery_percent_supported = 1 [json_name = "isBatteryPercentSupported"];</code></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This builder for chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getIsChargingSupported()">
+<h3>getIsChargingSupported</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">getIsChargingSupported</span>()</div>
+<div class="block"><pre>
+ Whether GetBatteryPercent reports a meaningful is_charging
+ </pre>
+
+ <code>bool is_charging_supported = 2 [json_name = "isChargingSupported"];</code></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="Powersensor.GetPropertiesResponseOrBuilder.html#getIsChargingSupported()">getIsChargingSupported</a></code>&nbsp;in interface&nbsp;<code><a href="Powersensor.GetPropertiesResponseOrBuilder.html" title="interface in com.viam.component.powersensor.v1">Powersensor.GetPropertiesResponseOrBuilder</a></code></dd>
+<dt>Returns:</dt>
+<dd>The isChargingSupported.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="setIsChargingSupported(boolean)">
+<h3>setIsChargingSupported</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Powersensor.GetPropertiesResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetPropertiesResponse.Builder</a></span>&nbsp;<span class="element-name">setIsChargingSupported</span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block"><pre>
+ Whether GetBatteryPercent reports a meaningful is_charging
+ </pre>
+
+ <code>bool is_charging_supported = 2 [json_name = "isChargingSupported"];</code></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The isChargingSupported to set.</dd>
+<dt>Returns:</dt>
+<dd>This builder for chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="clearIsChargingSupported()">
+<h3>clearIsChargingSupported</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Powersensor.GetPropertiesResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetPropertiesResponse.Builder</a></span>&nbsp;<span class="element-name">clearIsChargingSupported</span>()</div>
+<div class="block"><pre>
+ Whether GetBatteryPercent reports a meaningful is_charging
+ </pre>
+
+ <code>bool is_charging_supported = 2 [json_name = "isChargingSupported"];</code></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This builder for chaining.</dd>

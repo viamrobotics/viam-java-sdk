@@ -130,10 +130,22 @@ implements <a href="Powersensor.GetBatteryPercentResponseOrBuilder.html" title="
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetBatteryPercentResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponse.Builder</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearPercent()" class="member-name-link">clearPercent</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearIsCharging()" class="member-name-link">clearIsCharging</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
+ Whether the battery is charging.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetBatteryPercentResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponse.Builder</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearPercent()" class="member-name-link">clearPercent</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
  Remaining battery charge, from 0 to 100</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIsCharging()" class="member-name-link">getIsCharging</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Whether the battery is charging.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPercent()" class="member-name-link">getPercent</a>()</code></div>
@@ -142,8 +154,14 @@ implements <a href="Powersensor.GetBatteryPercentResponseOrBuilder.html" title="
  Remaining battery charge, from 0 to 100</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetBatteryPercentResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponse.Builder</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPercent(double)" class="member-name-link">setPercent</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setIsCharging(boolean)" class="member-name-link">setIsCharging</a><wbr>(boolean&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Whether the battery is charging.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Powersensor.GetBatteryPercentResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponse.Builder</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPercent(double)" class="member-name-link">setPercent</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Remaining battery charge, from 0 to 100</div>
 </div>
@@ -216,6 +234,55 @@ implements <a href="Powersensor.GetBatteryPercentResponseOrBuilder.html" title="
  </pre>
 
  <code>double percent = 1 [json_name = "percent"];</code></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>This builder for chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getIsCharging()">
+<h3>getIsCharging</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">getIsCharging</span>()</div>
+<div class="block"><pre>
+ Whether the battery is charging. Only meaningful when GetProperties reports is_charging_supported.
+ </pre>
+
+ <code>bool is_charging = 2 [json_name = "isCharging"];</code></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="Powersensor.GetBatteryPercentResponseOrBuilder.html#getIsCharging()">getIsCharging</a></code>&nbsp;in interface&nbsp;<code><a href="Powersensor.GetBatteryPercentResponseOrBuilder.html" title="interface in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponseOrBuilder</a></code></dd>
+<dt>Returns:</dt>
+<dd>The isCharging.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="setIsCharging(boolean)">
+<h3>setIsCharging</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Powersensor.GetBatteryPercentResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponse.Builder</a></span>&nbsp;<span class="element-name">setIsCharging</span><wbr><span class="parameters">(boolean&nbsp;value)</span></div>
+<div class="block"><pre>
+ Whether the battery is charging. Only meaningful when GetProperties reports is_charging_supported.
+ </pre>
+
+ <code>bool is_charging = 2 [json_name = "isCharging"];</code></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The isCharging to set.</dd>
+<dt>Returns:</dt>
+<dd>This builder for chaining.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="clearIsCharging()">
+<h3>clearIsCharging</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Powersensor.GetBatteryPercentResponse.Builder.html" title="class in com.viam.component.powersensor.v1">Powersensor.GetBatteryPercentResponse.Builder</a></span>&nbsp;<span class="element-name">clearIsCharging</span>()</div>
+<div class="block"><pre>
+ Whether the battery is charging. Only meaningful when GetProperties reports is_charging_supported.
+ </pre>
+
+ <code>bool is_charging = 2 [json_name = "isCharging"];</code></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>This builder for chaining.</dd>

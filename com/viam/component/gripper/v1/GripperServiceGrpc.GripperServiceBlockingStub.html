@@ -155,6 +155,19 @@ loadScripts(document, 'script');</script>
 <div class="block">
  GetKinematics returns the kinematics file for the component</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Gripper.GetPercentOpenResponse.html" title="class in com.viam.component.gripper.v1">Gripper.GetPercentOpenResponse</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPercentOpen(com.viam.component.gripper.v1.Gripper.GetPercentOpenRequest)" class="member-name-link">getPercentOpen</a><wbr>(<a href="Gripper.GetPercentOpenRequest.html" title="class in com.viam.component.gripper.v1">Gripper.GetPercentOpenRequest</a>&nbsp;request)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ GetPercentOpen returns the measured opening of the gripper on the same 0.0 (closed) to
+ 1.0 (open) scale as SetPercentOpen.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Gripper.GetPropertiesResponse.html" title="class in com.viam.component.gripper.v1">Gripper.GetPropertiesResponse</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getProperties(com.viam.component.gripper.v1.Gripper.GetPropertiesRequest)" class="member-name-link">getProperties</a><wbr>(<a href="Gripper.GetPropertiesRequest.html" title="class in com.viam.component.gripper.v1">Gripper.GetPropertiesRequest</a>&nbsp;request)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ GetProperties returns the capabilities of the gripper.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../common/v1/Common.GetStatusResponse.html" title="class in com.viam.common.v1">Common.GetStatusResponse</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStatus(com.viam.common.v1.Common.GetStatusRequest)" class="member-name-link">getStatus</a><wbr>(<a href="../../../common/v1/Common.GetStatusRequest.html" title="class in com.viam.common.v1">Common.GetStatusRequest</a>&nbsp;request)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -191,9 +204,16 @@ loadScripts(document, 'script');</script>
 <div class="block">
  Open opens a gripper of the underlying robot.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Gripper.StopResponse.html" title="class in com.viam.component.gripper.v1">Gripper.StopResponse</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stop(com.viam.component.gripper.v1.Gripper.StopRequest)" class="member-name-link">stop</a><wbr>(<a href="Gripper.StopRequest.html" title="class in com.viam.component.gripper.v1">Gripper.StopRequest</a>&nbsp;request)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Gripper.SetPercentOpenResponse.html" title="class in com.viam.component.gripper.v1">Gripper.SetPercentOpenResponse</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPercentOpen(com.viam.component.gripper.v1.Gripper.SetPercentOpenRequest)" class="member-name-link">setPercentOpen</a><wbr>(<a href="Gripper.SetPercentOpenRequest.html" title="class in com.viam.component.gripper.v1">Gripper.SetPercentOpenRequest</a>&nbsp;request)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ SetPercentOpen moves the gripper to a normalized opening, where 0.0 is fully closed (where
+ Grab moves to) and 1.0 is fully open (where Open moves to).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Gripper.StopResponse.html" title="class in com.viam.component.gripper.v1">Gripper.StopResponse</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stop(com.viam.component.gripper.v1.Gripper.StopRequest)" class="member-name-link">stop</a><wbr>(<a href="Gripper.StopRequest.html" title="class in com.viam.component.gripper.v1">Gripper.StopRequest</a>&nbsp;request)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Stop stops a robot's gripper</div>
 </div>
@@ -291,6 +311,44 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Gripper.GoToInputsResponse.html" title="class in com.viam.component.gripper.v1">Gripper.GoToInputsResponse</a></span>&nbsp;<span class="element-name">goToInputs</span><wbr><span class="parameters">(<a href="Gripper.GoToInputsRequest.html" title="class in com.viam.component.gripper.v1">Gripper.GoToInputsRequest</a>&nbsp;request)</span></div>
 <div class="block"><pre>
  GoToInputs moves the gripper to the given input values.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="setPercentOpen(com.viam.component.gripper.v1.Gripper.SetPercentOpenRequest)">
+<h3>setPercentOpen</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Gripper.SetPercentOpenResponse.html" title="class in com.viam.component.gripper.v1">Gripper.SetPercentOpenResponse</a></span>&nbsp;<span class="element-name">setPercentOpen</span><wbr><span class="parameters">(<a href="Gripper.SetPercentOpenRequest.html" title="class in com.viam.component.gripper.v1">Gripper.SetPercentOpenRequest</a>&nbsp;request)</span></div>
+<div class="block"><pre>
+ SetPercentOpen moves the gripper to a normalized opening, where 0.0 is fully closed (where
+ Grab moves to) and 1.0 is fully open (where Open moves to). The gripper maps the value
+ linearly onto its range of motion and owns any inversion of its hardware scale.
+ A percent_open that is NaN or outside 0.0-1.0 returns InvalidArgument.
+ This call blocks until the move completes or is stopped, like Open and Grab. Stop cancels it.
+ If the gripper does not support percent open (GetProperties reports
+ percent_open_supported = false or is Unimplemented, or SetPercentOpen is Unimplemented),
+ the server falls back to Grab for a percent_open below 0.5 and Open for 0.5 and above.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPercentOpen(com.viam.component.gripper.v1.Gripper.GetPercentOpenRequest)">
+<h3>getPercentOpen</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Gripper.GetPercentOpenResponse.html" title="class in com.viam.component.gripper.v1">Gripper.GetPercentOpenResponse</a></span>&nbsp;<span class="element-name">getPercentOpen</span><wbr><span class="parameters">(<a href="Gripper.GetPercentOpenRequest.html" title="class in com.viam.component.gripper.v1">Gripper.GetPercentOpenRequest</a>&nbsp;request)</span></div>
+<div class="block"><pre>
+ GetPercentOpen returns the measured opening of the gripper on the same 0.0 (closed) to
+ 1.0 (open) scale as SetPercentOpen. Returns Unimplemented if the gripper does not support
+ percent open; there is no fallback.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getProperties(com.viam.component.gripper.v1.Gripper.GetPropertiesRequest)">
+<h3>getProperties</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Gripper.GetPropertiesResponse.html" title="class in com.viam.component.gripper.v1">Gripper.GetPropertiesResponse</a></span>&nbsp;<span class="element-name">getProperties</span><wbr><span class="parameters">(<a href="Gripper.GetPropertiesRequest.html" title="class in com.viam.component.gripper.v1">Gripper.GetPropertiesRequest</a>&nbsp;request)</span></div>
+<div class="block"><pre>
+ GetProperties returns the capabilities of the gripper.
+ A gripper that returns Unimplemented for GetProperties is treated as having
+ percent_open_supported = false.
  </pre></div>
 </section>
 </li>

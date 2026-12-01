@@ -159,17 +159,20 @@ implements <a href="Common.GeometryOrBuilder.html" title="interface in com.viam.
 <div class="col-second even-row-color"><code><a href="#CENTER_FIELD_NUMBER" class="member-name-link">CENTER_FIELD_NUMBER</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#LABEL_FIELD_NUMBER" class="member-name-link">LABEL_FIELD_NUMBER</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#CYLINDER_FIELD_NUMBER" class="member-name-link">CYLINDER_FIELD_NUMBER</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#MESH_FIELD_NUMBER" class="member-name-link">MESH_FIELD_NUMBER</a></code></div>
+<div class="col-second even-row-color"><code><a href="#LABEL_FIELD_NUMBER" class="member-name-link">LABEL_FIELD_NUMBER</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#POINTCLOUD_FIELD_NUMBER" class="member-name-link">POINTCLOUD_FIELD_NUMBER</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#MESH_FIELD_NUMBER" class="member-name-link">MESH_FIELD_NUMBER</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#SPHERE_FIELD_NUMBER" class="member-name-link">SPHERE_FIELD_NUMBER</a></code></div>
+<div class="col-second even-row-color"><code><a href="#POINTCLOUD_FIELD_NUMBER" class="member-name-link">POINTCLOUD_FIELD_NUMBER</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#SPHERE_FIELD_NUMBER" class="member-name-link">SPHERE_FIELD_NUMBER</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.google.protobuf.GeneratedMessageLite">Fields inherited from class&nbsp;com.google.protobuf.GeneratedMessageLite</h3>
@@ -211,54 +214,64 @@ implements <a href="Common.GeometryOrBuilder.html" title="interface in com.viam.
 <div class="block">
  Pose of a geometries center point</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Common.Geometry.html" title="class in com.viam.common.v1">Common.Geometry</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getDefaultInstance()" class="member-name-link">getDefaultInstance</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Geometry.GeometryTypeCase.html" title="enum class in com.viam.common.v1">Common.Geometry.GeometryTypeCase</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGeometryTypeCase()" class="member-name-link">getGeometryTypeCase</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLabel()" class="member-name-link">getLabel</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Cylinder.html" title="class in com.viam.common.v1">Common.Cylinder</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCylinder()" class="member-name-link">getCylinder</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">
- Label of the geometry.</div>
+<div class="block"><code>.viam.common.v1.Cylinder cylinder = 8 [json_name = "cylinder"];</code></div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.google.protobuf.ByteString</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLabelBytes()" class="member-name-link">getLabelBytes</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Common.Geometry.html" title="class in com.viam.common.v1">Common.Geometry</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getDefaultInstance()" class="member-name-link">getDefaultInstance</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Geometry.GeometryTypeCase.html" title="enum class in com.viam.common.v1">Common.Geometry.GeometryTypeCase</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGeometryTypeCase()" class="member-name-link">getGeometryTypeCase</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLabel()" class="member-name-link">getLabel</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Label of the geometry.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Mesh.html" title="class in com.viam.common.v1">Common.Mesh</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMesh()" class="member-name-link">getMesh</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.google.protobuf.ByteString</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLabelBytes()" class="member-name-link">getLabelBytes</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Label of the geometry.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Mesh.html" title="class in com.viam.common.v1">Common.Mesh</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMesh()" class="member-name-link">getMesh</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>.viam.common.v1.Mesh mesh = 6 [json_name = "mesh"];</code></div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.PointCloud.html" title="class in com.viam.common.v1">Common.PointCloud</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPointcloud()" class="member-name-link">getPointcloud</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.PointCloud.html" title="class in com.viam.common.v1">Common.PointCloud</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPointcloud()" class="member-name-link">getPointcloud</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>.viam.common.v1.PointCloud pointcloud = 7 [json_name = "pointcloud"];</code></div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Sphere.html" title="class in com.viam.common.v1">Common.Sphere</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSphere()" class="member-name-link">getSphere</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Common.Sphere.html" title="class in com.viam.common.v1">Common.Sphere</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSphere()" class="member-name-link">getSphere</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>.viam.common.v1.Sphere sphere = 2 [json_name = "sphere"];</code></div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasBox()" class="member-name-link">hasBox</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasBox()" class="member-name-link">hasBox</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>.viam.common.v1.RectangularPrism box = 3 [json_name = "box"];</code></div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasCapsule()" class="member-name-link">hasCapsule</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasCapsule()" class="member-name-link">hasCapsule</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>.viam.common.v1.Capsule capsule = 5 [json_name = "capsule"];</code></div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasCenter()" class="member-name-link">hasCenter</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasCenter()" class="member-name-link">hasCenter</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Pose of a geometries center point</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasCylinder()" class="member-name-link">hasCylinder</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block"><code>.viam.common.v1.Cylinder cylinder = 8 [json_name = "cylinder"];</code></div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasMesh()" class="member-name-link">hasMesh</a>()</code></div>
@@ -431,6 +444,20 @@ implements <a href="Common.GeometryOrBuilder.html" title="interface in com.viam.
 <dd>
 <ul class="tag-list">
 <li><a href="../../../../constant-values.html#com.viam.common.v1.Common.Geometry.POINTCLOUD_FIELD_NUMBER">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="CYLINDER_FIELD_NUMBER">
+<h3>CYLINDER_FIELD_NUMBER</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">CYLINDER_FIELD_NUMBER</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../constant-values.html#com.viam.common.v1.Common.Geometry.CYLINDER_FIELD_NUMBER">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -629,6 +656,32 @@ implements <a href="Common.GeometryOrBuilder.html" title="interface in com.viam.
 <dd><code><a href="Common.GeometryOrBuilder.html#getPointcloud()">getPointcloud</a></code>&nbsp;in interface&nbsp;<code><a href="Common.GeometryOrBuilder.html" title="interface in com.viam.common.v1">Common.GeometryOrBuilder</a></code></dd>
 <dt>Returns:</dt>
 <dd>The pointcloud.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasCylinder()">
+<h3>hasCylinder</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasCylinder</span>()</div>
+<div class="block"><code>.viam.common.v1.Cylinder cylinder = 8 [json_name = "cylinder"];</code></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="Common.GeometryOrBuilder.html#hasCylinder()">hasCylinder</a></code>&nbsp;in interface&nbsp;<code><a href="Common.GeometryOrBuilder.html" title="interface in com.viam.common.v1">Common.GeometryOrBuilder</a></code></dd>
+<dt>Returns:</dt>
+<dd>Whether the cylinder field is set.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getCylinder()">
+<h3>getCylinder</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Common.Cylinder.html" title="class in com.viam.common.v1">Common.Cylinder</a></span>&nbsp;<span class="element-name">getCylinder</span>()</div>
+<div class="block"><code>.viam.common.v1.Cylinder cylinder = 8 [json_name = "cylinder"];</code></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="Common.GeometryOrBuilder.html#getCylinder()">getCylinder</a></code>&nbsp;in interface&nbsp;<code><a href="Common.GeometryOrBuilder.html" title="interface in com.viam.common.v1">Common.GeometryOrBuilder</a></code></dd>
+<dt>Returns:</dt>
+<dd>The cylinder.</dd>
 </dl>
 </section>
 </li>
