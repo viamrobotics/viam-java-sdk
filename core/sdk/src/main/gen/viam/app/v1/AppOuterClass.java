@@ -26852,7 +26852,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The secret.
      */
     @java.lang.Deprecated java.lang.String getSecret();
@@ -26863,7 +26863,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The bytes for secret.
      */
     @java.lang.Deprecated com.google.protobuf.ByteString
@@ -26937,7 +26937,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The secret.
      */
     @java.lang.Override
@@ -26951,7 +26951,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The bytes for secret.
      */
     @java.lang.Override
@@ -27313,7 +27313,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @return The secret.
        */
       @java.lang.Override
@@ -27327,7 +27327,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @return The bytes for secret.
        */
       @java.lang.Override
@@ -27342,7 +27342,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @param value The secret to set.
        * @return This builder for chaining.
        */
@@ -27359,7 +27359,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSecret() {
@@ -27374,7 +27374,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @param value The bytes for secret to set.
        * @return This builder for chaining.
        */
@@ -44034,7 +44034,7 @@ public final class AppOuterClass {
      *
      * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
      * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-     *     See app/v1/app.proto;l=922
+     *     See app/v1/app.proto;l=949
      * @return The errorsOnly.
      */
     @java.lang.Deprecated boolean getErrorsOnly();
@@ -44321,7 +44321,7 @@ public final class AppOuterClass {
      *
      * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
      * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-     *     See app/v1/app.proto;l=922
+     *     See app/v1/app.proto;l=949
      * @return The errorsOnly.
      */
     @java.lang.Override
@@ -45153,7 +45153,7 @@ public final class AppOuterClass {
        *
        * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
        * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-       *     See app/v1/app.proto;l=922
+       *     See app/v1/app.proto;l=949
        * @return The errorsOnly.
        */
       @java.lang.Override
@@ -45167,7 +45167,7 @@ public final class AppOuterClass {
        *
        * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
        * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-       *     See app/v1/app.proto;l=922
+       *     See app/v1/app.proto;l=949
        * @param value The errorsOnly to set.
        * @return This builder for chaining.
        */
@@ -45183,7 +45183,7 @@ public final class AppOuterClass {
        *
        * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
        * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-       *     See app/v1/app.proto;l=922
+       *     See app/v1/app.proto;l=949
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearErrorsOnly() {
@@ -99205,7 +99205,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return A list containing the versions.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -99217,7 +99217,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return The count of versions.
      */
     @java.lang.Deprecated int getVersionsCount();
@@ -99228,7 +99228,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99240,7 +99240,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99358,7 +99358,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return A list containing the versions.
      */
     @java.lang.Override
@@ -99372,7 +99372,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return The count of versions.
      */
     @java.lang.Override
@@ -99386,7 +99386,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99401,7 +99401,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the value to return.
      * @return The bytes of the versions at the given index.
      */
@@ -99933,7 +99933,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @return A list containing the versions.
        */
       @java.lang.Override
@@ -99949,7 +99949,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @return The count of versions.
        */
       @java.lang.Override
@@ -99963,7 +99963,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param index The index of the element to return.
        * @return The versions at the given index.
        */
@@ -99978,7 +99978,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param index The index of the value to return.
        * @return The bytes of the versions at the given index.
        */
@@ -99994,7 +99994,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param index The index to set the value at.
        * @param value The versions to set.
        * @return This builder for chaining.
@@ -100012,7 +100012,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param value The versions to add.
        * @return This builder for chaining.
        */
@@ -100029,7 +100029,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param values The versions to add.
        * @return This builder for chaining.
        */
@@ -100046,7 +100046,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearVersions() {
@@ -100061,7 +100061,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param value The bytes of the versions to add.
        * @return This builder for chaining.
        */
