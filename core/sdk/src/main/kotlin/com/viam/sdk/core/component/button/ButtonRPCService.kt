@@ -8,7 +8,7 @@ import com.viam.sdk.core.resource.ResourceRPCService
 import io.grpc.stub.StreamObserver
 
 internal class ButtonRPCService(private val manager: ResourceManager) : ButtonServiceGrpc.ButtonServiceImplBase(),
-    ResourceRPCService<Button> {
+    ResourceRPCService<ButtonApi> {
     
     override fun push(
         request: PushRequest,
@@ -29,8 +29,8 @@ internal class ButtonRPCService(private val manager: ResourceManager) : ButtonSe
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<Button> {
-        return Button::class.java
+    override fun getResourceClass(): Class<ButtonApi> {
+        return ButtonApi::class.java
     }
 
     override fun getManager(): ResourceManager {

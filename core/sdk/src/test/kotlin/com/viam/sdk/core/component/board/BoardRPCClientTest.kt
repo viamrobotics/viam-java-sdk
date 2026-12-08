@@ -22,6 +22,7 @@ import java.util.*
 import kotlin.random.Random
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
+import kotlin.time.toJavaDuration
 
 class BoardRPCClientTest {
     private lateinit var board: Board
@@ -186,7 +187,7 @@ class BoardRPCClientTest {
         val powerMode = PowerMode.POWER_MODE_OFFLINE_DEEP
         val powerModeDuration = Random.nextInt().toDuration(DurationUnit.NANOSECONDS)
         client.setPowerMode(powerMode, powerModeDuration)
-        verify(board).setPowerMode(powerMode, powerModeDuration, Struct.getDefaultInstance())
+        verify(board).setPowerMode(powerMode, powerModeDuration.toJavaDuration(), Struct.getDefaultInstance())
     }
 
     @Test

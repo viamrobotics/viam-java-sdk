@@ -17,7 +17,7 @@ import java.util.Optional;
 /**
  * Sensor represents a physical sensing device that can provide measurement readings
  */
-public abstract class Sensor extends Component {
+public abstract class Sensor extends Component implements SensorApi {
 
   public static final Subtype SUBTYPE = new Subtype(
       Subtype.NAMESPACE_RDK,

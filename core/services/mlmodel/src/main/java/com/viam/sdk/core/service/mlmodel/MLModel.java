@@ -12,7 +12,7 @@ import com.viam.sdk.core.service.Service;
 import java.util.Map;
 import java.util.Optional;
 
-public abstract class MLModel extends Service {
+public abstract class MLModel extends Service implements MLModelApi {
 
   public static final Subtype SUBTYPE = new Subtype(
       Subtype.NAMESPACE_RDK,

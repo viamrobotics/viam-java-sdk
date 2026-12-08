@@ -15,7 +15,7 @@ typealias Properties = GetPropertiesResponse
 /**
  * An [Encoder] represents a physical encoder.
  */
-abstract class Encoder(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Encoder(name: String) : Component(SUBTYPE, named(name)), EncoderApi {
 
     companion object {
         @JvmField
@@ -46,7 +46,7 @@ abstract class Encoder(name: String) : Component(SUBTYPE, named(name)) {
     /**
      * Set the current position to be the new zero (home) position.
      */
-    abstract fun resetPosition(extra: Struct)
+    abstract override fun resetPosition(extra: Struct)
 
     /**
      * Set the current position to be the new zero (home) position.
@@ -68,7 +68,7 @@ abstract class Encoder(name: String) : Component(SUBTYPE, named(name)) {
      *             position the encoder returns (ticks or degrees).
      *
      */
-    abstract fun getPosition(positionType: PositionType?, extra: Struct): Pair<Float, PositionType>
+    abstract override fun getPosition(positionType: PositionType?, extra: Struct): Pair<Float, PositionType>
 
     /**
      * Report the position of the encoder.
@@ -121,7 +121,7 @@ abstract class Encoder(name: String) : Component(SUBTYPE, named(name)) {
      * Return a dictionary of the types of position reporting this encoder supports.
      * @return a map of position types to supported status.
      */
-    abstract fun getProperties(extra: Struct): Properties
+    abstract override fun getProperties(extra: Struct): Properties
 
     /**
      * Return a dictionary of the types of position reporting this encoder supports.

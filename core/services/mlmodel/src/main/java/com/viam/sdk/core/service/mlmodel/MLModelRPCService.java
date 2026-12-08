@@ -46,7 +46,7 @@ import java.util.stream.Collectors;
 
 public class MLModelRPCService extends
     MLModelServiceGrpc.MLModelServiceImplBase implements
-    ResourceRPCService<MLModel> {
+    ResourceRPCService<MLModelApi> {
 
   private static NDManager ndManager = NDManager.newBaseManager();
 
@@ -63,7 +63,7 @@ public class MLModelRPCService extends
   @Override
   public void infer(InferRequest request,
       io.grpc.stub.StreamObserver<InferResponse> responseObserver) {
-    final MLModel model = getResource(MLModel.named(request.getName()));
+    final MLModelApi model = getResource(MLModel.named(request.getName()));
     final Map<String, NDArray> result = model.infer(
         ndArraysFromProto(request.getInputTensors()), ndManager,
         Optional.of(request.getExtra()));
@@ -75,15 +75,15 @@ public class MLModelRPCService extends
   @Override
   public void metadata(MetadataRequest request,
       io.grpc.stub.StreamObserver<MetadataResponse> responseObserver) {
-    final MLModel model = getResource(MLModel.named(request.getName()));
+    final MLModelApi model = getResource(MLModel.named(request.getName()));
     final Metadata md = model.getMetadata(Optional.of(request.getExtra()));
     responseObserver.onNext(MetadataResponse.newBuilder().setMetadata(metadataToProto(md)).build());
     responseObserver.onCompleted();
   }
 
   @Override
-  public Class<MLModel> getResourceClass() {
-    return MLModel.class;
+  public Class<MLModelApi> getResourceClass() {
+    return MLModelApi.class;
   }
 
   @Override

@@ -14,7 +14,7 @@ typealias Properties = GetPropertiesResponse
 /**
  *  Base represents a physical base of a robot.
  */
-abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Base(name: String) : Component(SUBTYPE, named(name)), BaseApi {
 
 
     companion object {
@@ -51,7 +51,7 @@ abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
      * @param velocity The velocity (in millimeters per second) to move.
      *                 Negative implies backwards.
      */
-    abstract fun moveStraight(distance: Long, velocity: Double, extra: Struct)
+    abstract override fun moveStraight(distance: Long, velocity: Double, extra: Struct)
 
 
     /**
@@ -77,7 +77,7 @@ abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
      *  @param velocity The angular velocity (in degrees per second) to spin.
      *                  Given a positive angle and a positive velocity, the base will turn to the left.
      */
-    abstract fun spin(angle: Double, velocity: Double, extra: Struct)
+    abstract override fun spin(angle: Double, velocity: Double, extra: Struct)
 
     /**
      *  Spin the base in place ``angle`` degrees, at the given angular ``velocity``,
@@ -103,7 +103,7 @@ abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
      * @param angular   The angular component. Only the Z component is used
      *                  for wheeled base. Positive turns left; negative turns right.
      */
-    abstract fun setPower(linear: Vector3, angular: Vector3, extra: Struct)
+    abstract override fun setPower(linear: Vector3, angular: Vector3, extra: Struct)
 
     /**
      * Set the linear and angular velocity of the Base
@@ -125,7 +125,7 @@ abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
      * @param linear    The velocity in mm/sec
      * @param angular   The velocity in mm/sec
      */
-    abstract fun setVelocity(linear: Vector3, angular: Vector3, extra: Struct)
+    abstract override fun setVelocity(linear: Vector3, angular: Vector3, extra: Struct)
 
     /**
      * Set the linear and angular velocities of the base.
@@ -139,7 +139,7 @@ abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
     /**
      * Stops the base.
      */
-    abstract fun stop(extra: Struct)
+    abstract override fun stop(extra: Struct)
 
     /**
      * Stops the base.
@@ -152,12 +152,12 @@ abstract class Base(name: String) : Component(SUBTYPE, named(name)) {
      * Get if the base is currently moving.
      * @return Whether the base is moving.
      */
-    abstract fun isMoving(): Boolean
+    abstract override fun isMoving(): Boolean
 
     /**
      * Get the base width and turning radius
      * @return the properties of the base
      */
-    abstract fun getProperties(): Properties
+    abstract override fun getProperties(): Properties
 
 }

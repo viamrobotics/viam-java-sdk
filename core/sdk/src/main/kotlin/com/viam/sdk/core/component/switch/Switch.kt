@@ -11,7 +11,7 @@ import com.viam.sdk.core.robot.RobotClient
 /**
  * A Switch represents a physical or virtual switch that can be set to different positions.
  */
-abstract class Switch(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Switch(name: String) : Component(SUBTYPE, named(name)), SwitchApi {
     companion object {
         @JvmField
         val SUBTYPE = Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "switch")
@@ -43,7 +43,7 @@ abstract class Switch(name: String) : Component(SUBTYPE, named(name)) {
      * @param extra Additional arguments to the method
      * @return The current position
      */
-    abstract fun getPosition(extra: Struct): UInt
+    abstract override fun getPosition(extra: Struct): UInt
 
     /**
      * Get the current position of the switch.
@@ -58,7 +58,7 @@ abstract class Switch(name: String) : Component(SUBTYPE, named(name)) {
      * @param position The position to set
      * @param extra Additional arguments to the method
      */
-    abstract fun setPosition(position: UInt, extra: Struct)
+    abstract override fun setPosition(position: UInt, extra: Struct)
 
     /**
      * Set the switch to the specified position.
@@ -73,7 +73,7 @@ abstract class Switch(name: String) : Component(SUBTYPE, named(name)) {
      * @param extra Additional arguments to the method
      * @return The number of supported positions
      */
-    abstract fun getNumberOfPositions(extra: Struct): UInt
+    abstract override fun getNumberOfPositions(extra: Struct): UInt
 
     /**
      * Get the number of positions supported by the switch.

@@ -20,7 +20,7 @@ typealias Tick = StreamTicksResponse
  * A Board represents a physical general purpose board that contains various
  * components such as analog readers and digital interrupts.
  */
-abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Board(name: String) : Component(SUBTYPE, named(name)), BoardApi {
     companion object {
         @JvmField
         val SUBTYPE = Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "board")
@@ -52,7 +52,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin the name of the GPIO pin
      * @param high when true, sets the pin to high. When false, sets the pin to low.
      */
-    abstract fun setGpioState(pin: String, high: Boolean, extra: Struct)
+    abstract override fun setGpioState(pin: String, high: Boolean, extra: Struct)
 
     /**
      * Set the high/low state of the given pin of a board.
@@ -68,7 +68,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin the name of the GPIO pin
      * @return    the state of the pin: true if high, false otherwise.
      */
-    abstract fun getGpioState(pin: String, extra: Struct): Boolean
+    abstract override fun getGpioState(pin: String, extra: Struct): Boolean
 
     /**
      * Get the high/low state of the given pin of a board.
@@ -84,7 +84,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin          the name of the GPIO pin
      * @param dutyCyclePct the duty cycle percent
      */
-    abstract fun setPwm(pin: String, dutyCyclePct: Double, extra: Struct)
+    abstract override fun setPwm(pin: String, dutyCyclePct: Double, extra: Struct)
 
     /**
      * Set the duty cycle of the given pin of a board.
@@ -100,7 +100,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin the name of the pin
      * @returns   the duty cycle percent
      */
-    abstract fun getPwm(pin: String, extra: Struct): Double
+    abstract override fun getPwm(pin: String, extra: Struct): Double
 
     /**
      * Get the duty cycle of the given pin of a board.
@@ -116,7 +116,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin         the name of the pin
      * @param frequencyHz the frequency to set
      */
-    abstract fun setPwmFrequency(pin: String, frequencyHz: Int, extra: Struct)
+    abstract override fun setPwmFrequency(pin: String, frequencyHz: Int, extra: Struct)
 
     /**
      * Set the PWM frequency of the given pin of a board.
@@ -132,7 +132,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin the name of the pin
      * @returns   the frequency of the pin in Hz
      */
-    abstract fun getPwmFrequency(pin: String, extra: Struct): Int
+    abstract override fun getPwmFrequency(pin: String, extra: Struct): Int
 
     /**
      * Get the PWM frequency of the given pin of a board.
@@ -148,7 +148,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param pin   the name of the pin
      * @param value the value to set
      */
-    abstract fun writeAnalog(pin: String, value: Int, extra: Struct)
+    abstract override fun writeAnalog(pin: String, value: Int, extra: Struct)
 
     /**
      * Write analog value to pin.
@@ -164,7 +164,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param analogReader the name of the analog reader
      * @returns            the current value of the analog reader
      */
-    abstract fun getAnalogReaderValue(analogReader: String, extra: Struct): Int
+    abstract override fun getAnalogReaderValue(analogReader: String, extra: Struct): Int
 
     /**
      * Read the current value of an analog reader of a board.
@@ -180,7 +180,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param digitalInterrupt the name of the digital interrupt
      * @returns                the current value of the digital reader
      */
-    abstract fun getDigitalInterruptValue(digitalInterrupt: String, extra: Struct): Int
+    abstract override fun getDigitalInterruptValue(digitalInterrupt: String, extra: Struct): Int
 
     /**
      * Return the current value of the interrupt which is based on the type of Interrupt.
@@ -196,7 +196,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param interrupts the list of digital interrupts names from which to receive ticks
      * @returns          a [Stream] of [Tick] objects
      */
-    abstract fun streamTicks(interrupts: List<String>, extra: Struct): Iterator<Tick>
+    abstract override fun streamTicks(interrupts: List<String>, extra: Struct): Iterator<Tick>
 
     /**
      * Stream digital interrupts ticks.
@@ -212,7 +212,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param interrupts the list of digital interrupts names from which to receive ticks
      * @param tickQueue  an object to receive values from the callback
      */
-    abstract fun addCallbacks(interrupts: List<String>, tickQueue: Queue<Tick>, extra: Struct)
+    abstract override fun addCallbacks(interrupts: List<String>, tickQueue: Queue<Tick>, extra: Struct)
 
     /**
      * Add a listener for the digital interrupts.
@@ -228,7 +228,7 @@ abstract class Board(name: String) : Component(SUBTYPE, named(name)) {
      * @param powerMode the power mode to set
      * @param duration  if provided, the board will exit the given power mode after this duration
      */
-    abstract fun setPowerMode(powerMode: PowerMode, duration: JDuration, extra: Struct)
+    abstract override fun setPowerMode(powerMode: PowerMode, duration: JDuration, extra: Struct)
 
     /**
      * Set the board to the indicated power mode.

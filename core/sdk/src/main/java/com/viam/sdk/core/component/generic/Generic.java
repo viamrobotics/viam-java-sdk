@@ -9,7 +9,7 @@ import com.viam.sdk.core.robot.RobotClient;
 /**
  * Generic component, which represents any type of component that can execute arbitrary commands.
  */
-public abstract class Generic extends Component {
+public abstract class Generic extends Component implements GenericApi {
 
   public static final Subtype SUBTYPE = new Subtype(
       Subtype.NAMESPACE_RDK,

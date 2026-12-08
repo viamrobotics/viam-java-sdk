@@ -9,7 +9,7 @@ import io.grpc.stub.StreamObserver
 import java.util.*
 
 internal class MotorRPCService(private val manager: ResourceManager) : MotorServiceGrpc.MotorServiceImplBase(),
-    ResourceRPCService<Motor> {
+    ResourceRPCService<MotorApi> {
 
     override fun setPower(
         request: SetPowerRequest, responseObserver: StreamObserver<SetPowerResponse>
@@ -117,8 +117,8 @@ internal class MotorRPCService(private val manager: ResourceManager) : MotorServ
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<Motor> {
-        return Motor::class.java
+    override fun getResourceClass(): Class<MotorApi> {
+        return MotorApi::class.java
     }
 
     override fun getManager(): ResourceManager {

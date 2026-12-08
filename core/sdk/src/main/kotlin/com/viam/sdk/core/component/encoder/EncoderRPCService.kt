@@ -9,7 +9,7 @@ import io.grpc.stub.StreamObserver
 import java.util.*
 
 internal class EncoderRPCService(private val manager: ResourceManager) : EncoderServiceGrpc.EncoderServiceImplBase(),
-    ResourceRPCService<Encoder> {
+    ResourceRPCService<EncoderApi> {
 
     override fun resetPosition(
         request: ResetPositionRequest,
@@ -26,7 +26,7 @@ internal class EncoderRPCService(private val manager: ResourceManager) : Encoder
         val position: Pair<Float, PositionType> = if (request.hasPositionType())
             encoder.getPosition(request.positionType, request.extra)
         else
-            encoder.getPosition(request.extra)
+            encoder.getPosition(null, request.extra)
         responseObserver.onNext(
             GetPositionResponse.newBuilder().setPositionType(position.second).setValue(position.first).build()
         )
@@ -64,8 +64,8 @@ internal class EncoderRPCService(private val manager: ResourceManager) : Encoder
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<Encoder> {
-        return Encoder::class.java
+    override fun getResourceClass(): Class<EncoderApi> {
+        return EncoderApi::class.java
     }
 
     override fun getManager(): ResourceManager {

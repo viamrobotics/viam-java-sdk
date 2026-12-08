@@ -8,7 +8,7 @@ import com.viam.sdk.core.resource.Resource
 import com.viam.sdk.core.resource.Subtype
 import com.viam.sdk.core.robot.RobotClient
 
-abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
+abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)), GantryApi {
     companion object {
         @JvmField
         val SUBTYPE = Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "gantry")
@@ -39,7 +39,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
      * Get the positions of the axes of the gantry in millimeters.
      * @return the list of the position of the axes of the gantry in millimeters
      */
-    abstract fun getPosition(extra: Struct): List<Double>
+    abstract override fun getPosition(extra: Struct): List<Double>
 
     /**
      * Get the positions of the axes of the gantry in millimeters.
@@ -54,7 +54,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
      * @param positions the list of positions for the axes of the gantry to move to, in millimeters
      * @param speeds    the list of speeds in millimeters per second for the gantry to move at respective to each axis
      */
-    abstract fun moveToPosition(positions: List<Double>, speeds: List<Double>, extra: Struct)
+    abstract override fun moveToPosition(positions: List<Double>, speeds: List<Double>, extra: Struct)
 
     /**
      * Move the axes of the gantry to the desired positions (mm) at the requested speeds (mm/sec).
@@ -69,7 +69,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
      * Run the homing sequence of the gantry to re-calibrate the axes with respect to the limit switches.
      * @return whether the gantry has run the homing sequence successfully
      */
-    abstract fun home(extra: Struct): Boolean
+    abstract override fun home(extra: Struct): Boolean
 
     /**
      * Run the homing sequence of the gantry to re-calibrate the axes with respect to the limit switches.
@@ -83,7 +83,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
      * Get the lengths of the axes of the gantry in millimeters.
      * @return the list of the lengths of the axes of the gantry in millimeters
      */
-    abstract fun getLengths(extra: Struct): List<Double>
+    abstract override fun getLengths(extra: Struct): List<Double>
 
     /**
      * Get the lengths of the axes of the gantry in millimeters.
@@ -96,7 +96,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
     /**
      *Stop all motion of the gantry. It is assumed that the gantry stops immediately.
      */
-    abstract fun stop(extra: Struct)
+    abstract override fun stop(extra: Struct)
 
     /**
      * Stop all motion of the gantry. It is assumed that the gantry stops immediately.
@@ -109,7 +109,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
      * Get if the gantry is currently moving.
      * @returns if the gantry is moving
      */
-    abstract fun isMoving(): Boolean
+    abstract override fun isMoving(): Boolean
 
     /**
      * Get the kinematics information associated with the gantry.
@@ -118,7 +118,7 @@ abstract class Gantry(name: String) : Component(SUBTYPE, Gantry.named(name)) {
      *          Viam's kinematic parameter format (spatial vector algebra) (``KinematicsFileFormat.KINEMATICS_FILE_FORMAT_SVA``),
      *          and the second [1] value represents the byte contents of the file as a byte array.
      */
-    abstract fun getKinematics(extra: Struct): Pair<KinematicsFileFormat, ByteArray>
+    abstract override fun getKinematics(extra: Struct): Pair<KinematicsFileFormat, ByteArray>
 
     /**
      * Get the kinematics information associated with the gantry.

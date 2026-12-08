@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class PoseTrackerRPCService extends PoseTrackerServiceGrpc.PoseTrackerServiceImplBase
-        implements ResourceRPCService<PoseTracker> {
+        implements ResourceRPCService<PoseTrackerApi> {
 
     private final ResourceManager manager;
 
@@ -23,7 +23,7 @@ public class PoseTrackerRPCService extends PoseTrackerServiceGrpc.PoseTrackerSer
 
     @Override
     public void getPoses(com.viam.component.v1.PoseTracker.GetPosesRequest request, StreamObserver<com.viam.component.v1.PoseTracker.GetPosesResponse> responseObserver) {
-        final PoseTracker poseTracker = getResource(PoseTracker.named(request.getName()));
+        final PoseTrackerApi poseTracker = getResource(PoseTracker.named(request.getName()));
         final Map<String, Common.PoseInFrame> result = poseTracker.getPoses(request.getBodyNamesList(), request.getExtra());
         responseObserver.onNext(com.viam.component.v1.PoseTracker.GetPosesResponse.newBuilder().putAllBodyPoses(result).build());
         responseObserver.onCompleted();
@@ -32,7 +32,7 @@ public class PoseTrackerRPCService extends PoseTrackerServiceGrpc.PoseTrackerSer
     @Override
     public void doCommand(Common.DoCommandRequest request,
                           StreamObserver<Common.DoCommandResponse> responseObserver) {
-        final PoseTracker poseTracker = getResource(
+        final PoseTrackerApi poseTracker = getResource(
                 PoseTracker.named(request.getName())
         );
         final Struct result = poseTracker.doCommand(request.getCommand().getFieldsMap());
@@ -42,7 +42,7 @@ public class PoseTrackerRPCService extends PoseTrackerServiceGrpc.PoseTrackerSer
 
     @Override
     public void getGeometries(Common.GetGeometriesRequest request, StreamObserver<Common.GetGeometriesResponse> responseObserver) {
-        final PoseTracker poseTracker = getResource(
+        final PoseTrackerApi poseTracker = getResource(
                 PoseTracker.named(request.getName()));
         final List<Common.Geometry> result = poseTracker.getGeometries(Optional.of(request.getExtra()));
         responseObserver.onNext(Common.GetGeometriesResponse.newBuilder().addAllGeometries(result).build());
@@ -50,8 +50,8 @@ public class PoseTrackerRPCService extends PoseTrackerServiceGrpc.PoseTrackerSer
     }
 
     @Override
-    public Class<PoseTracker> getResourceClass() {
-        return PoseTracker.class;
+    public Class<PoseTrackerApi> getResourceClass() {
+        return PoseTrackerApi.class;
     }
 
     @Override
