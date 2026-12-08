@@ -2,13 +2,9 @@ package com.viam.sdk.core.component.board
 
 import com.google.protobuf.Struct
 import com.viam.component.board.v1.Board.PowerMode
-import com.viam.component.board.v1.Board.StreamTicksResponse
 import com.viam.sdk.core.component.ComponentApi
 import java.time.Duration as JDuration
 import java.util.*
-import java.util.stream.Stream
-import kotlin.time.Duration
-import kotlin.time.toJavaDuration
 
 /**
  * The board API (`rdk:component:board`). Implemented by [Board]; implement it directly to serve this

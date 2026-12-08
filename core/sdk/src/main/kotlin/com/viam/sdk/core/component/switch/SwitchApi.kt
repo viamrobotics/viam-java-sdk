@@ -1,8 +1,6 @@
 package com.viam.sdk.core.component.nswitch
 
 import com.google.protobuf.Struct
-import com.google.protobuf.Value
-import com.viam.common.v1.Common.*
 import com.viam.sdk.core.component.ComponentApi
 
 /**

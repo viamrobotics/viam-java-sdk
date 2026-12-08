@@ -1,7 +1,5 @@
 package com.viam.sdk.core.component.audioin
 
-import com.viam.common.v1.Common.GetPropertiesResponse
-import com.viam.component.audioin.v1.Audioin.GetAudioResponse
 import com.viam.sdk.core.component.ComponentApi
 
 /**

@@ -1,7 +1,6 @@
 package com.viam.sdk.core.component.encoder
 
 import com.google.protobuf.Struct
-import com.viam.component.encoder.v1.Encoder.GetPropertiesResponse
 import com.viam.component.encoder.v1.Encoder.PositionType
 import com.viam.sdk.core.component.ComponentApi
 

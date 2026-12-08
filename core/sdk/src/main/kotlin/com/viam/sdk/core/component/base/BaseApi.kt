@@ -2,7 +2,6 @@ package com.viam.sdk.core.component.base
 
 import com.google.protobuf.Struct
 import com.viam.common.v1.Common.Vector3
-import com.viam.component.base.v1.Base.GetPropertiesResponse
 import com.viam.sdk.core.component.ComponentApi
 
 /**
