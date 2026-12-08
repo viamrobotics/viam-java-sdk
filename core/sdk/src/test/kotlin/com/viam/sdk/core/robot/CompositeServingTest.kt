@@ -9,6 +9,8 @@ import com.viam.robot.v1.Robot.StopAllResponse
 import com.viam.sdk.core.component.camera.Camera
 import com.viam.sdk.core.component.camera.CameraRPCClient
 import com.viam.sdk.core.component.camera.CameraRPCService
+import com.viam.sdk.core.component.movementsensor.MovementSensor
+import com.viam.sdk.core.component.movementsensor.MovementSensorRPCClient
 import com.viam.sdk.core.component.sensor.Sensor
 import com.viam.sdk.core.component.sensor.SensorRPCClient
 import com.viam.sdk.core.component.sensor.SensorRPCService
@@ -117,6 +119,23 @@ class CompositeServingTest {
 
         assertFalse(names.contains(Sensor.named("dev")))
         assertTrue(names.contains(FakeResource.resourceName(movementSensor, "dev")))
+    }
+
+    @Test
+    fun robotClientCreatesBothClientsForASensorAndMovementSensorComposite() {
+        val composite = CompositeResource.compose(
+            FakeResource(Sensor.SUBTYPE, "dev"), FakeResource(MovementSensor.SUBTYPE, "dev")
+        )
+        val name = InProcessServerBuilder.generateName()
+        server = InProcessServerBuilder.forName(name).directExecutor()
+            .addService(RobotRPCService(ResourceManager(listOf(composite))))
+            .build().start()
+        channel = InProcessChannelBuilder.forName(name).directExecutor().build()
+
+        val robot = RobotClient(channel!!)
+
+        assertTrue(robot.getResource(Sensor::class.java, Sensor.named("dev")) is SensorRPCClient)
+        assertTrue(robot.getResource(MovementSensor::class.java, MovementSensor.named("dev")) is MovementSensorRPCClient)
     }
 
     private fun resourceNames(manager: ResourceManager): List<ResourceName> {
