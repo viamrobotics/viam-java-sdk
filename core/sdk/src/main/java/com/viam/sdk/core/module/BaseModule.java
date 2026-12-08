@@ -283,12 +283,15 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
         .setSubtype(subtype.getResourceSubtype())
         .setName(config.getName())
         .build();
-    // For a composite, act on the whole device rather than the one API in the config: every API's
-    // resource is rebuilt together, unless the composite itself knows how to reconfigure.
+    // For a composite, act on the whole device rather than the one API in the config. A single
+    // object serving every API is reconfigured in place if it can be, like any other resource.
+    // Otherwise (separate per-API objects, or not Reconfigurable) every API's resource is rebuilt
+    // together.
     final Resource resource = server.getComposite(name)
         .orElseGet(() -> server.getResource(Resource.class, name));
-    if (resource instanceof Reconfigurable) {
-      ((Reconfigurable) resource).reconfigure(config, deps);
+    final Resource target = singleObject(resource);
+    if (target instanceof Reconfigurable) {
+      ((Reconfigurable) target).reconfigure(config, deps);
     } else {
       stopForRemoval(resource);
       server.removeResource(name);
@@ -297,6 +300,23 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
           .addAllDependencies(request.getDependenciesList())
           .build());
     }
+  }
+
+  /**
+   * The object to reconfigure: the resource itself, or, for a composite whose APIs all map to the
+   * same object, that object. A composite of separate per-API objects is returned as is (and is not
+   * Reconfigurable), since reconfiguring each part could reconfigure shared state more than once.
+   */
+  private static Resource singleObject(final Resource resource) {
+    if (!(resource instanceof MultiApiResource)) {
+      return resource;
+    }
+    final MultiApiResource composite = (MultiApiResource) resource;
+    final Set<Resource> distinct = Collections.newSetFromMap(new IdentityHashMap<>());
+    for (final Subtype api : composite.getApis()) {
+      composite.resourceForApi(api).ifPresent(distinct::add);
+    }
+    return distinct.size() == 1 ? distinct.iterator().next() : resource;
   }
 
   public void removeResource(final RemoveResourceRequest request) {

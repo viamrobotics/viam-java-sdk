@@ -112,6 +112,39 @@ class CamSensor(name: String) : Component(Camera.SUBTYPE, Camera.named(name)), C
     }
 }
 
+/** A single object serving camera and sensor that reconfigures itself in place. */
+class ReconfigurableCamSensor(name: String) : Component(Camera.SUBTYPE, Camera.named(name)), CameraApi, SensorApi,
+    Resource.Reconfigurable {
+    var reconfigures = 0
+
+    override fun getImages(
+        filterSourceNames: Optional<List<String>>,
+        extra: Optional<Struct>
+    ): Map.Entry<List<CameraImage>, ResponseMetadata> =
+        AbstractMap.SimpleEntry(emptyList(), ResponseMetadata.getDefaultInstance())
+
+    override fun getReadings(extra: Optional<Struct>): GetReadingsResponse = GetReadingsResponse.getDefaultInstance()
+
+    override fun reconfigure(config: ComponentConfig, dependencies: Map<ResourceName, Resource>) {
+        reconfigures++
+    }
+}
+
+/** A camera facade that can reconfigure itself; paired with another facade it must still be rebuilt. */
+class ReconfigurableCamFacade(name: String) : Camera(name), Resource.Reconfigurable {
+    var reconfigures = 0
+
+    override fun getImages(
+        filterSourceNames: Optional<List<String>>,
+        extra: Optional<Struct>
+    ): Map.Entry<List<CameraImage>, ResponseMetadata> =
+        AbstractMap.SimpleEntry(emptyList(), ResponseMetadata.getDefaultInstance())
+
+    override fun reconfigure(config: ComponentConfig, dependencies: Map<ResourceName, Resource>) {
+        reconfigures++
+    }
+}
+
 class ModuleCompositeTest {
     private val module = TestModule()
     private val server get() = module.server
@@ -197,6 +230,46 @@ class ModuleCompositeTest {
         assertNotSame(old.resourceForApi(Camera.SUBTYPE).get(), newCamera)
         assertSame(built[1], server.getComposite(camera()).get())
         assertSame((built[1] as CompositeResource).resourceForApi(Sensor.SUBTYPE).get(), newSensor)
+    }
+
+    @Test
+    fun reconfigurableSingleObjectIsReconfiguredInPlace() {
+        val model = registerComposite { config -> ReconfigurableCamSensor(config.name) }
+        add(config(model))
+
+        module.reconfigureResource(ReconfigureResourceRequest.newBuilder().setConfig(config(model)).build())
+
+        val device = built.single() as ReconfigurableCamSensor
+        assertEquals(1, device.reconfigures)
+        assertSame(device, server.getResource(CameraApi::class.java, camera()))
+        assertSame(device, server.getResource(SensorApi::class.java, sensor()))
+    }
+
+    @Test
+    fun singleObjectThatCannotReconfigureIsRebuilt() {
+        val model = registerComposite { config -> CamSensor(config.name) }
+        add(config(model))
+
+        module.reconfigureResource(ReconfigureResourceRequest.newBuilder().setConfig(config(model)).build())
+
+        assertEquals(2, built.size)
+        assertEquals(1, (built[0] as CamSensor).closes)
+        assertSame(built[1], server.getResource(SensorApi::class.java, sensor()))
+    }
+
+    @Test
+    fun facadesAreRebuiltEvenIfOneCanReconfigure() {
+        val model = registerComposite { config ->
+            CompositeResource.compose(ReconfigurableCamFacade(config.name), SensorFacade(config.name))
+        }
+        add(config(model))
+        val oldCamera = (built[0] as CompositeResource).resourceForApi(Camera.SUBTYPE).get() as ReconfigurableCamFacade
+
+        module.reconfigureResource(ReconfigureResourceRequest.newBuilder().setConfig(config(model)).build())
+
+        assertEquals(2, built.size)
+        assertEquals(0, oldCamera.reconfigures)
+        assertNotSame(oldCamera, server.getResource(Camera::class.java, camera()))
     }
 
     @Test
