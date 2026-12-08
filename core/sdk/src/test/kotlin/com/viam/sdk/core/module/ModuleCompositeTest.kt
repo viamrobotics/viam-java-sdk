@@ -90,6 +90,7 @@ class CamSensor(name: String) : Component(Camera.SUBTYPE, Camera.named(name)), C
     Resource.Stoppable, Counting {
     override var stops = 0
     override var closes = 0
+    val stopExtras = mutableListOf<Optional<Struct>>()
 
     override fun getImages(
         filterSourceNames: Optional<List<String>>,
@@ -105,6 +106,7 @@ class CamSensor(name: String) : Component(Camera.SUBTYPE, Camera.named(name)), C
 
     override fun stop(extra: Optional<Struct>) {
         stops++
+        stopExtras.add(extra)
     }
 
     override fun close() {

@@ -6,6 +6,7 @@ import com.viam.robot.v1.Robot.ResourceNamesRequest
 import com.viam.robot.v1.Robot.ResourceNamesResponse
 import com.viam.robot.v1.Robot.StopAllRequest
 import com.viam.robot.v1.Robot.StopAllResponse
+import com.viam.robot.v1.Robot.StopExtraParameters
 import com.viam.sdk.core.component.camera.Camera
 import com.viam.sdk.core.component.camera.CameraRPCClient
 import com.viam.sdk.core.component.camera.CameraRPCService
@@ -95,6 +96,31 @@ class CompositeServingTest {
 
         assertEquals(1, device.stops)
         assertTrue(collector.completed)
+    }
+
+    @Test
+    fun stopAllUsesTheExtrasSentForTheCameraName() {
+        assertStoppedWithExtrasFor(Camera.named("dev"))
+    }
+
+    @Test
+    fun stopAllUsesTheExtrasSentForTheSensorName() {
+        assertStoppedWithExtrasFor(Sensor.named("dev"))
+    }
+
+    /** A single object served as camera and sensor is stopped once, with the extras sent for [name]. */
+    private fun assertStoppedWithExtrasFor(name: ResourceName) {
+        val (device, manager) = singleObjectManager()
+        val extra = Struct.newBuilder()
+            .putFields("for", com.google.protobuf.Value.newBuilder().setStringValue(name.subtype).build())
+            .build()
+        val request = StopAllRequest.newBuilder()
+            .addExtra(StopExtraParameters.newBuilder().setName(name).setParams(extra))
+            .build()
+
+        RobotRPCService(manager).stopAll(request, Collector())
+
+        assertEquals(listOf(Optional.of(extra)), device.stopExtras)
     }
 
     @Test
