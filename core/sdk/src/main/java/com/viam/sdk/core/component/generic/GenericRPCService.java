@@ -16,7 +16,7 @@ import java.util.Optional;
  * gRPC Service for a Generic component
  */
 public class GenericRPCService extends GenericServiceGrpc.GenericServiceImplBase implements
-    ResourceRPCService<Generic> {
+    ResourceRPCService<GenericApi> {
 
   private final ResourceManager manager;
 
@@ -27,7 +27,7 @@ public class GenericRPCService extends GenericServiceGrpc.GenericServiceImplBase
   @Override
   public void doCommand(Common.DoCommandRequest request,
       StreamObserver<Common.DoCommandResponse> responseObserver) {
-    final Generic generic = getResource(Generic.named(request.getName()));
+    final GenericApi generic = getResource(Generic.named(request.getName()));
     final Struct result = generic.doCommand(request.getCommand().getFieldsMap());
     responseObserver.onNext(Common.DoCommandResponse.newBuilder().setResult(result).build());
     responseObserver.onCompleted();
@@ -36,15 +36,15 @@ public class GenericRPCService extends GenericServiceGrpc.GenericServiceImplBase
   @Override
   public void getGeometries(GetGeometriesRequest request,
       StreamObserver<GetGeometriesResponse> responseObserver) {
-    final Generic generic = getResource(Generic.named(request.getName()));
+    final GenericApi generic = getResource(Generic.named(request.getName()));
     final List<Geometry> result = generic.getGeometries(Optional.of(request.getExtra()));
     responseObserver.onNext(GetGeometriesResponse.newBuilder().addAllGeometries(result).build());
     responseObserver.onCompleted();
   }
 
   @Override
-  public Class<Generic> getResourceClass() {
-    return Generic.class;
+  public Class<GenericApi> getResourceClass() {
+    return GenericApi.class;
   }
 
   @Override

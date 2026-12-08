@@ -23,6 +23,7 @@ import java.util.*
 import kotlin.random.Random
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
+import kotlin.time.toJavaDuration
 
 
 class BoardRPCServiceTest {
@@ -202,7 +203,7 @@ class BoardRPCServiceTest {
         val request = SetPowerModeRequest.newBuilder().setName(board.name.name).setPowerMode(powerMode)
             .setDuration(Durations.fromNanos(powerModeDuration.inWholeNanoseconds)).build()
         client.setPowerMode(request)
-        verify(board).setPowerMode(powerMode, powerModeDuration, Struct.getDefaultInstance())
+        verify(board).setPowerMode(powerMode, powerModeDuration.toJavaDuration(), Struct.getDefaultInstance())
     }
 
     @Test

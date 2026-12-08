@@ -12,7 +12,7 @@ import com.viam.sdk.core.robot.RobotClient
 /**
  * An Arm represents a physical robot arm that exists in three-dimensional space.
  */
-abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Arm(name: String) : Component(SUBTYPE, named(name)), ArmApi {
     companion object {
         @JvmField
         val SUBTYPE = Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "arm")
@@ -46,7 +46,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
      *             Location is expressed as distance, which is represented by x, y, and z coordinate values.
      *             Orientation is expressed as an orientation vector, which is represented by o_x, o_y, o_z, and theta values.
      */
-    abstract fun getEndPosition(extra: Struct): Pose
+    abstract override fun getEndPosition(extra: Struct): Pose
 
     /**
      * Get the current position of the end of the arm expressed as a ``Pose``.
@@ -67,7 +67,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
      *             Orientation is expressed as an orientation vector, which is represented by o_x, o_y, o_z, and theta values.
 
      */
-    abstract fun moveToPosition(pose: Pose, extra: Struct)
+    abstract override fun moveToPosition(pose: Pose, extra: Struct)
 
     /**
      * Move the end of the arm to the Pose specified in ``pose``.
@@ -85,7 +85,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
      * Move each joint on the arm to the corresponding angle specified in ``positions``.
      * @param positions the destination ``JointPositions`` for the arm
      */
-    abstract fun moveToJointPositions(positions: JointPositions, extra: Struct)
+    abstract override fun moveToJointPositions(positions: JointPositions, extra: Struct)
 
     /**
      * Move each joint on the arm to the corresponding angle specified in ``positions``.
@@ -101,7 +101,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
      *          ``JointPositions`` can have one attribute, ``values``, a list of joint positions with rotational values (degrees)
      *           and translational values (mm).
      */
-    abstract fun getJointPositions(extra: Struct): JointPositions
+    abstract override fun getJointPositions(extra: Struct): JointPositions
 
     /**
      * Get the JointPositions representing the current position of the arm.
@@ -117,7 +117,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
     /**
      * Stop all motion of the arm. It is assumed that the arm stops immediately.
      */
-    abstract fun stop(extra: Struct)
+    abstract override fun stop(extra: Struct)
 
     /**
      * Stop all motion of the arm. It is assumed that the arm stops immediately.
@@ -130,7 +130,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
      * Get if the arm is currently moving.
      * @return whether the arm is moving
      */
-    abstract fun isMoving(): Boolean
+    abstract override fun isMoving(): Boolean
 
 
     /**
@@ -140,7 +140,7 @@ abstract class Arm(name: String) : Component(SUBTYPE, named(name)) {
      *          Viam's kinematic parameter format (spatial vector algebra) (``KinematicsFileFormat.KINEMATICS_FILE_FORMAT_SVA``),
      *          and the second [1] value represents the byte contents of the file.
      */
-    abstract fun getKinematics(extra: Struct): Pair<KinematicsFileFormat, ByteArray>
+    abstract override fun getKinematics(extra: Struct): Pair<KinematicsFileFormat, ByteArray>
 
     /**
      * Get the kinematics information associated with the arm.

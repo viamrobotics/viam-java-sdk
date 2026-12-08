@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * PoseTracker represents a physical pose or motion tracking device.
  */
-public abstract class PoseTracker extends Component {
+public abstract class PoseTracker extends Component implements PoseTrackerApi {
 
     public static final Subtype SUBTYPE = new Subtype(
             Subtype.NAMESPACE_RDK,

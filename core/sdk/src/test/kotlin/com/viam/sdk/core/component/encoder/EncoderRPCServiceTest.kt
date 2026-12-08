@@ -58,7 +58,7 @@ class EncoderRPCServiceTest {
         ).thenReturn(23.0f to PositionType.POSITION_TYPE_TICKS_COUNT)
         var request = GetPositionRequest.newBuilder().setName(encoder.name.name).build()
         var pos = client.getPosition(request)
-        verify(encoder).getPosition(Struct.getDefaultInstance())
+        verify(encoder).getPosition(null, Struct.getDefaultInstance())
         assertEquals(23.0f, pos.value)
         assertEquals(PositionType.POSITION_TYPE_TICKS_COUNT, pos.positionType)
 

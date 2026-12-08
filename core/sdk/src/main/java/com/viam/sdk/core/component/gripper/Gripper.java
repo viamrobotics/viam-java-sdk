@@ -14,7 +14,7 @@ import java.util.Optional;
 /**
  * Gripper represents a physical robotic gripper.
  */
-public abstract class Gripper extends Component {
+public abstract class Gripper extends Component implements GripperApi {
 
   public static final Subtype SUBTYPE = new Subtype(
       Subtype.NAMESPACE_RDK,

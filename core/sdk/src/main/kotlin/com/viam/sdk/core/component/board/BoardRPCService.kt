@@ -12,9 +12,10 @@ import io.grpc.stub.StreamObserver
 import java.util.*
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
+import kotlin.time.toJavaDuration
 
 internal class BoardRPCService(private val manager: ResourceManager) : BoardServiceGrpc.BoardServiceImplBase(),
-    ResourceRPCService<Board> {
+    ResourceRPCService<BoardApi> {
 
     override fun setGPIO(
         request: SetGPIORequest, responseObserver: StreamObserver<SetGPIOResponse>
@@ -120,7 +121,9 @@ internal class BoardRPCService(private val manager: ResourceManager) : BoardServ
     ) {
         val board = getResource(Board.named(request.name))
         board.setPowerMode(
-            request.powerMode, Durations.toNanos(request.duration).toDuration(DurationUnit.NANOSECONDS), request.extra
+            request.powerMode,
+            Durations.toNanos(request.duration).toDuration(DurationUnit.NANOSECONDS).toJavaDuration(),
+            request.extra
         )
         responseObserver.onNext(
             SetPowerModeResponse.newBuilder().build()
@@ -157,8 +160,8 @@ internal class BoardRPCService(private val manager: ResourceManager) : BoardServ
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<Board> {
-        return Board::class.java
+    override fun getResourceClass(): Class<BoardApi> {
+        return BoardApi::class.java
     }
 
     override fun getManager(): ResourceManager {

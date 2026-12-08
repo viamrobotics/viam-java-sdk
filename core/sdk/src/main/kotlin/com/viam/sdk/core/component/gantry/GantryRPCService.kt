@@ -10,7 +10,7 @@ import io.grpc.stub.StreamObserver
 import java.util.*
 
 internal class GantryRPCService(private val manager: ResourceManager) : GantryServiceGrpc.GantryServiceImplBase(),
-    ResourceRPCService<Gantry> {
+    ResourceRPCService<GantryApi> {
 
     override fun getPosition(
         request: GetPositionRequest, responseObserver: StreamObserver<GetPositionResponse>
@@ -92,8 +92,8 @@ internal class GantryRPCService(private val manager: ResourceManager) : GantrySe
     }
 
 
-    override fun getResourceClass(): Class<Gantry> {
-        return Gantry::class.java
+    override fun getResourceClass(): Class<GantryApi> {
+        return GantryApi::class.java
     }
 
     override fun getManager(): ResourceManager {

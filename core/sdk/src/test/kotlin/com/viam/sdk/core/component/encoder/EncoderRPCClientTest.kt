@@ -52,7 +52,7 @@ class EncoderRPCClientTest {
             )
         ).thenReturn(23.0f to PositionType.POSITION_TYPE_TICKS_COUNT)
         var pos = client.getPosition()
-        verify(encoder).getPosition(Struct.getDefaultInstance())
+        verify(encoder).getPosition(null, Struct.getDefaultInstance())
         assertEquals(23.0f, pos.first)
         assertEquals(PositionType.POSITION_TYPE_TICKS_COUNT, pos.second)
 

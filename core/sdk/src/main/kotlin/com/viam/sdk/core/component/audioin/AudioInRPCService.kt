@@ -10,7 +10,7 @@ import java.util.*
 
 internal class AudioInRPCService(private val manager: ResourceManager) :
     AudioInServiceGrpc.AudioInServiceImplBase(),
-    ResourceRPCService<AudioIn> {
+    ResourceRPCService<AudioInApi> {
 
     override fun getAudio(request: Audioin.GetAudioRequest, responseObserver: StreamObserver<Audioin.GetAudioResponse>) {
         val audioIn = getResource(AudioIn.named(request.name))
@@ -46,8 +46,8 @@ internal class AudioInRPCService(private val manager: ResourceManager) :
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<AudioIn> {
-        return AudioIn::class.java
+    override fun getResourceClass(): Class<AudioInApi> {
+        return AudioInApi::class.java
     }
 
     override fun getManager(): ResourceManager {

@@ -12,7 +12,7 @@ import viam.app.v1.Robot.ComponentConfig;
 /**
  * The base requirements for a Resource
  */
-public abstract class Resource {
+public abstract class Resource implements ResourceApi {
 
   private final Subtype subtype;
   private final Common.ResourceName name;
@@ -49,6 +49,7 @@ public abstract class Resource {
    * @param command the command to execute
    * @return        result of the executed command
    */
+  @Override
   public Struct doCommand(Map<String, Value> command) {
     throw new MethodNotImplementedException("do_command");
   }
