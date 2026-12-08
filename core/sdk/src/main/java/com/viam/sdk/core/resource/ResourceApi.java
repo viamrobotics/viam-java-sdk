@@ -9,8 +9,9 @@ import java.util.Map;
  * example {@code CameraApi}), which is what that API's RPC service calls into.
  *
  * <p>Because APIs are interfaces, one object can serve several of them: a class that extends
- * {@code Component} and implements both {@code CameraApi} and {@code SensorApi} passes both APIs'
- * RPC services. Shared methods such as {@link #doCommand} are implemented once.
+ * {@code Component} and implements both {@code CameraApi} and {@code SensorApi} can be registered
+ * under both APIs with {@link Registry#registerMultiApi}. Shared methods such as {@link #doCommand}
+ * are implemented once.
  */
 public interface ResourceApi {
 

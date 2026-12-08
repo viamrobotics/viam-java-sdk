@@ -6,7 +6,9 @@ import static com.viam.sdk.core.resource.Subtype.RESOURCE_TYPE_SERVICE;
 import com.viam.common.v1.Common;
 import com.viam.common.v1.Common.ResourceName;
 import com.viam.robot.v1.Robot;
+import com.viam.sdk.core.resource.CompositeResource;
 import com.viam.sdk.core.resource.Model;
+import com.viam.sdk.core.resource.MultiApiResource;
 import com.viam.sdk.core.resource.Registry;
 import com.viam.sdk.core.resource.Registry.SubtypeModel;
 import com.viam.sdk.core.resource.Resource;
@@ -29,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -103,6 +106,11 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
 
   abstract protected ServerBuilder<?> getServerBuilder();
 
+  /** The server holding this module's resources. Visible for tests. */
+  Server getServer() {
+    return server;
+  }
+
   public synchronized void setReady(boolean ready) {
     this.isReady = ready;
   }
@@ -158,9 +166,110 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
     final ComponentConfig config = request.getConfig();
     final Subtype subtype = new Subtype(config.getApi());
     final Model model = new Model(config.getModel());
+    validateCompositeDeclaration(model);
     final ResourceCreator creator = Registry.lookupResourceCreator(subtype, model);
-    final Resource resource = creator.apply(config, deps);
-    server.add(resource);
+    final Resource resource = wrapSingleObjectComposite(config, model,
+        creator.apply(config, deps));
+    try {
+      checkBuiltResource(config, model, resource);
+      // For a composite, this adds each API's resource under its own name, or nothing at all.
+      server.add(resource);
+    } catch (final RuntimeException e) {
+      try {
+        resource.close();
+      } catch (final RuntimeException closeError) {
+        e.addSuppressed(closeError);
+      }
+      throw e;
+    }
+  }
+
+  /**
+   * A composite model may build one object that implements every declared API's interface (for
+   * example a class implementing both {@code CameraApi} and {@code SensorApi}) instead of composing
+   * per-API facades. Wrap such an object as a composite serving each declared API, so it is stored
+   * under every API's name; {@link #checkBuiltResource} then checks it implements each interface.
+   */
+  private static Resource wrapSingleObjectComposite(final ComponentConfig config,
+      final Model model, final Resource resource) {
+    final List<Subtype> declared = Registry.apisForModel(model);
+    if (declared.isEmpty() || resource instanceof MultiApiResource) {
+      return resource;
+    }
+    final Map<Subtype, Resource> byApi = new HashMap<>();
+    for (final Subtype api : declared) {
+      byApi.put(api, resource);
+    }
+    return new CompositeResource(config.getName(), byApi);
+  }
+
+  /**
+   * Reject a model registered under several APIs one at a time instead of with
+   * {@link Registry#registerMultiApi}: each API would get its own, unrelated object.
+   */
+  private static void validateCompositeDeclaration(final Model model) {
+    if (Registry.registeredApisForModel(model).size() > 1
+        && Registry.apisForModel(model).isEmpty()) {
+      throw new IllegalStateException(String.format(
+          "model %s is registered under multiple APIs but was not declared as a composite; "
+              + "serve one model under several APIs with Registry.registerMultiApi", model));
+    }
+  }
+
+  /**
+   * Check that what a constructor built matches how its model was registered: a composite model
+   * must build a composite serving exactly its declared APIs, with a resource implementing each
+   * API's interface, under the configured name; an ordinary model must not build a composite. A
+   * single object has already been wrapped by {@link #wrapSingleObjectComposite}.
+   */
+  private void checkBuiltResource(final ComponentConfig config, final Model model,
+      final Resource resource) {
+    final List<Subtype> declared = Registry.apisForModel(model);
+    if (declared.isEmpty()) {
+      if (resource instanceof MultiApiResource
+          && ((MultiApiResource) resource).getApis().size() > 1) {
+        throw new IllegalStateException(String.format(
+            "model %s built a composite but was not declared as one; register it with "
+                + "Registry.registerMultiApi", model));
+      }
+      return;
+    }
+
+    final MultiApiResource composite = (MultiApiResource) resource;
+    if (!composite.getApis().equals(declared)) {
+      throw new IllegalStateException(String.format(
+          "model %s is declared under APIs %s but its constructor built a composite serving %s",
+          model, declared, composite.getApis()));
+    }
+    if (!resource.getName().getName().equals(config.getName())) {
+      throw new IllegalStateException(String.format(
+          "model %s built a composite named \"%s\" for a resource configured as \"%s\"",
+          model, resource.getName().getName(), config.getName()));
+    }
+    for (final Subtype api : declared) {
+      final Resource sub = composite.resourceForApi(api).orElseThrow(IllegalStateException::new);
+      final Optional<Class<?>> expected = Registry.lookupSubtype(api).getCreateRPCService()
+          .map(createService -> (Class<?>) createService.apply(server).getResourceClass());
+      if (expected.isPresent() && !expected.get().isInstance(sub)) {
+        throw new IllegalStateException(String.format(
+            "model %s does not implement declared API %s: its resource for that API is a %s, which does not implement %s",
+            model, api, sub.getClass().getName(), expected.get().getName()));
+      }
+    }
+  }
+
+  /**
+   * Stop a resource before it is removed or rebuilt. For a composite, each distinct per-API
+   * resource that is Stoppable is stopped once.
+   */
+  private static void stopForRemoval(final Resource resource) {
+    final Set<Resource> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+    for (final Subtype api : CompositeResource.apisOf(resource)) {
+      final Resource part = CompositeResource.subresourceForApi(resource, api).orElse(resource);
+      if (seen.add(part) && part instanceof Stoppable) {
+        ((Stoppable) part).stop(Optional.empty());
+      }
+    }
   }
 
   public void reconfigureResource(final ReconfigureResourceRequest request) {
@@ -174,13 +283,14 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
         .setSubtype(subtype.getResourceSubtype())
         .setName(config.getName())
         .build();
-    final Resource resource = server.getResource(Resource.class, name);
+    // For a composite, act on the whole device rather than the one API in the config: every API's
+    // resource is rebuilt together, unless the composite itself knows how to reconfigure.
+    final Resource resource = server.getComposite(name)
+        .orElseGet(() -> server.getResource(Resource.class, name));
     if (resource instanceof Reconfigurable) {
       ((Reconfigurable) resource).reconfigure(config, deps);
     } else {
-      if (resource instanceof Stoppable) {
-        ((Stoppable) resource).stop(Optional.empty());
-      }
+      stopForRemoval(resource);
       server.removeResource(name);
       this.addResource(AddResourceRequest.newBuilder()
           .setConfig(config)
@@ -191,12 +301,12 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
 
   public void removeResource(final RemoveResourceRequest request) {
     final ResourceName name = Utils.resourceNameFromString(request.getName());
-    final Resource resource = server.getResource(Resource.class, name);
+    final Resource resource = server.getComposite(name)
+        .orElseGet(() -> server.getResource(Resource.class, name));
     try {
-      if (resource instanceof Stoppable) {
-        ((Stoppable) resource).stop(Optional.empty());
-      }
+      stopForRemoval(resource);
     } finally {
+      // For a composite, this removes every API's name and closes it once.
       server.removeResource(name);
     }
   }

@@ -155,6 +155,24 @@ public class Registry {
   }
 
   /**
+   * Every API the given model is registered under, sorted, whether or not it was declared a
+   * composite. Used to catch a model registered under several APIs one at a time, which would build
+   * a separate, unrelated object per API instead of one composite.
+   *
+   * @param model The Model of the resource
+   * @return The sorted APIs, or an empty list if the model is not registered
+   */
+  public static synchronized List<Subtype> registeredApisForModel(final Model model) {
+    final List<Subtype> apis = new ArrayList<>();
+    for (final SubtypeModel key : resources.keySet()) {
+      if (key.model.equals(model)) {
+        apis.add(key.subtype);
+      }
+    }
+    return sortApis(apis);
+  }
+
+  /**
    * Dedupe and sort APIs by their "namespace:type:subtype" string. This matches the RDK's ordering,
    * so every SDK picks the same canonical API for a composite.
    */

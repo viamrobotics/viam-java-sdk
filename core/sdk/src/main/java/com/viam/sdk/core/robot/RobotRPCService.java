@@ -28,8 +28,10 @@ import com.viam.sdk.core.resource.Subtype;
 import io.grpc.stub.StreamObserver;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -53,9 +55,11 @@ public class RobotRPCService extends RobotServiceImplBase {
     responseObserver.onNext(ResourceNamesResponse.newBuilder()
         .addAllResources(manager.resourceNames().stream()
             // If the resource is a MovementSensor, DO NOT include Sensor as well
-            // (it will get added via MovementSensor)
+            // (it will get added via MovementSensor). A composite that serves both APIs
+            // genuinely has a sensor API, so keep its sensor name.
             .filter(name -> !(name.getSubtype().equals(Sensor.SUBTYPE.getResourceSubtype())
-                && manager.isManaging(MovementSensor.named(name.getName()))))
+                && manager.isManaging(MovementSensor.named(name.getName()))
+                && !manager.getComposite(name).isPresent()))
             .collect(Collectors.toList()))
         .build());
     responseObserver.onCompleted();
@@ -148,6 +152,9 @@ public class RobotRPCService extends RobotServiceImplBase {
       extras.put(extra.getName(), extra.getParams());
     }
 
+    // One object can be stored under several names (a composite's per-API parts, or one object
+    // serving several APIs), so stop each distinct object only once.
+    final Set<Resource> stopped = Collections.newSetFromMap(new IdentityHashMap<>());
     for (final ResourceName name : manager.resourceNames()) {
       final Resource res;
       try {
@@ -156,11 +163,13 @@ public class RobotRPCService extends RobotServiceImplBase {
         continue;
       }
 
-      if (res instanceof Stoppable) {
+      if (res instanceof Stoppable && stopped.add(res)) {
         try {
-          ((Stoppable) res).stop(Optional.ofNullable(extras.get(res.getName())));
+          ((Stoppable) res).stop(Optional.ofNullable(extras.get(name)));
         } catch (final Throwable t) {
-          failed.add(name.getName());
+          if (!failed.contains(name.getName())) {
+            failed.add(name.getName());
+          }
         }
       }
     }
