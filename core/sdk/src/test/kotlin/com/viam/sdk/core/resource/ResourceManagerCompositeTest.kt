@@ -139,4 +139,29 @@ class ResourceManagerCompositeTest {
         }
         assertTrue(manager.isManaging(resourceName(camera, "x")))
     }
+
+    @Test
+    fun lookupForAnApiWithNoResourceDoesNotReturnAnotherApiWithTheSameName() {
+        // A composite also serving a custom API that has no client here.
+        val gizmo = Subtype("acme", Subtype.RESOURCE_TYPE_COMPONENT, "gizmo")
+        val manager = ResourceManager(listOf(FakeResource(sensor, "combo"), FakeResource(movementSensor, "combo")))
+
+        assertThrows<ResourceNotFoundException> { manager.getResource(Resource::class.java, resourceName(gizmo, "combo")) }
+    }
+
+    @Test
+    fun shortNameFindsAUniqueRemoteResourceOfTheSameApi() {
+        val remoteCamera = FakeResource(camera, "myremote:dev")
+        val manager = ResourceManager(listOf(remoteCamera, FakeResource(sensor, "other")))
+
+        assertSame(remoteCamera, manager.getResource(Resource::class.java, resourceName(camera, "dev")))
+        assertThrows<ResourceNotFoundException> { manager.getResource(Resource::class.java, resourceName(sensor, "dev")) }
+    }
+
+    @Test
+    fun ambiguousShortNameIsNotFound() {
+        val manager = ResourceManager(listOf(FakeResource(camera, "r1:dev"), FakeResource(camera, "r2:dev")))
+
+        assertThrows<ResourceNotFoundException> { manager.getResource(Resource::class.java, resourceName(camera, "dev")) }
+    }
 }

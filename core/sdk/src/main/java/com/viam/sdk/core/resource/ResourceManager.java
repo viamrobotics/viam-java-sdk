@@ -264,18 +264,14 @@ public class ResourceManager implements Closeable {
     }
 
     private void indexShortName(final Common.ResourceName name) {
-        final String shortName;
-        if (name.getName().contains(":")) {
-            final String[] parts = name.getName().split("-");
-            shortName = parts[parts.length - 1];
-        } else {
-            shortName = name.getName();
-        }
+        // Remote resources are named "remote:name".
+        final String[] parts = name.getName().split(":");
+        final String shortName = parts[parts.length - 1];
 
-        if (shortToLongName.containsKey(shortName) && !shortToLongName.get(shortName).contains(name)) {
-            shortToLongName.get(shortName).add(name);
-        } else if (!shortToLongName.containsKey(shortName)) {
-            shortToLongName.put(shortName, new ArrayList<>());
+        final List<Common.ResourceName> longNames =
+                shortToLongName.computeIfAbsent(shortName, k -> new ArrayList<>());
+        if (!longNames.contains(name)) {
+            longNames.add(name);
         }
     }
 
@@ -298,16 +294,28 @@ public class ResourceManager implements Closeable {
                 return resourceClass.cast(resourceRaw);
             }
         }
-        if (shortToLongName.containsKey(name.getName())
-                && shortToLongName.get(name.getName()).size() == 1) {
-            final Common.ResourceName longName = shortToLongName.get(name.getName()).get(0);
-            // Only follow the short name to a different, managed resource; otherwise this would
-            // recurse forever on a name that is no longer managed.
-            if (!longName.equals(name) && resources.containsKey(longName)) {
-                return getResource(resourceClass, longName);
+        // Fall back to the one resource of the same API with this short name, e.g. "myremote:dev".
+        // Same API only, since a composite's other APIs share its name.
+        final List<Common.ResourceName> matches = new ArrayList<>();
+        for (final Common.ResourceName longName :
+                shortToLongName.getOrDefault(name.getName(), Collections.emptyList())) {
+            if (!longName.equals(name) && sameApi(longName, name) && resources.containsKey(longName)) {
+                matches.add(longName);
+            }
+        }
+        if (matches.size() == 1) {
+            final Resource resourceRaw = resources.get(matches.get(0));
+            if (resourceClass.isAssignableFrom(resourceRaw.getClass())) {
+                return resourceClass.cast(resourceRaw);
             }
         }
         throw new ResourceNotFoundException(name.getSubtype(), name.getName());
+    }
+
+    private static boolean sameApi(final Common.ResourceName a, final Common.ResourceName b) {
+        return a.getNamespace().equals(b.getNamespace())
+                && a.getType().equals(b.getType())
+                && a.getSubtype().equals(b.getSubtype());
     }
 
     /**
