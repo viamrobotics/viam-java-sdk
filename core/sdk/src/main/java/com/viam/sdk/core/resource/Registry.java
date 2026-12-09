@@ -4,7 +4,13 @@ import com.viam.sdk.core.exception.DuplicateModelException;
 import com.viam.sdk.core.exception.DuplicateResourceSubtypeException;
 import com.viam.sdk.core.exception.ModelNotFoundException;
 import com.viam.sdk.core.exception.ResourceSubtypeNotFoundException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -23,6 +29,22 @@ public class Registry {
 
   private static final Map<Subtype, ResourceRegistration<? extends Resource>> subtypes = new HashMap<>();
   private static final Map<SubtypeModel, ResourceCreatorRegistration> resources = new HashMap<>();
+
+  /**
+   * For each composite model (one model serving several APIs), the sorted set of APIs it serves.
+   * Ordinary single-API models have no entry.
+   */
+  private static final Map<Model, List<Subtype>> multiApiByModel = new HashMap<>();
+
+  /**
+   * APIs that carry kinematics. A composite may serve at most one of them, because the frame system
+   * gives each device a single kinematic model.
+   */
+  private static final Set<Subtype> KINEMATIC_APIS = new HashSet<>(Arrays.asList(
+      new Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "arm"),
+      new Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "gantry"),
+      new Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "gripper")
+  ));
 
   /**
    * Register a Subtype with the Registry
@@ -59,8 +81,110 @@ public class Registry {
     if (resources.containsKey(key)) {
       throw new DuplicateModelException(subtype, model);
     }
+    // A model already declared as a composite may not also be registered under an API outside its
+    // declared set: that API would be served by a separate, unrelated object.
+    final List<Subtype> compositeApis = multiApiByModel.get(model);
+    if (compositeApis != null && !compositeApis.contains(subtype)) {
+      throw new DuplicateModelException(subtype, model);
+    }
 
     resources.put(key, registration);
+  }
+
+  /**
+   * Register one Model under several co-equal APIs (a "composite"). The single registration
+   * (creator and validator) is registered under every API, and the set of APIs is recorded so it can
+   * be read back with {@link #apisForModel(Model)}. With a single API this behaves like
+   * {@link #registerResourceCreator(Subtype, Model, ResourceCreatorRegistration)}.
+   *
+   * <p>Everything is validated before anything is registered, so a failed call leaves the registry
+   * unchanged.
+   *
+   * @param apis         The APIs the model serves; must be non-empty
+   * @param model        The Model of the resource
+   * @param registration The registration functions of the model
+   * @throws IllegalArgumentException if apis is empty or contains more than one kinematic API (arm,
+   *                                  gantry, gripper)
+   * @throws DuplicateModelException  if the model is already registered under any API
+   */
+  public static synchronized void registerMultiApi(
+      final List<Subtype> apis,
+      final Model model,
+      final ResourceCreatorRegistration registration
+  ) throws DuplicateModelException {
+    if (apis == null || apis.isEmpty()) {
+      throw new IllegalArgumentException(
+          String.format("registerMultiApi requires at least one API for model %s", model));
+    }
+    final List<Subtype> sorted = sortApis(apis);
+
+    final long kinematic = sorted.stream().filter(KINEMATIC_APIS::contains).count();
+    if (kinematic > 1) {
+      throw new IllegalArgumentException(String.format(
+          "model %s registers %d kinematic APIs; a composite may serve at most one (arm, gantry, or gripper)",
+          model, kinematic));
+    }
+
+    for (final SubtypeModel existing : resources.keySet()) {
+      if (existing.model.equals(model)) {
+        throw new DuplicateModelException(existing.subtype, model);
+      }
+    }
+
+    for (final Subtype api : sorted) {
+      resources.put(new SubtypeModel(api, model), registration);
+    }
+    if (sorted.size() > 1) {
+      multiApiByModel.put(model, sorted);
+    }
+  }
+
+  /**
+   * The APIs a composite model serves, sorted by API string (so the first is the canonical API).
+   * Returns an empty list for an ordinary single-API model or an unregistered model.
+   *
+   * @param model The Model of the resource
+   * @return The sorted APIs, or an empty list
+   */
+  public static synchronized List<Subtype> apisForModel(final Model model) {
+    final List<Subtype> apis = multiApiByModel.get(model);
+    if (apis == null) {
+      return Collections.emptyList();
+    }
+    return new ArrayList<>(apis);
+  }
+
+  /**
+   * Every API the given model is registered under, sorted, whether or not it was declared a
+   * composite. Used to catch a model registered under several APIs one at a time, which would build
+   * a separate, unrelated object per API instead of one composite.
+   *
+   * @param model The Model of the resource
+   * @return The sorted APIs, or an empty list if the model is not registered
+   */
+  public static synchronized List<Subtype> registeredApisForModel(final Model model) {
+    final List<Subtype> apis = new ArrayList<>();
+    for (final SubtypeModel key : resources.keySet()) {
+      if (key.model.equals(model)) {
+        apis.add(key.subtype);
+      }
+    }
+    return sortApis(apis);
+  }
+
+  /**
+   * Dedupe and sort APIs by their "namespace:type:subtype" string. This matches the RDK's ordering,
+   * so every SDK picks the same canonical API for a composite.
+   */
+  static List<Subtype> sortApis(final Iterable<Subtype> apis) {
+    final List<Subtype> list = new ArrayList<>();
+    for (final Subtype api : apis) {
+      if (!list.contains(api)) {
+        list.add(api);
+      }
+    }
+    list.sort(Comparator.comparing(Subtype::toString));
+    return list;
   }
 
   /**
