@@ -405,6 +405,36 @@ public final class GripperServiceGrpc {
     return getGetGeometriesMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.viam.common.v1.Common.Get3DModelsRequest,
+      com.viam.common.v1.Common.Get3DModelsResponse> getGet3DModelsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "Get3DModels",
+      requestType = com.viam.common.v1.Common.Get3DModelsRequest.class,
+      responseType = com.viam.common.v1.Common.Get3DModelsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.viam.common.v1.Common.Get3DModelsRequest,
+      com.viam.common.v1.Common.Get3DModelsResponse> getGet3DModelsMethod() {
+    io.grpc.MethodDescriptor<com.viam.common.v1.Common.Get3DModelsRequest, com.viam.common.v1.Common.Get3DModelsResponse> getGet3DModelsMethod;
+    if ((getGet3DModelsMethod = GripperServiceGrpc.getGet3DModelsMethod) == null) {
+      synchronized (GripperServiceGrpc.class) {
+        if ((getGet3DModelsMethod = GripperServiceGrpc.getGet3DModelsMethod) == null) {
+          GripperServiceGrpc.getGet3DModelsMethod = getGet3DModelsMethod =
+              io.grpc.MethodDescriptor.<com.viam.common.v1.Common.Get3DModelsRequest, com.viam.common.v1.Common.Get3DModelsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "Get3DModels"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  com.viam.common.v1.Common.Get3DModelsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  com.viam.common.v1.Common.Get3DModelsResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getGet3DModelsMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<com.viam.common.v1.Common.GetKinematicsRequest,
       com.viam.common.v1.Common.GetKinematicsResponse> getGetKinematicsMethod;
 
@@ -644,6 +674,16 @@ public final class GripperServiceGrpc {
 
     /**
      * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    default void get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request,
+        io.grpc.stub.StreamObserver<com.viam.common.v1.Common.Get3DModelsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGet3DModelsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetKinematics returns the kinematics file for the component
      * </pre>
      */
@@ -842,6 +882,17 @@ public final class GripperServiceGrpc {
 
     /**
      * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public void get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request,
+        io.grpc.stub.StreamObserver<com.viam.common.v1.Common.Get3DModelsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGet3DModelsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
      * GetKinematics returns the kinematics file for the component
      * </pre>
      */
@@ -1014,6 +1065,16 @@ public final class GripperServiceGrpc {
 
     /**
      * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public com.viam.common.v1.Common.Get3DModelsResponse get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGet3DModelsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
      * GetKinematics returns the kinematics file for the component
      * </pre>
      */
@@ -1181,6 +1242,16 @@ public final class GripperServiceGrpc {
     public com.viam.common.v1.Common.GetGeometriesResponse getGeometries(com.viam.common.v1.Common.GetGeometriesRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getGetGeometriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public com.viam.common.v1.Common.Get3DModelsResponse get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGet3DModelsMethod(), getCallOptions(), request);
     }
 
     /**
@@ -1369,6 +1440,17 @@ public final class GripperServiceGrpc {
 
     /**
      * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.viam.common.v1.Common.Get3DModelsResponse> get3DModels(
+        com.viam.common.v1.Common.Get3DModelsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGet3DModelsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
      * GetKinematics returns the kinematics file for the component
      * </pre>
      */
@@ -1392,7 +1474,8 @@ public final class GripperServiceGrpc {
   private static final int METHODID_DO_COMMAND = 10;
   private static final int METHODID_GET_STATUS = 11;
   private static final int METHODID_GET_GEOMETRIES = 12;
-  private static final int METHODID_GET_KINEMATICS = 13;
+  private static final int METHODID_GET3DMODELS = 13;
+  private static final int METHODID_GET_KINEMATICS = 14;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1462,6 +1545,10 @@ public final class GripperServiceGrpc {
         case METHODID_GET_GEOMETRIES:
           serviceImpl.getGeometries((com.viam.common.v1.Common.GetGeometriesRequest) request,
               (io.grpc.stub.StreamObserver<com.viam.common.v1.Common.GetGeometriesResponse>) responseObserver);
+          break;
+        case METHODID_GET3DMODELS:
+          serviceImpl.get3DModels((com.viam.common.v1.Common.Get3DModelsRequest) request,
+              (io.grpc.stub.StreamObserver<com.viam.common.v1.Common.Get3DModelsResponse>) responseObserver);
           break;
         case METHODID_GET_KINEMATICS:
           serviceImpl.getKinematics((com.viam.common.v1.Common.GetKinematicsRequest) request,
@@ -1577,6 +1664,13 @@ public final class GripperServiceGrpc {
               com.viam.common.v1.Common.GetGeometriesResponse>(
                 service, METHODID_GET_GEOMETRIES)))
         .addMethod(
+          getGet3DModelsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.viam.common.v1.Common.Get3DModelsRequest,
+              com.viam.common.v1.Common.Get3DModelsResponse>(
+                service, METHODID_GET3DMODELS)))
+        .addMethod(
           getGetKinematicsMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
             new MethodHandlers<
@@ -1608,6 +1702,7 @@ public final class GripperServiceGrpc {
               .addMethod(getDoCommandMethod())
               .addMethod(getGetStatusMethod())
               .addMethod(getGetGeometriesMethod())
+              .addMethod(getGet3DModelsMethod())
               .addMethod(getGetKinematicsMethod())
               .build();
         }

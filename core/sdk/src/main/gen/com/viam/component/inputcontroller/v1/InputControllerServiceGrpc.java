@@ -225,6 +225,36 @@ public final class InputControllerServiceGrpc {
     return getGetGeometriesMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.viam.common.v1.Common.Get3DModelsRequest,
+      com.viam.common.v1.Common.Get3DModelsResponse> getGet3DModelsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "Get3DModels",
+      requestType = com.viam.common.v1.Common.Get3DModelsRequest.class,
+      responseType = com.viam.common.v1.Common.Get3DModelsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.viam.common.v1.Common.Get3DModelsRequest,
+      com.viam.common.v1.Common.Get3DModelsResponse> getGet3DModelsMethod() {
+    io.grpc.MethodDescriptor<com.viam.common.v1.Common.Get3DModelsRequest, com.viam.common.v1.Common.Get3DModelsResponse> getGet3DModelsMethod;
+    if ((getGet3DModelsMethod = InputControllerServiceGrpc.getGet3DModelsMethod) == null) {
+      synchronized (InputControllerServiceGrpc.class) {
+        if ((getGet3DModelsMethod = InputControllerServiceGrpc.getGet3DModelsMethod) == null) {
+          InputControllerServiceGrpc.getGet3DModelsMethod = getGet3DModelsMethod =
+              io.grpc.MethodDescriptor.<com.viam.common.v1.Common.Get3DModelsRequest, com.viam.common.v1.Common.Get3DModelsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "Get3DModels"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  com.viam.common.v1.Common.Get3DModelsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  com.viam.common.v1.Common.Get3DModelsResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getGet3DModelsMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -361,6 +391,16 @@ public final class InputControllerServiceGrpc {
         io.grpc.stub.StreamObserver<com.viam.common.v1.Common.GetGeometriesResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetGeometriesMethod(), responseObserver);
     }
+
+    /**
+     * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    default void get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request,
+        io.grpc.stub.StreamObserver<com.viam.common.v1.Common.Get3DModelsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGet3DModelsMethod(), responseObserver);
+    }
   }
 
   /**
@@ -473,6 +513,17 @@ public final class InputControllerServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getGetGeometriesMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public void get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request,
+        io.grpc.stub.StreamObserver<com.viam.common.v1.Common.Get3DModelsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGet3DModelsMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -566,6 +617,16 @@ public final class InputControllerServiceGrpc {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getGetGeometriesMethod(), getCallOptions(), request);
     }
+
+    /**
+     * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public com.viam.common.v1.Common.Get3DModelsResponse get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGet3DModelsMethod(), getCallOptions(), request);
+    }
   }
 
   /**
@@ -658,6 +719,16 @@ public final class InputControllerServiceGrpc {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getGetGeometriesMethod(), getCallOptions(), request);
     }
+
+    /**
+     * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public com.viam.common.v1.Common.Get3DModelsResponse get3DModels(com.viam.common.v1.Common.Get3DModelsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGet3DModelsMethod(), getCallOptions(), request);
+    }
   }
 
   /**
@@ -745,6 +816,17 @@ public final class InputControllerServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getGetGeometriesMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * Get3DModels returns the 3D models of the component
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.viam.common.v1.Common.Get3DModelsResponse> get3DModels(
+        com.viam.common.v1.Common.Get3DModelsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGet3DModelsMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_GET_CONTROLS = 0;
@@ -754,6 +836,7 @@ public final class InputControllerServiceGrpc {
   private static final int METHODID_DO_COMMAND = 4;
   private static final int METHODID_GET_STATUS = 5;
   private static final int METHODID_GET_GEOMETRIES = 6;
+  private static final int METHODID_GET3DMODELS = 7;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -799,6 +882,10 @@ public final class InputControllerServiceGrpc {
         case METHODID_GET_GEOMETRIES:
           serviceImpl.getGeometries((com.viam.common.v1.Common.GetGeometriesRequest) request,
               (io.grpc.stub.StreamObserver<com.viam.common.v1.Common.GetGeometriesResponse>) responseObserver);
+          break;
+        case METHODID_GET3DMODELS:
+          serviceImpl.get3DModels((com.viam.common.v1.Common.Get3DModelsRequest) request,
+              (io.grpc.stub.StreamObserver<com.viam.common.v1.Common.Get3DModelsResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -867,6 +954,13 @@ public final class InputControllerServiceGrpc {
               com.viam.common.v1.Common.GetGeometriesRequest,
               com.viam.common.v1.Common.GetGeometriesResponse>(
                 service, METHODID_GET_GEOMETRIES)))
+        .addMethod(
+          getGet3DModelsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.viam.common.v1.Common.Get3DModelsRequest,
+              com.viam.common.v1.Common.Get3DModelsResponse>(
+                service, METHODID_GET3DMODELS)))
         .build();
   }
 
@@ -886,6 +980,7 @@ public final class InputControllerServiceGrpc {
               .addMethod(getDoCommandMethod())
               .addMethod(getGetStatusMethod())
               .addMethod(getGetGeometriesMethod())
+              .addMethod(getGet3DModelsMethod())
               .build();
         }
       }
