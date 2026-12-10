@@ -134,8 +134,9 @@ public final class Billing {
      */
     USAGE_COST_TYPE_REMOTE_CONTROL(3),
     /**
-     * <code>USAGE_COST_TYPE_STANDARD_COMPUTE = 4;</code>
+     * <code>USAGE_COST_TYPE_STANDARD_COMPUTE = 4 [deprecated = true];</code>
      */
+    @java.lang.Deprecated
     USAGE_COST_TYPE_STANDARD_COMPUTE(4),
     /**
      * <code>USAGE_COST_TYPE_CLOUD_STORAGE = 5 [deprecated = true];</code>
@@ -239,6 +240,32 @@ public final class Billing {
      * <code>USAGE_COST_TYPE_AI_USAGE = 29;</code>
      */
     USAGE_COST_TYPE_AI_USAGE(29),
+    /**
+     * <code>USAGE_COST_TYPE_ML_TRAINING_COMPUTE = 30 [deprecated = true];</code>
+     */
+    @java.lang.Deprecated
+    USAGE_COST_TYPE_ML_TRAINING_COMPUTE(30),
+    /**
+     * <code>USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE = 31 [deprecated = true];</code>
+     */
+    @java.lang.Deprecated
+    USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE(31),
+    /**
+     * <code>USAGE_COST_TYPE_ML_INFERENCE_COMPUTE = 32;</code>
+     */
+    USAGE_COST_TYPE_ML_INFERENCE_COMPUTE(32),
+    /**
+     * <code>USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE = 33;</code>
+     */
+    USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE(33),
+    /**
+     * <code>USAGE_COST_TYPE_VISION_TRAINING_COMPUTE = 34;</code>
+     */
+    USAGE_COST_TYPE_VISION_TRAINING_COMPUTE(34),
+    /**
+     * <code>USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE = 35;</code>
+     */
+    USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE(35),
     UNRECOGNIZED(-1),
     ;
 
@@ -259,9 +286,9 @@ public final class Billing {
      */
     public static final int USAGE_COST_TYPE_REMOTE_CONTROL_VALUE = 3;
     /**
-     * <code>USAGE_COST_TYPE_STANDARD_COMPUTE = 4;</code>
+     * <code>USAGE_COST_TYPE_STANDARD_COMPUTE = 4 [deprecated = true];</code>
      */
-    public static final int USAGE_COST_TYPE_STANDARD_COMPUTE_VALUE = 4;
+    @java.lang.Deprecated public static final int USAGE_COST_TYPE_STANDARD_COMPUTE_VALUE = 4;
     /**
      * <code>USAGE_COST_TYPE_CLOUD_STORAGE = 5 [deprecated = true];</code>
      */
@@ -362,6 +389,30 @@ public final class Billing {
      * <code>USAGE_COST_TYPE_AI_USAGE = 29;</code>
      */
     public static final int USAGE_COST_TYPE_AI_USAGE_VALUE = 29;
+    /**
+     * <code>USAGE_COST_TYPE_ML_TRAINING_COMPUTE = 30 [deprecated = true];</code>
+     */
+    @java.lang.Deprecated public static final int USAGE_COST_TYPE_ML_TRAINING_COMPUTE_VALUE = 30;
+    /**
+     * <code>USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE = 31 [deprecated = true];</code>
+     */
+    @java.lang.Deprecated public static final int USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE_VALUE = 31;
+    /**
+     * <code>USAGE_COST_TYPE_ML_INFERENCE_COMPUTE = 32;</code>
+     */
+    public static final int USAGE_COST_TYPE_ML_INFERENCE_COMPUTE_VALUE = 32;
+    /**
+     * <code>USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE = 33;</code>
+     */
+    public static final int USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE_VALUE = 33;
+    /**
+     * <code>USAGE_COST_TYPE_VISION_TRAINING_COMPUTE = 34;</code>
+     */
+    public static final int USAGE_COST_TYPE_VISION_TRAINING_COMPUTE_VALUE = 34;
+    /**
+     * <code>USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE = 35;</code>
+     */
+    public static final int USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE_VALUE = 35;
 
 
     @java.lang.Override
@@ -415,6 +466,12 @@ public final class Billing {
         case 27: return USAGE_COST_TYPE_PREMIUM_MODULE;
         case 28: return USAGE_COST_TYPE_SIMULATION_COMPUTE;
         case 29: return USAGE_COST_TYPE_AI_USAGE;
+        case 30: return USAGE_COST_TYPE_ML_TRAINING_COMPUTE;
+        case 31: return USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE;
+        case 32: return USAGE_COST_TYPE_ML_INFERENCE_COMPUTE;
+        case 33: return USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE;
+        case 34: return USAGE_COST_TYPE_VISION_TRAINING_COMPUTE;
+        case 35: return USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE;
         default: return null;
       }
     }
@@ -5042,7 +5099,7 @@ public final class Billing {
      *
      * <code>double cloud_storage_usage_cost = 3 [json_name = "cloudStorageUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.cloud_storage_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=143
+     *     See app/v1/billing.proto;l=149
      * @return The cloudStorageUsageCost.
      */
     @java.lang.Deprecated double getCloudStorageUsageCost();
@@ -5050,7 +5107,7 @@ public final class Billing {
     /**
      * <code>double data_upload_usage_cost = 4 [json_name = "dataUploadUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_upload_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=144
+     *     See app/v1/billing.proto;l=150
      * @return The dataUploadUsageCost.
      */
     @java.lang.Deprecated double getDataUploadUsageCost();
@@ -5058,7 +5115,7 @@ public final class Billing {
     /**
      * <code>double data_egres_usage_cost = 5 [json_name = "dataEgresUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_egres_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=145
+     *     See app/v1/billing.proto;l=151
      * @return The dataEgresUsageCost.
      */
     @java.lang.Deprecated double getDataEgresUsageCost();
@@ -5066,7 +5123,7 @@ public final class Billing {
     /**
      * <code>double remote_control_usage_cost = 6 [json_name = "remoteControlUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.remote_control_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=146
+     *     See app/v1/billing.proto;l=152
      * @return The remoteControlUsageCost.
      */
     @java.lang.Deprecated double getRemoteControlUsageCost();
@@ -5074,7 +5131,7 @@ public final class Billing {
     /**
      * <code>double standard_compute_usage_cost = 7 [json_name = "standardComputeUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.standard_compute_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=147
+     *     See app/v1/billing.proto;l=153
      * @return The standardComputeUsageCost.
      */
     @java.lang.Deprecated double getStandardComputeUsageCost();
@@ -5082,7 +5139,7 @@ public final class Billing {
     /**
      * <code>double discount_amount = 8 [json_name = "discountAmount", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.discount_amount is deprecated.
-     *     See app/v1/billing.proto;l=148
+     *     See app/v1/billing.proto;l=154
      * @return The discountAmount.
      */
     @java.lang.Deprecated double getDiscountAmount();
@@ -5090,7 +5147,7 @@ public final class Billing {
     /**
      * <code>double total_usage_with_discount = 9 [json_name = "totalUsageWithDiscount", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_with_discount is deprecated.
-     *     See app/v1/billing.proto;l=149
+     *     See app/v1/billing.proto;l=155
      * @return The totalUsageWithDiscount.
      */
     @java.lang.Deprecated double getTotalUsageWithDiscount();
@@ -5098,7 +5155,7 @@ public final class Billing {
     /**
      * <code>double total_usage_without_discount = 10 [json_name = "totalUsageWithoutDiscount", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_without_discount is deprecated.
-     *     See app/v1/billing.proto;l=150
+     *     See app/v1/billing.proto;l=156
      * @return The totalUsageWithoutDiscount.
      */
     @java.lang.Deprecated double getTotalUsageWithoutDiscount();
@@ -5106,7 +5163,7 @@ public final class Billing {
     /**
      * <code>double per_machine_usage_cost = 11 [json_name = "perMachineUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.per_machine_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=151
+     *     See app/v1/billing.proto;l=157
      * @return The perMachineUsageCost.
      */
     @java.lang.Deprecated double getPerMachineUsageCost();
@@ -5114,7 +5171,7 @@ public final class Billing {
     /**
      * <code>double binary_data_cloud_storage_usage_cost = 12 [json_name = "binaryDataCloudStorageUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.binary_data_cloud_storage_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=152
+     *     See app/v1/billing.proto;l=158
      * @return The binaryDataCloudStorageUsageCost.
      */
     @java.lang.Deprecated double getBinaryDataCloudStorageUsageCost();
@@ -5122,7 +5179,7 @@ public final class Billing {
     /**
      * <code>double other_cloud_storage_usage_cost = 13 [json_name = "otherCloudStorageUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.other_cloud_storage_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=153
+     *     See app/v1/billing.proto;l=159
      * @return The otherCloudStorageUsageCost.
      */
     @java.lang.Deprecated double getOtherCloudStorageUsageCost();
@@ -5367,7 +5424,7 @@ public final class Billing {
      *
      * <code>double cloud_storage_usage_cost = 3 [json_name = "cloudStorageUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.cloud_storage_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=143
+     *     See app/v1/billing.proto;l=149
      * @return The cloudStorageUsageCost.
      */
     @java.lang.Override
@@ -5403,7 +5460,7 @@ public final class Billing {
     /**
      * <code>double data_upload_usage_cost = 4 [json_name = "dataUploadUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_upload_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=144
+     *     See app/v1/billing.proto;l=150
      * @return The dataUploadUsageCost.
      */
     @java.lang.Override
@@ -5431,7 +5488,7 @@ public final class Billing {
     /**
      * <code>double data_egres_usage_cost = 5 [json_name = "dataEgresUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_egres_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=145
+     *     See app/v1/billing.proto;l=151
      * @return The dataEgresUsageCost.
      */
     @java.lang.Override
@@ -5459,7 +5516,7 @@ public final class Billing {
     /**
      * <code>double remote_control_usage_cost = 6 [json_name = "remoteControlUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.remote_control_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=146
+     *     See app/v1/billing.proto;l=152
      * @return The remoteControlUsageCost.
      */
     @java.lang.Override
@@ -5487,7 +5544,7 @@ public final class Billing {
     /**
      * <code>double standard_compute_usage_cost = 7 [json_name = "standardComputeUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.standard_compute_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=147
+     *     See app/v1/billing.proto;l=153
      * @return The standardComputeUsageCost.
      */
     @java.lang.Override
@@ -5515,7 +5572,7 @@ public final class Billing {
     /**
      * <code>double discount_amount = 8 [json_name = "discountAmount", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.discount_amount is deprecated.
-     *     See app/v1/billing.proto;l=148
+     *     See app/v1/billing.proto;l=154
      * @return The discountAmount.
      */
     @java.lang.Override
@@ -5543,7 +5600,7 @@ public final class Billing {
     /**
      * <code>double total_usage_with_discount = 9 [json_name = "totalUsageWithDiscount", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_with_discount is deprecated.
-     *     See app/v1/billing.proto;l=149
+     *     See app/v1/billing.proto;l=155
      * @return The totalUsageWithDiscount.
      */
     @java.lang.Override
@@ -5571,7 +5628,7 @@ public final class Billing {
     /**
      * <code>double total_usage_without_discount = 10 [json_name = "totalUsageWithoutDiscount", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_without_discount is deprecated.
-     *     See app/v1/billing.proto;l=150
+     *     See app/v1/billing.proto;l=156
      * @return The totalUsageWithoutDiscount.
      */
     @java.lang.Override
@@ -5599,7 +5656,7 @@ public final class Billing {
     /**
      * <code>double per_machine_usage_cost = 11 [json_name = "perMachineUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.per_machine_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=151
+     *     See app/v1/billing.proto;l=157
      * @return The perMachineUsageCost.
      */
     @java.lang.Override
@@ -5627,7 +5684,7 @@ public final class Billing {
     /**
      * <code>double binary_data_cloud_storage_usage_cost = 12 [json_name = "binaryDataCloudStorageUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.binary_data_cloud_storage_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=152
+     *     See app/v1/billing.proto;l=158
      * @return The binaryDataCloudStorageUsageCost.
      */
     @java.lang.Override
@@ -5655,7 +5712,7 @@ public final class Billing {
     /**
      * <code>double other_cloud_storage_usage_cost = 13 [json_name = "otherCloudStorageUsageCost", deprecated = true];</code>
      * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.other_cloud_storage_usage_cost is deprecated.
-     *     See app/v1/billing.proto;l=153
+     *     See app/v1/billing.proto;l=159
      * @return The otherCloudStorageUsageCost.
      */
     @java.lang.Override
@@ -6006,7 +6063,7 @@ public final class Billing {
        *
        * <code>double cloud_storage_usage_cost = 3 [json_name = "cloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=143
+       *     See app/v1/billing.proto;l=149
        * @return The cloudStorageUsageCost.
        */
       @java.lang.Override
@@ -6020,7 +6077,7 @@ public final class Billing {
        *
        * <code>double cloud_storage_usage_cost = 3 [json_name = "cloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=143
+       *     See app/v1/billing.proto;l=149
        * @param value The cloudStorageUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6036,7 +6093,7 @@ public final class Billing {
        *
        * <code>double cloud_storage_usage_cost = 3 [json_name = "cloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=143
+       *     See app/v1/billing.proto;l=149
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearCloudStorageUsageCost() {
@@ -6048,7 +6105,7 @@ public final class Billing {
       /**
        * <code>double data_upload_usage_cost = 4 [json_name = "dataUploadUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_upload_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=144
+       *     See app/v1/billing.proto;l=150
        * @return The dataUploadUsageCost.
        */
       @java.lang.Override
@@ -6058,7 +6115,7 @@ public final class Billing {
       /**
        * <code>double data_upload_usage_cost = 4 [json_name = "dataUploadUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_upload_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=144
+       *     See app/v1/billing.proto;l=150
        * @param value The dataUploadUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6070,7 +6127,7 @@ public final class Billing {
       /**
        * <code>double data_upload_usage_cost = 4 [json_name = "dataUploadUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_upload_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=144
+       *     See app/v1/billing.proto;l=150
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearDataUploadUsageCost() {
@@ -6082,7 +6139,7 @@ public final class Billing {
       /**
        * <code>double data_egres_usage_cost = 5 [json_name = "dataEgresUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_egres_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=145
+       *     See app/v1/billing.proto;l=151
        * @return The dataEgresUsageCost.
        */
       @java.lang.Override
@@ -6092,7 +6149,7 @@ public final class Billing {
       /**
        * <code>double data_egres_usage_cost = 5 [json_name = "dataEgresUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_egres_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=145
+       *     See app/v1/billing.proto;l=151
        * @param value The dataEgresUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6104,7 +6161,7 @@ public final class Billing {
       /**
        * <code>double data_egres_usage_cost = 5 [json_name = "dataEgresUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.data_egres_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=145
+       *     See app/v1/billing.proto;l=151
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearDataEgresUsageCost() {
@@ -6116,7 +6173,7 @@ public final class Billing {
       /**
        * <code>double remote_control_usage_cost = 6 [json_name = "remoteControlUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.remote_control_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=146
+       *     See app/v1/billing.proto;l=152
        * @return The remoteControlUsageCost.
        */
       @java.lang.Override
@@ -6126,7 +6183,7 @@ public final class Billing {
       /**
        * <code>double remote_control_usage_cost = 6 [json_name = "remoteControlUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.remote_control_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=146
+       *     See app/v1/billing.proto;l=152
        * @param value The remoteControlUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6138,7 +6195,7 @@ public final class Billing {
       /**
        * <code>double remote_control_usage_cost = 6 [json_name = "remoteControlUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.remote_control_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=146
+       *     See app/v1/billing.proto;l=152
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearRemoteControlUsageCost() {
@@ -6150,7 +6207,7 @@ public final class Billing {
       /**
        * <code>double standard_compute_usage_cost = 7 [json_name = "standardComputeUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.standard_compute_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=147
+       *     See app/v1/billing.proto;l=153
        * @return The standardComputeUsageCost.
        */
       @java.lang.Override
@@ -6160,7 +6217,7 @@ public final class Billing {
       /**
        * <code>double standard_compute_usage_cost = 7 [json_name = "standardComputeUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.standard_compute_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=147
+       *     See app/v1/billing.proto;l=153
        * @param value The standardComputeUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6172,7 +6229,7 @@ public final class Billing {
       /**
        * <code>double standard_compute_usage_cost = 7 [json_name = "standardComputeUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.standard_compute_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=147
+       *     See app/v1/billing.proto;l=153
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearStandardComputeUsageCost() {
@@ -6184,7 +6241,7 @@ public final class Billing {
       /**
        * <code>double discount_amount = 8 [json_name = "discountAmount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.discount_amount is deprecated.
-       *     See app/v1/billing.proto;l=148
+       *     See app/v1/billing.proto;l=154
        * @return The discountAmount.
        */
       @java.lang.Override
@@ -6194,7 +6251,7 @@ public final class Billing {
       /**
        * <code>double discount_amount = 8 [json_name = "discountAmount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.discount_amount is deprecated.
-       *     See app/v1/billing.proto;l=148
+       *     See app/v1/billing.proto;l=154
        * @param value The discountAmount to set.
        * @return This builder for chaining.
        */
@@ -6206,7 +6263,7 @@ public final class Billing {
       /**
        * <code>double discount_amount = 8 [json_name = "discountAmount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.discount_amount is deprecated.
-       *     See app/v1/billing.proto;l=148
+       *     See app/v1/billing.proto;l=154
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearDiscountAmount() {
@@ -6218,7 +6275,7 @@ public final class Billing {
       /**
        * <code>double total_usage_with_discount = 9 [json_name = "totalUsageWithDiscount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_with_discount is deprecated.
-       *     See app/v1/billing.proto;l=149
+       *     See app/v1/billing.proto;l=155
        * @return The totalUsageWithDiscount.
        */
       @java.lang.Override
@@ -6228,7 +6285,7 @@ public final class Billing {
       /**
        * <code>double total_usage_with_discount = 9 [json_name = "totalUsageWithDiscount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_with_discount is deprecated.
-       *     See app/v1/billing.proto;l=149
+       *     See app/v1/billing.proto;l=155
        * @param value The totalUsageWithDiscount to set.
        * @return This builder for chaining.
        */
@@ -6240,7 +6297,7 @@ public final class Billing {
       /**
        * <code>double total_usage_with_discount = 9 [json_name = "totalUsageWithDiscount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_with_discount is deprecated.
-       *     See app/v1/billing.proto;l=149
+       *     See app/v1/billing.proto;l=155
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearTotalUsageWithDiscount() {
@@ -6252,7 +6309,7 @@ public final class Billing {
       /**
        * <code>double total_usage_without_discount = 10 [json_name = "totalUsageWithoutDiscount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_without_discount is deprecated.
-       *     See app/v1/billing.proto;l=150
+       *     See app/v1/billing.proto;l=156
        * @return The totalUsageWithoutDiscount.
        */
       @java.lang.Override
@@ -6262,7 +6319,7 @@ public final class Billing {
       /**
        * <code>double total_usage_without_discount = 10 [json_name = "totalUsageWithoutDiscount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_without_discount is deprecated.
-       *     See app/v1/billing.proto;l=150
+       *     See app/v1/billing.proto;l=156
        * @param value The totalUsageWithoutDiscount to set.
        * @return This builder for chaining.
        */
@@ -6274,7 +6331,7 @@ public final class Billing {
       /**
        * <code>double total_usage_without_discount = 10 [json_name = "totalUsageWithoutDiscount", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.total_usage_without_discount is deprecated.
-       *     See app/v1/billing.proto;l=150
+       *     See app/v1/billing.proto;l=156
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearTotalUsageWithoutDiscount() {
@@ -6286,7 +6343,7 @@ public final class Billing {
       /**
        * <code>double per_machine_usage_cost = 11 [json_name = "perMachineUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.per_machine_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=151
+       *     See app/v1/billing.proto;l=157
        * @return The perMachineUsageCost.
        */
       @java.lang.Override
@@ -6296,7 +6353,7 @@ public final class Billing {
       /**
        * <code>double per_machine_usage_cost = 11 [json_name = "perMachineUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.per_machine_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=151
+       *     See app/v1/billing.proto;l=157
        * @param value The perMachineUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6308,7 +6365,7 @@ public final class Billing {
       /**
        * <code>double per_machine_usage_cost = 11 [json_name = "perMachineUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.per_machine_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=151
+       *     See app/v1/billing.proto;l=157
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearPerMachineUsageCost() {
@@ -6320,7 +6377,7 @@ public final class Billing {
       /**
        * <code>double binary_data_cloud_storage_usage_cost = 12 [json_name = "binaryDataCloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.binary_data_cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=152
+       *     See app/v1/billing.proto;l=158
        * @return The binaryDataCloudStorageUsageCost.
        */
       @java.lang.Override
@@ -6330,7 +6387,7 @@ public final class Billing {
       /**
        * <code>double binary_data_cloud_storage_usage_cost = 12 [json_name = "binaryDataCloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.binary_data_cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=152
+       *     See app/v1/billing.proto;l=158
        * @param value The binaryDataCloudStorageUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6342,7 +6399,7 @@ public final class Billing {
       /**
        * <code>double binary_data_cloud_storage_usage_cost = 12 [json_name = "binaryDataCloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.binary_data_cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=152
+       *     See app/v1/billing.proto;l=158
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearBinaryDataCloudStorageUsageCost() {
@@ -6354,7 +6411,7 @@ public final class Billing {
       /**
        * <code>double other_cloud_storage_usage_cost = 13 [json_name = "otherCloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.other_cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=153
+       *     See app/v1/billing.proto;l=159
        * @return The otherCloudStorageUsageCost.
        */
       @java.lang.Override
@@ -6364,7 +6421,7 @@ public final class Billing {
       /**
        * <code>double other_cloud_storage_usage_cost = 13 [json_name = "otherCloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.other_cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=153
+       *     See app/v1/billing.proto;l=159
        * @param value The otherCloudStorageUsageCost to set.
        * @return This builder for chaining.
        */
@@ -6376,7 +6433,7 @@ public final class Billing {
       /**
        * <code>double other_cloud_storage_usage_cost = 13 [json_name = "otherCloudStorageUsageCost", deprecated = true];</code>
        * @deprecated viam.app.v1.GetCurrentMonthUsageResponse.other_cloud_storage_usage_cost is deprecated.
-       *     See app/v1/billing.proto;l=153
+       *     See app/v1/billing.proto;l=159
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearOtherCloudStorageUsageCost() {
