@@ -3735,6 +3735,216 @@ public final class AppServiceGrpc {
     return getDeleteFirebaseConfigMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.StreamAssistantTurnRequest,
+      viam.app.v1.Assistant.StreamAssistantTurnResponse> getStreamAssistantTurnMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "StreamAssistantTurn",
+      requestType = viam.app.v1.Assistant.StreamAssistantTurnRequest.class,
+      responseType = viam.app.v1.Assistant.StreamAssistantTurnResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.StreamAssistantTurnRequest,
+      viam.app.v1.Assistant.StreamAssistantTurnResponse> getStreamAssistantTurnMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.StreamAssistantTurnRequest, viam.app.v1.Assistant.StreamAssistantTurnResponse> getStreamAssistantTurnMethod;
+    if ((getStreamAssistantTurnMethod = AppServiceGrpc.getStreamAssistantTurnMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getStreamAssistantTurnMethod = AppServiceGrpc.getStreamAssistantTurnMethod) == null) {
+          AppServiceGrpc.getStreamAssistantTurnMethod = getStreamAssistantTurnMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.StreamAssistantTurnRequest, viam.app.v1.Assistant.StreamAssistantTurnResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.SERVER_STREAMING)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "StreamAssistantTurn"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.StreamAssistantTurnRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.StreamAssistantTurnResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getStreamAssistantTurnMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.StopAssistantTurnRequest,
+      viam.app.v1.Assistant.StopAssistantTurnResponse> getStopAssistantTurnMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "StopAssistantTurn",
+      requestType = viam.app.v1.Assistant.StopAssistantTurnRequest.class,
+      responseType = viam.app.v1.Assistant.StopAssistantTurnResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.StopAssistantTurnRequest,
+      viam.app.v1.Assistant.StopAssistantTurnResponse> getStopAssistantTurnMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.StopAssistantTurnRequest, viam.app.v1.Assistant.StopAssistantTurnResponse> getStopAssistantTurnMethod;
+    if ((getStopAssistantTurnMethod = AppServiceGrpc.getStopAssistantTurnMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getStopAssistantTurnMethod = AppServiceGrpc.getStopAssistantTurnMethod) == null) {
+          AppServiceGrpc.getStopAssistantTurnMethod = getStopAssistantTurnMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.StopAssistantTurnRequest, viam.app.v1.Assistant.StopAssistantTurnResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "StopAssistantTurn"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.StopAssistantTurnRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.StopAssistantTurnResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getStopAssistantTurnMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.ListAssistantConversationsRequest,
+      viam.app.v1.Assistant.ListAssistantConversationsResponse> getListAssistantConversationsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListAssistantConversations",
+      requestType = viam.app.v1.Assistant.ListAssistantConversationsRequest.class,
+      responseType = viam.app.v1.Assistant.ListAssistantConversationsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.ListAssistantConversationsRequest,
+      viam.app.v1.Assistant.ListAssistantConversationsResponse> getListAssistantConversationsMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.ListAssistantConversationsRequest, viam.app.v1.Assistant.ListAssistantConversationsResponse> getListAssistantConversationsMethod;
+    if ((getListAssistantConversationsMethod = AppServiceGrpc.getListAssistantConversationsMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getListAssistantConversationsMethod = AppServiceGrpc.getListAssistantConversationsMethod) == null) {
+          AppServiceGrpc.getListAssistantConversationsMethod = getListAssistantConversationsMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.ListAssistantConversationsRequest, viam.app.v1.Assistant.ListAssistantConversationsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListAssistantConversations"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.ListAssistantConversationsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.ListAssistantConversationsResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getListAssistantConversationsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.GetAssistantConversationRequest,
+      viam.app.v1.Assistant.GetAssistantConversationResponse> getGetAssistantConversationMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetAssistantConversation",
+      requestType = viam.app.v1.Assistant.GetAssistantConversationRequest.class,
+      responseType = viam.app.v1.Assistant.GetAssistantConversationResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.GetAssistantConversationRequest,
+      viam.app.v1.Assistant.GetAssistantConversationResponse> getGetAssistantConversationMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.GetAssistantConversationRequest, viam.app.v1.Assistant.GetAssistantConversationResponse> getGetAssistantConversationMethod;
+    if ((getGetAssistantConversationMethod = AppServiceGrpc.getGetAssistantConversationMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getGetAssistantConversationMethod = AppServiceGrpc.getGetAssistantConversationMethod) == null) {
+          AppServiceGrpc.getGetAssistantConversationMethod = getGetAssistantConversationMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.GetAssistantConversationRequest, viam.app.v1.Assistant.GetAssistantConversationResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetAssistantConversation"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.GetAssistantConversationRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.GetAssistantConversationResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getGetAssistantConversationMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.ListAssistantModelsRequest,
+      viam.app.v1.Assistant.ListAssistantModelsResponse> getListAssistantModelsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListAssistantModels",
+      requestType = viam.app.v1.Assistant.ListAssistantModelsRequest.class,
+      responseType = viam.app.v1.Assistant.ListAssistantModelsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.ListAssistantModelsRequest,
+      viam.app.v1.Assistant.ListAssistantModelsResponse> getListAssistantModelsMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.ListAssistantModelsRequest, viam.app.v1.Assistant.ListAssistantModelsResponse> getListAssistantModelsMethod;
+    if ((getListAssistantModelsMethod = AppServiceGrpc.getListAssistantModelsMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getListAssistantModelsMethod = AppServiceGrpc.getListAssistantModelsMethod) == null) {
+          AppServiceGrpc.getListAssistantModelsMethod = getListAssistantModelsMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.ListAssistantModelsRequest, viam.app.v1.Assistant.ListAssistantModelsResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListAssistantModels"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.ListAssistantModelsRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.ListAssistantModelsResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getListAssistantModelsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.SubmitAssistantFeedbackRequest,
+      viam.app.v1.Assistant.SubmitAssistantFeedbackResponse> getSubmitAssistantFeedbackMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SubmitAssistantFeedback",
+      requestType = viam.app.v1.Assistant.SubmitAssistantFeedbackRequest.class,
+      responseType = viam.app.v1.Assistant.SubmitAssistantFeedbackResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.SubmitAssistantFeedbackRequest,
+      viam.app.v1.Assistant.SubmitAssistantFeedbackResponse> getSubmitAssistantFeedbackMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.SubmitAssistantFeedbackRequest, viam.app.v1.Assistant.SubmitAssistantFeedbackResponse> getSubmitAssistantFeedbackMethod;
+    if ((getSubmitAssistantFeedbackMethod = AppServiceGrpc.getSubmitAssistantFeedbackMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getSubmitAssistantFeedbackMethod = AppServiceGrpc.getSubmitAssistantFeedbackMethod) == null) {
+          AppServiceGrpc.getSubmitAssistantFeedbackMethod = getSubmitAssistantFeedbackMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.SubmitAssistantFeedbackRequest, viam.app.v1.Assistant.SubmitAssistantFeedbackResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SubmitAssistantFeedback"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.SubmitAssistantFeedbackRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.SubmitAssistantFeedbackResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getSubmitAssistantFeedbackMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<viam.app.v1.Assistant.GetAssistantUsageRequest,
+      viam.app.v1.Assistant.GetAssistantUsageResponse> getGetAssistantUsageMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetAssistantUsage",
+      requestType = viam.app.v1.Assistant.GetAssistantUsageRequest.class,
+      responseType = viam.app.v1.Assistant.GetAssistantUsageResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<viam.app.v1.Assistant.GetAssistantUsageRequest,
+      viam.app.v1.Assistant.GetAssistantUsageResponse> getGetAssistantUsageMethod() {
+    io.grpc.MethodDescriptor<viam.app.v1.Assistant.GetAssistantUsageRequest, viam.app.v1.Assistant.GetAssistantUsageResponse> getGetAssistantUsageMethod;
+    if ((getGetAssistantUsageMethod = AppServiceGrpc.getGetAssistantUsageMethod) == null) {
+      synchronized (AppServiceGrpc.class) {
+        if ((getGetAssistantUsageMethod = AppServiceGrpc.getGetAssistantUsageMethod) == null) {
+          AppServiceGrpc.getGetAssistantUsageMethod = getGetAssistantUsageMethod =
+              io.grpc.MethodDescriptor.<viam.app.v1.Assistant.GetAssistantUsageRequest, viam.app.v1.Assistant.GetAssistantUsageResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetAssistantUsage"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.GetAssistantUsageRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.lite.ProtoLiteUtils.marshaller(
+                  viam.app.v1.Assistant.GetAssistantUsageResponse.getDefaultInstance()))
+              .build();
+        }
+      }
+    }
+    return getGetAssistantUsageMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -4917,6 +5127,79 @@ public final class AppServiceGrpc {
     default void deleteFirebaseConfig(viam.app.v1.AppOuterClass.DeleteFirebaseConfigRequest request,
         io.grpc.stub.StreamObserver<viam.app.v1.AppOuterClass.DeleteFirebaseConfigResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getDeleteFirebaseConfigMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+     * ends on complete or on client_tool.
+     * </pre>
+     */
+    default void streamAssistantTurn(viam.app.v1.Assistant.StreamAssistantTurnRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.StreamAssistantTurnResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getStreamAssistantTurnMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Stops the turn running in one of the caller's App assistant conversations. A tool call already
+     * running finishes; nothing after it starts. The stopped turn ends with
+     * ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+     * </pre>
+     */
+    default void stopAssistantTurn(viam.app.v1.Assistant.StopAssistantTurnRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.StopAssistantTurnResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getStopAssistantTurnMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * The caller's App assistant conversations.
+     * </pre>
+     */
+    default void listAssistantConversations(viam.app.v1.Assistant.ListAssistantConversationsRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.ListAssistantConversationsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListAssistantConversationsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * One of the caller's App assistant conversations.
+     * </pre>
+     */
+    default void getAssistantConversation(viam.app.v1.Assistant.GetAssistantConversationRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.GetAssistantConversationResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetAssistantConversationMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * The models an App assistant conversation can use, in display order.
+     * </pre>
+     */
+    default void listAssistantModels(viam.app.v1.Assistant.ListAssistantModelsRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.ListAssistantModelsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListAssistantModelsMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+     * </pre>
+     */
+    default void submitAssistantFeedback(viam.app.v1.Assistant.SubmitAssistantFeedbackRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.SubmitAssistantFeedbackResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSubmitAssistantFeedbackMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * The month's AI cost for the organization that pays for a context, before any turn runs.
+     * </pre>
+     */
+    default void getAssistantUsage(viam.app.v1.Assistant.GetAssistantUsageRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.GetAssistantUsageResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetAssistantUsageMethod(), responseObserver);
     }
   }
 
@@ -6194,6 +6477,86 @@ public final class AppServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getDeleteFirebaseConfigMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+     * ends on complete or on client_tool.
+     * </pre>
+     */
+    public void streamAssistantTurn(viam.app.v1.Assistant.StreamAssistantTurnRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.StreamAssistantTurnResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncServerStreamingCall(
+          getChannel().newCall(getStreamAssistantTurnMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Stops the turn running in one of the caller's App assistant conversations. A tool call already
+     * running finishes; nothing after it starts. The stopped turn ends with
+     * ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+     * </pre>
+     */
+    public void stopAssistantTurn(viam.app.v1.Assistant.StopAssistantTurnRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.StopAssistantTurnResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getStopAssistantTurnMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * The caller's App assistant conversations.
+     * </pre>
+     */
+    public void listAssistantConversations(viam.app.v1.Assistant.ListAssistantConversationsRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.ListAssistantConversationsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListAssistantConversationsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * One of the caller's App assistant conversations.
+     * </pre>
+     */
+    public void getAssistantConversation(viam.app.v1.Assistant.GetAssistantConversationRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.GetAssistantConversationResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetAssistantConversationMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * The models an App assistant conversation can use, in display order.
+     * </pre>
+     */
+    public void listAssistantModels(viam.app.v1.Assistant.ListAssistantModelsRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.ListAssistantModelsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListAssistantModelsMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+     * </pre>
+     */
+    public void submitAssistantFeedback(viam.app.v1.Assistant.SubmitAssistantFeedbackRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.SubmitAssistantFeedbackResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSubmitAssistantFeedbackMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * The month's AI cost for the organization that pays for a context, before any turn runs.
+     * </pre>
+     */
+    public void getAssistantUsage(viam.app.v1.Assistant.GetAssistantUsageRequest request,
+        io.grpc.stub.StreamObserver<viam.app.v1.Assistant.GetAssistantUsageResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetAssistantUsageMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -7336,6 +7699,81 @@ public final class AppServiceGrpc {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getDeleteFirebaseConfigMethod(), getCallOptions(), request);
     }
+
+    /**
+     * <pre>
+     * One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+     * ends on complete or on client_tool.
+     * </pre>
+     */
+    @io.grpc.ExperimentalApi("https://github.com/grpc/grpc-java/issues/10918")
+    public io.grpc.stub.BlockingClientCall<?, viam.app.v1.Assistant.StreamAssistantTurnResponse>
+        streamAssistantTurn(viam.app.v1.Assistant.StreamAssistantTurnRequest request) {
+      return io.grpc.stub.ClientCalls.blockingV2ServerStreamingCall(
+          getChannel(), getStreamAssistantTurnMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Stops the turn running in one of the caller's App assistant conversations. A tool call already
+     * running finishes; nothing after it starts. The stopped turn ends with
+     * ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.StopAssistantTurnResponse stopAssistantTurn(viam.app.v1.Assistant.StopAssistantTurnRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getStopAssistantTurnMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * The caller's App assistant conversations.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.ListAssistantConversationsResponse listAssistantConversations(viam.app.v1.Assistant.ListAssistantConversationsRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListAssistantConversationsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * One of the caller's App assistant conversations.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.GetAssistantConversationResponse getAssistantConversation(viam.app.v1.Assistant.GetAssistantConversationRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGetAssistantConversationMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * The models an App assistant conversation can use, in display order.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.ListAssistantModelsResponse listAssistantModels(viam.app.v1.Assistant.ListAssistantModelsRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListAssistantModelsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.SubmitAssistantFeedbackResponse submitAssistantFeedback(viam.app.v1.Assistant.SubmitAssistantFeedbackRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getSubmitAssistantFeedbackMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * The month's AI cost for the organization that pays for a context, before any turn runs.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.GetAssistantUsageResponse getAssistantUsage(viam.app.v1.Assistant.GetAssistantUsageRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGetAssistantUsageMethod(), getCallOptions(), request);
+    }
   }
 
   /**
@@ -8467,6 +8905,80 @@ public final class AppServiceGrpc {
     public viam.app.v1.AppOuterClass.DeleteFirebaseConfigResponse deleteFirebaseConfig(viam.app.v1.AppOuterClass.DeleteFirebaseConfigRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getDeleteFirebaseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+     * ends on complete or on client_tool.
+     * </pre>
+     */
+    public java.util.Iterator<viam.app.v1.Assistant.StreamAssistantTurnResponse> streamAssistantTurn(
+        viam.app.v1.Assistant.StreamAssistantTurnRequest request) {
+      return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
+          getChannel(), getStreamAssistantTurnMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Stops the turn running in one of the caller's App assistant conversations. A tool call already
+     * running finishes; nothing after it starts. The stopped turn ends with
+     * ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.StopAssistantTurnResponse stopAssistantTurn(viam.app.v1.Assistant.StopAssistantTurnRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getStopAssistantTurnMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * The caller's App assistant conversations.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.ListAssistantConversationsResponse listAssistantConversations(viam.app.v1.Assistant.ListAssistantConversationsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListAssistantConversationsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * One of the caller's App assistant conversations.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.GetAssistantConversationResponse getAssistantConversation(viam.app.v1.Assistant.GetAssistantConversationRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetAssistantConversationMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * The models an App assistant conversation can use, in display order.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.ListAssistantModelsResponse listAssistantModels(viam.app.v1.Assistant.ListAssistantModelsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListAssistantModelsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.SubmitAssistantFeedbackResponse submitAssistantFeedback(viam.app.v1.Assistant.SubmitAssistantFeedbackRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSubmitAssistantFeedbackMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * The month's AI cost for the organization that pays for a context, before any turn runs.
+     * </pre>
+     */
+    public viam.app.v1.Assistant.GetAssistantUsageResponse getAssistantUsage(viam.app.v1.Assistant.GetAssistantUsageRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetAssistantUsageMethod(), getCallOptions(), request);
     }
   }
 
@@ -9714,6 +10226,74 @@ public final class AppServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getDeleteFirebaseConfigMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * Stops the turn running in one of the caller's App assistant conversations. A tool call already
+     * running finishes; nothing after it starts. The stopped turn ends with
+     * ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<viam.app.v1.Assistant.StopAssistantTurnResponse> stopAssistantTurn(
+        viam.app.v1.Assistant.StopAssistantTurnRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getStopAssistantTurnMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * The caller's App assistant conversations.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<viam.app.v1.Assistant.ListAssistantConversationsResponse> listAssistantConversations(
+        viam.app.v1.Assistant.ListAssistantConversationsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListAssistantConversationsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * One of the caller's App assistant conversations.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<viam.app.v1.Assistant.GetAssistantConversationResponse> getAssistantConversation(
+        viam.app.v1.Assistant.GetAssistantConversationRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetAssistantConversationMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * The models an App assistant conversation can use, in display order.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<viam.app.v1.Assistant.ListAssistantModelsResponse> listAssistantModels(
+        viam.app.v1.Assistant.ListAssistantModelsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListAssistantModelsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<viam.app.v1.Assistant.SubmitAssistantFeedbackResponse> submitAssistantFeedback(
+        viam.app.v1.Assistant.SubmitAssistantFeedbackRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSubmitAssistantFeedbackMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * The month's AI cost for the organization that pays for a context, before any turn runs.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<viam.app.v1.Assistant.GetAssistantUsageResponse> getAssistantUsage(
+        viam.app.v1.Assistant.GetAssistantUsageRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetAssistantUsageMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_GET_USER_IDBY_EMAIL = 0;
@@ -9839,7 +10419,14 @@ public final class AppServiceGrpc {
   private static final int METHODID_SET_FIREBASE_CONFIG = 120;
   private static final int METHODID_GET_FIREBASE_CONFIG = 121;
   private static final int METHODID_DELETE_FIREBASE_CONFIG = 122;
-  private static final int METHODID_UPLOAD_MODULE_FILE = 123;
+  private static final int METHODID_STREAM_ASSISTANT_TURN = 123;
+  private static final int METHODID_STOP_ASSISTANT_TURN = 124;
+  private static final int METHODID_LIST_ASSISTANT_CONVERSATIONS = 125;
+  private static final int METHODID_GET_ASSISTANT_CONVERSATION = 126;
+  private static final int METHODID_LIST_ASSISTANT_MODELS = 127;
+  private static final int METHODID_SUBMIT_ASSISTANT_FEEDBACK = 128;
+  private static final int METHODID_GET_ASSISTANT_USAGE = 129;
+  private static final int METHODID_UPLOAD_MODULE_FILE = 130;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -10349,6 +10936,34 @@ public final class AppServiceGrpc {
         case METHODID_DELETE_FIREBASE_CONFIG:
           serviceImpl.deleteFirebaseConfig((viam.app.v1.AppOuterClass.DeleteFirebaseConfigRequest) request,
               (io.grpc.stub.StreamObserver<viam.app.v1.AppOuterClass.DeleteFirebaseConfigResponse>) responseObserver);
+          break;
+        case METHODID_STREAM_ASSISTANT_TURN:
+          serviceImpl.streamAssistantTurn((viam.app.v1.Assistant.StreamAssistantTurnRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.StreamAssistantTurnResponse>) responseObserver);
+          break;
+        case METHODID_STOP_ASSISTANT_TURN:
+          serviceImpl.stopAssistantTurn((viam.app.v1.Assistant.StopAssistantTurnRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.StopAssistantTurnResponse>) responseObserver);
+          break;
+        case METHODID_LIST_ASSISTANT_CONVERSATIONS:
+          serviceImpl.listAssistantConversations((viam.app.v1.Assistant.ListAssistantConversationsRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.ListAssistantConversationsResponse>) responseObserver);
+          break;
+        case METHODID_GET_ASSISTANT_CONVERSATION:
+          serviceImpl.getAssistantConversation((viam.app.v1.Assistant.GetAssistantConversationRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.GetAssistantConversationResponse>) responseObserver);
+          break;
+        case METHODID_LIST_ASSISTANT_MODELS:
+          serviceImpl.listAssistantModels((viam.app.v1.Assistant.ListAssistantModelsRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.ListAssistantModelsResponse>) responseObserver);
+          break;
+        case METHODID_SUBMIT_ASSISTANT_FEEDBACK:
+          serviceImpl.submitAssistantFeedback((viam.app.v1.Assistant.SubmitAssistantFeedbackRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.SubmitAssistantFeedbackResponse>) responseObserver);
+          break;
+        case METHODID_GET_ASSISTANT_USAGE:
+          serviceImpl.getAssistantUsage((viam.app.v1.Assistant.GetAssistantUsageRequest) request,
+              (io.grpc.stub.StreamObserver<viam.app.v1.Assistant.GetAssistantUsageResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -11239,6 +11854,55 @@ public final class AppServiceGrpc {
               viam.app.v1.AppOuterClass.DeleteFirebaseConfigRequest,
               viam.app.v1.AppOuterClass.DeleteFirebaseConfigResponse>(
                 service, METHODID_DELETE_FIREBASE_CONFIG)))
+        .addMethod(
+          getStreamAssistantTurnMethod(),
+          io.grpc.stub.ServerCalls.asyncServerStreamingCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.StreamAssistantTurnRequest,
+              viam.app.v1.Assistant.StreamAssistantTurnResponse>(
+                service, METHODID_STREAM_ASSISTANT_TURN)))
+        .addMethod(
+          getStopAssistantTurnMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.StopAssistantTurnRequest,
+              viam.app.v1.Assistant.StopAssistantTurnResponse>(
+                service, METHODID_STOP_ASSISTANT_TURN)))
+        .addMethod(
+          getListAssistantConversationsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.ListAssistantConversationsRequest,
+              viam.app.v1.Assistant.ListAssistantConversationsResponse>(
+                service, METHODID_LIST_ASSISTANT_CONVERSATIONS)))
+        .addMethod(
+          getGetAssistantConversationMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.GetAssistantConversationRequest,
+              viam.app.v1.Assistant.GetAssistantConversationResponse>(
+                service, METHODID_GET_ASSISTANT_CONVERSATION)))
+        .addMethod(
+          getListAssistantModelsMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.ListAssistantModelsRequest,
+              viam.app.v1.Assistant.ListAssistantModelsResponse>(
+                service, METHODID_LIST_ASSISTANT_MODELS)))
+        .addMethod(
+          getSubmitAssistantFeedbackMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.SubmitAssistantFeedbackRequest,
+              viam.app.v1.Assistant.SubmitAssistantFeedbackResponse>(
+                service, METHODID_SUBMIT_ASSISTANT_FEEDBACK)))
+        .addMethod(
+          getGetAssistantUsageMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              viam.app.v1.Assistant.GetAssistantUsageRequest,
+              viam.app.v1.Assistant.GetAssistantUsageResponse>(
+                service, METHODID_GET_ASSISTANT_USAGE)))
         .build();
   }
 
@@ -11375,6 +12039,13 @@ public final class AppServiceGrpc {
               .addMethod(getSetFirebaseConfigMethod())
               .addMethod(getGetFirebaseConfigMethod())
               .addMethod(getDeleteFirebaseConfigMethod())
+              .addMethod(getStreamAssistantTurnMethod())
+              .addMethod(getStopAssistantTurnMethod())
+              .addMethod(getListAssistantConversationsMethod())
+              .addMethod(getGetAssistantConversationMethod())
+              .addMethod(getListAssistantModelsMethod())
+              .addMethod(getSubmitAssistantFeedbackMethod())
+              .addMethod(getGetAssistantUsageMethod())
               .build();
         }
       }

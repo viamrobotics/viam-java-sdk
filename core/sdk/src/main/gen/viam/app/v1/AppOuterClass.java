@@ -26852,7 +26852,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The secret.
      */
     @java.lang.Deprecated java.lang.String getSecret();
@@ -26863,7 +26863,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The bytes for secret.
      */
     @java.lang.Deprecated com.google.protobuf.ByteString
@@ -26937,7 +26937,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The secret.
      */
     @java.lang.Override
@@ -26951,7 +26951,7 @@ public final class AppOuterClass {
      *
      * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
      * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-     *     See app/v1/app.proto;l=681
+     *     See app/v1/app.proto;l=708
      * @return The bytes for secret.
      */
     @java.lang.Override
@@ -27313,7 +27313,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @return The secret.
        */
       @java.lang.Override
@@ -27327,7 +27327,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @return The bytes for secret.
        */
       @java.lang.Override
@@ -27342,7 +27342,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @param value The secret to set.
        * @return This builder for chaining.
        */
@@ -27359,7 +27359,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSecret() {
@@ -27374,7 +27374,7 @@ public final class AppOuterClass {
        *
        * <code>string secret = 1 [json_name = "secret", deprecated = true];</code>
        * @deprecated viam.app.v1.LocationAuth.secret is deprecated.
-       *     See app/v1/app.proto;l=681
+       *     See app/v1/app.proto;l=708
        * @param value The bytes for secret to set.
        * @return This builder for chaining.
        */
@@ -44034,7 +44034,7 @@ public final class AppOuterClass {
      *
      * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
      * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-     *     See app/v1/app.proto;l=922
+     *     See app/v1/app.proto;l=949
      * @return The errorsOnly.
      */
     @java.lang.Deprecated boolean getErrorsOnly();
@@ -44321,7 +44321,7 @@ public final class AppOuterClass {
      *
      * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
      * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-     *     See app/v1/app.proto;l=922
+     *     See app/v1/app.proto;l=949
      * @return The errorsOnly.
      */
     @java.lang.Override
@@ -45153,7 +45153,7 @@ public final class AppOuterClass {
        *
        * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
        * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-       *     See app/v1/app.proto;l=922
+       *     See app/v1/app.proto;l=949
        * @return The errorsOnly.
        */
       @java.lang.Override
@@ -45167,7 +45167,7 @@ public final class AppOuterClass {
        *
        * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
        * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-       *     See app/v1/app.proto;l=922
+       *     See app/v1/app.proto;l=949
        * @param value The errorsOnly to set.
        * @return This builder for chaining.
        */
@@ -45183,7 +45183,7 @@ public final class AppOuterClass {
        *
        * <code>bool errors_only = 2 [json_name = "errorsOnly", deprecated = true];</code>
        * @deprecated viam.app.v1.GetRobotPartLogsRequest.errors_only is deprecated.
-       *     See app/v1/app.proto;l=922
+       *     See app/v1/app.proto;l=949
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearErrorsOnly() {
@@ -99205,7 +99205,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return A list containing the versions.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -99217,7 +99217,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return The count of versions.
      */
     @java.lang.Deprecated int getVersionsCount();
@@ -99228,7 +99228,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99240,7 +99240,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99358,7 +99358,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return A list containing the versions.
      */
     @java.lang.Override
@@ -99372,7 +99372,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @return The count of versions.
      */
     @java.lang.Override
@@ -99386,7 +99386,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99401,7 +99401,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1547
+     *     See app/v1/app.proto;l=1574
      * @param index The index of the value to return.
      * @return The bytes of the versions at the given index.
      */
@@ -99933,7 +99933,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @return A list containing the versions.
        */
       @java.lang.Override
@@ -99949,7 +99949,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @return The count of versions.
        */
       @java.lang.Override
@@ -99963,7 +99963,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param index The index of the element to return.
        * @return The versions at the given index.
        */
@@ -99978,7 +99978,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param index The index of the value to return.
        * @return The bytes of the versions at the given index.
        */
@@ -99994,7 +99994,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param index The index to set the value at.
        * @param value The versions to set.
        * @return This builder for chaining.
@@ -100012,7 +100012,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param value The versions to add.
        * @return This builder for chaining.
        */
@@ -100029,7 +100029,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param values The versions to add.
        * @return This builder for chaining.
        */
@@ -100046,7 +100046,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearVersions() {
@@ -100061,7 +100061,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1547
+       *     See app/v1/app.proto;l=1574
        * @param value The bytes of the versions to add.
        * @return This builder for chaining.
        */
@@ -100499,6 +100499,925 @@ java.lang.String defaultValue) {
     private static volatile com.google.protobuf.Parser<MLModelMetadata> PARSER;
 
     public static com.google.protobuf.Parser<MLModelMetadata> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface FileVersionOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:viam.app.v1.FileVersion)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     * @return The version.
+     */
+    java.lang.String getVersion();
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     * @return The bytes for version.
+     */
+    com.google.protobuf.ByteString
+        getVersionBytes();
+
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     * @return Whether the createdOn field is set.
+     */
+    boolean hasCreatedOn();
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     * @return The createdOn.
+     */
+    com.google.protobuf.Timestamp getCreatedOn();
+  }
+  /**
+   * Protobuf type {@code viam.app.v1.FileVersion}
+   */
+  public  static final class FileVersion extends
+      com.google.protobuf.GeneratedMessageLite<
+          FileVersion, FileVersion.Builder> implements
+      // @@protoc_insertion_point(message_implements:viam.app.v1.FileVersion)
+      FileVersionOrBuilder {
+    private FileVersion() {
+      version_ = "";
+    }
+    private int bitField0_;
+    public static final int VERSION_FIELD_NUMBER = 1;
+    private java.lang.String version_;
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     * @return The version.
+     */
+    @java.lang.Override
+    public java.lang.String getVersion() {
+      return version_;
+    }
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     * @return The bytes for version.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getVersionBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(version_);
+    }
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     * @param value The version to set.
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setVersion(
+        java.lang.String value) {
+      value.getClass();  // minimal bytecode null check
+
+      version_ = value;
+    }
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     */
+    private void clearVersion() {
+
+      version_ = getDefaultInstance().getVersion();
+    }
+    /**
+     * <code>string version = 1 [json_name = "version"];</code>
+     * @param value The bytes for version to set.
+     */
+    private void setVersionBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      version_ = value.toStringUtf8();
+
+    }
+
+    public static final int CREATED_ON_FIELD_NUMBER = 2;
+    private com.google.protobuf.Timestamp createdOn_;
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     */
+    @java.lang.Override
+    public boolean hasCreatedOn() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     */
+    @java.lang.Override
+    public com.google.protobuf.Timestamp getCreatedOn() {
+      return createdOn_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : createdOn_;
+    }
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setCreatedOn(com.google.protobuf.Timestamp value) {
+      value.getClass();  // minimal bytecode null check
+      createdOn_ = value;
+      bitField0_ |= 0x00000001;
+    }
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     */
+    @java.lang.SuppressWarnings({"ReferenceEquality", "ReturnValueIgnored"})
+    private void mergeCreatedOn(com.google.protobuf.Timestamp value) {
+      value.getClass();  // minimal bytecode null check
+      if (createdOn_ != null &&
+          createdOn_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+        createdOn_ =
+          com.google.protobuf.Timestamp.newBuilder(createdOn_).mergeFrom(value).buildPartial();
+      } else {
+        createdOn_ = value;
+      }
+      bitField0_ |= 0x00000001;
+    }
+    /**
+     * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+     */
+    private void clearCreatedOn() {
+      createdOn_ = null;
+      bitField0_ = (bitField0_ & ~0x00000001);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileVersion parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileVersion parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static viam.app.v1.AppOuterClass.FileVersion parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(viam.app.v1.AppOuterClass.FileVersion prototype) {
+      return DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code viam.app.v1.FileVersion}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          viam.app.v1.AppOuterClass.FileVersion, Builder> implements
+        // @@protoc_insertion_point(builder_implements:viam.app.v1.FileVersion)
+        viam.app.v1.AppOuterClass.FileVersionOrBuilder {
+      // Construct using viam.app.v1.AppOuterClass.FileVersion.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string version = 1 [json_name = "version"];</code>
+       * @return The version.
+       */
+      @java.lang.Override
+      public java.lang.String getVersion() {
+        return instance.getVersion();
+      }
+      /**
+       * <code>string version = 1 [json_name = "version"];</code>
+       * @return The bytes for version.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getVersionBytes() {
+        return instance.getVersionBytes();
+      }
+      /**
+       * <code>string version = 1 [json_name = "version"];</code>
+       * @param value The version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersion(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setVersion(value);
+        return this;
+      }
+      /**
+       * <code>string version = 1 [json_name = "version"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersion() {
+        copyOnWrite();
+        instance.clearVersion();
+        return this;
+      }
+      /**
+       * <code>string version = 1 [json_name = "version"];</code>
+       * @param value The bytes for version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersionBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setVersionBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+       */
+      @java.lang.Override
+      public boolean hasCreatedOn() {
+        return instance.hasCreatedOn();
+      }
+      /**
+       * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+       */
+      @java.lang.Override
+      public com.google.protobuf.Timestamp getCreatedOn() {
+        return instance.getCreatedOn();
+      }
+      /**
+       * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+       */
+      public Builder setCreatedOn(com.google.protobuf.Timestamp value) {
+        copyOnWrite();
+        instance.setCreatedOn(value);
+        return this;
+        }
+      /**
+       * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+       */
+      public Builder setCreatedOn(
+          com.google.protobuf.Timestamp.Builder builderForValue) {
+        copyOnWrite();
+        instance.setCreatedOn(builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+       */
+      public Builder mergeCreatedOn(com.google.protobuf.Timestamp value) {
+        copyOnWrite();
+        instance.mergeCreatedOn(value);
+        return this;
+      }
+      /**
+       * <code>.google.protobuf.Timestamp created_on = 2 [json_name = "createdOn"];</code>
+       */
+      public Builder clearCreatedOn() {  copyOnWrite();
+        instance.clearCreatedOn();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:viam.app.v1.FileVersion)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"ThrowNull"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new viam.app.v1.AppOuterClass.FileVersion();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "version_",
+              "createdOn_",
+            };
+            java.lang.String info =
+                "\u0000\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u0208\u0002\u1009" +
+                "\u0000";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<viam.app.v1.AppOuterClass.FileVersion> parser = PARSER;
+          if (parser == null) {
+            synchronized (viam.app.v1.AppOuterClass.FileVersion.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<viam.app.v1.AppOuterClass.FileVersion>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+        }
+        case GET_MEMOIZED_IS_INITIALIZED: {
+          return (byte) 1;
+        }
+        // SET_MEMOIZED_IS_INITIALIZED is never called for this message.
+        // So it can do anything. Combine with default case for smaller codegen.
+        case SET_MEMOIZED_IS_INITIALIZED:
+      }
+      // Should never happen. Generates tight code to throw an exception.
+      throw null;
+    }
+
+
+    // @@protoc_insertion_point(class_scope:viam.app.v1.FileVersion)
+    private static final viam.app.v1.AppOuterClass.FileVersion DEFAULT_INSTANCE;
+    static {
+      FileVersion defaultInstance = new FileVersion();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        FileVersion.class, defaultInstance);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileVersion getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<FileVersion> PARSER;
+
+    public static com.google.protobuf.Parser<FileVersion> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface FileMetadataOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:viam.app.v1.FileMetadata)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    java.util.List<viam.app.v1.AppOuterClass.FileVersion> 
+        getVersionsList();
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    viam.app.v1.AppOuterClass.FileVersion getVersions(int index);
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    int getVersionsCount();
+  }
+  /**
+   * <pre>
+   * Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+   * Each version is an archive package.
+   * </pre>
+   *
+   * Protobuf type {@code viam.app.v1.FileMetadata}
+   */
+  public  static final class FileMetadata extends
+      com.google.protobuf.GeneratedMessageLite<
+          FileMetadata, FileMetadata.Builder> implements
+      // @@protoc_insertion_point(message_implements:viam.app.v1.FileMetadata)
+      FileMetadataOrBuilder {
+    private FileMetadata() {
+      versions_ = emptyProtobufList();
+    }
+    public static final int VERSIONS_FIELD_NUMBER = 1;
+    private com.google.protobuf.Internal.ProtobufList<viam.app.v1.AppOuterClass.FileVersion> versions_;
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public java.util.List<viam.app.v1.AppOuterClass.FileVersion> getVersionsList() {
+      return versions_;
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    public java.util.List<? extends viam.app.v1.AppOuterClass.FileVersionOrBuilder> 
+        getVersionsOrBuilderList() {
+      return versions_;
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public int getVersionsCount() {
+      return versions_.size();
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.Override
+    public viam.app.v1.AppOuterClass.FileVersion getVersions(int index) {
+      return versions_.get(index);
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    public viam.app.v1.AppOuterClass.FileVersionOrBuilder getVersionsOrBuilder(
+        int index) {
+      return versions_.get(index);
+    }
+    private void ensureVersionsIsMutable() {
+      com.google.protobuf.Internal.ProtobufList<viam.app.v1.AppOuterClass.FileVersion> tmp = versions_;
+      if (!tmp.isModifiable()) {
+        versions_ =
+            com.google.protobuf.GeneratedMessageLite.mutableCopy(tmp);
+       }
+    }
+
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setVersions(
+        int index, viam.app.v1.AppOuterClass.FileVersion value) {
+      value.getClass();  // minimal bytecode null check
+      ensureVersionsIsMutable();
+      versions_.set(index, value);
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void addVersions(viam.app.v1.AppOuterClass.FileVersion value) {
+      value.getClass();  // minimal bytecode null check
+      ensureVersionsIsMutable();
+      versions_.add(value);
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void addVersions(
+        int index, viam.app.v1.AppOuterClass.FileVersion value) {
+      value.getClass();  // minimal bytecode null check
+      ensureVersionsIsMutable();
+      versions_.add(index, value);
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    private void addAllVersions(
+        java.lang.Iterable<? extends viam.app.v1.AppOuterClass.FileVersion> values) {
+      ensureVersionsIsMutable();
+      com.google.protobuf.AbstractMessageLite.addAll(
+          values, versions_);
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    private void clearVersions() {
+      versions_ = emptyProtobufList();
+    }
+    /**
+     * <pre>
+     * A list of package versions for a file registry item
+     * </pre>
+     *
+     * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+     */
+    private void removeVersions(int index) {
+      ensureVersionsIsMutable();
+      versions_.remove(index);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileMetadata parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileMetadata parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static viam.app.v1.AppOuterClass.FileMetadata parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(viam.app.v1.AppOuterClass.FileMetadata prototype) {
+      return DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * <pre>
+     * Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+     * Each version is an archive package.
+     * </pre>
+     *
+     * Protobuf type {@code viam.app.v1.FileMetadata}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          viam.app.v1.AppOuterClass.FileMetadata, Builder> implements
+        // @@protoc_insertion_point(builder_implements:viam.app.v1.FileMetadata)
+        viam.app.v1.AppOuterClass.FileMetadataOrBuilder {
+      // Construct using viam.app.v1.AppOuterClass.FileMetadata.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      @java.lang.Override
+      public java.util.List<viam.app.v1.AppOuterClass.FileVersion> getVersionsList() {
+        return java.util.Collections.unmodifiableList(
+            instance.getVersionsList());
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      @java.lang.Override
+      public int getVersionsCount() {
+        return instance.getVersionsCount();
+      }/**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      @java.lang.Override
+      public viam.app.v1.AppOuterClass.FileVersion getVersions(int index) {
+        return instance.getVersions(index);
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, viam.app.v1.AppOuterClass.FileVersion value) {
+        copyOnWrite();
+        instance.setVersions(index, value);
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder setVersions(
+          int index, viam.app.v1.AppOuterClass.FileVersion.Builder builderForValue) {
+        copyOnWrite();
+        instance.setVersions(index,
+            builderForValue.build());
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(viam.app.v1.AppOuterClass.FileVersion value) {
+        copyOnWrite();
+        instance.addVersions(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, viam.app.v1.AppOuterClass.FileVersion value) {
+        copyOnWrite();
+        instance.addVersions(index, value);
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          viam.app.v1.AppOuterClass.FileVersion.Builder builderForValue) {
+        copyOnWrite();
+        instance.addVersions(builderForValue.build());
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addVersions(
+          int index, viam.app.v1.AppOuterClass.FileVersion.Builder builderForValue) {
+        copyOnWrite();
+        instance.addVersions(index,
+            builderForValue.build());
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder addAllVersions(
+          java.lang.Iterable<? extends viam.app.v1.AppOuterClass.FileVersion> values) {
+        copyOnWrite();
+        instance.addAllVersions(values);
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder clearVersions() {
+        copyOnWrite();
+        instance.clearVersions();
+        return this;
+      }
+      /**
+       * <pre>
+       * A list of package versions for a file registry item
+       * </pre>
+       *
+       * <code>repeated .viam.app.v1.FileVersion versions = 1 [json_name = "versions"];</code>
+       */
+      public Builder removeVersions(int index) {
+        copyOnWrite();
+        instance.removeVersions(index);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:viam.app.v1.FileMetadata)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"ThrowNull"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new viam.app.v1.AppOuterClass.FileMetadata();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "versions_",
+              viam.app.v1.AppOuterClass.FileVersion.class,
+            };
+            java.lang.String info =
+                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<viam.app.v1.AppOuterClass.FileMetadata> parser = PARSER;
+          if (parser == null) {
+            synchronized (viam.app.v1.AppOuterClass.FileMetadata.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<viam.app.v1.AppOuterClass.FileMetadata>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+        }
+        case GET_MEMOIZED_IS_INITIALIZED: {
+          return (byte) 1;
+        }
+        // SET_MEMOIZED_IS_INITIALIZED is never called for this message.
+        // So it can do anything. Combine with default case for smaller codegen.
+        case SET_MEMOIZED_IS_INITIALIZED:
+      }
+      // Should never happen. Generates tight code to throw an exception.
+      throw null;
+    }
+
+
+    // @@protoc_insertion_point(class_scope:viam.app.v1.FileMetadata)
+    private static final viam.app.v1.AppOuterClass.FileMetadata DEFAULT_INSTANCE;
+    static {
+      FileMetadata defaultInstance = new FileMetadata();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        FileMetadata.class, defaultInstance);
+    }
+
+    public static viam.app.v1.AppOuterClass.FileMetadata getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<FileMetadata> PARSER;
+
+    public static com.google.protobuf.Parser<FileMetadata> parser() {
       return DEFAULT_INSTANCE.getParserForType();
     }
   }
@@ -103695,6 +104614,17 @@ java.lang.String defaultValue) {
     viam.app.v1.AppOuterClass.MLTrainingMetadata getMlTrainingMetadata();
 
     /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     * @return Whether the fileMetadata field is set.
+     */
+    boolean hasFileMetadata();
+    /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     * @return The fileMetadata.
+     */
+    viam.app.v1.AppOuterClass.FileMetadata getFileMetadata();
+
+    /**
      * <pre>
      * When the item was created
      * </pre>
@@ -103798,6 +104728,7 @@ java.lang.String defaultValue) {
       MODULE_METADATA(11),
       ML_MODEL_METADATA(12),
       ML_TRAINING_METADATA(18),
+      FILE_METADATA(20),
       METADATA_NOT_SET(0);
       private final int value;
       private MetadataCase(int value) {
@@ -103816,6 +104747,7 @@ java.lang.String defaultValue) {
           case 11: return MODULE_METADATA;
           case 12: return ML_MODEL_METADATA;
           case 18: return ML_TRAINING_METADATA;
+          case 20: return FILE_METADATA;
           case 0: return METADATA_NOT_SET;
           default: return null;
         }
@@ -104689,6 +105621,58 @@ java.lang.String defaultValue) {
      */
     private void clearMlTrainingMetadata() {
       if (metadataCase_ == 18) {
+        metadataCase_ = 0;
+        metadata_ = null;
+      }
+    }
+
+    public static final int FILE_METADATA_FIELD_NUMBER = 20;
+    /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     */
+    @java.lang.Override
+    public boolean hasFileMetadata() {
+      return metadataCase_ == 20;
+    }
+    /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     */
+    @java.lang.Override
+    public viam.app.v1.AppOuterClass.FileMetadata getFileMetadata() {
+      if (metadataCase_ == 20) {
+         return (viam.app.v1.AppOuterClass.FileMetadata) metadata_;
+      }
+      return viam.app.v1.AppOuterClass.FileMetadata.getDefaultInstance();
+    }
+    /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setFileMetadata(viam.app.v1.AppOuterClass.FileMetadata value) {
+      value.getClass();  // minimal bytecode null check
+      metadata_ = value;
+      metadataCase_ = 20;
+    }
+    /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void mergeFileMetadata(viam.app.v1.AppOuterClass.FileMetadata value) {
+      value.getClass();  // minimal bytecode null check
+      if (metadataCase_ == 20 &&
+          metadata_ != viam.app.v1.AppOuterClass.FileMetadata.getDefaultInstance()) {
+        metadata_ = viam.app.v1.AppOuterClass.FileMetadata.newBuilder((viam.app.v1.AppOuterClass.FileMetadata) metadata_)
+            .mergeFrom(value).buildPartial();
+      } else {
+        metadata_ = value;
+      }
+      metadataCase_ = 20;
+    }
+    /**
+     * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+     */
+    private void clearFileMetadata() {
+      if (metadataCase_ == 20) {
         metadataCase_ = 0;
         metadata_ = null;
       }
@@ -105948,6 +106932,54 @@ java.lang.String defaultValue) {
       }
 
       /**
+       * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+       */
+      @java.lang.Override
+      public boolean hasFileMetadata() {
+        return instance.hasFileMetadata();
+      }
+      /**
+       * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+       */
+      @java.lang.Override
+      public viam.app.v1.AppOuterClass.FileMetadata getFileMetadata() {
+        return instance.getFileMetadata();
+      }
+      /**
+       * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+       */
+      public Builder setFileMetadata(viam.app.v1.AppOuterClass.FileMetadata value) {
+        copyOnWrite();
+        instance.setFileMetadata(value);
+        return this;
+      }
+      /**
+       * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+       */
+      public Builder setFileMetadata(
+          viam.app.v1.AppOuterClass.FileMetadata.Builder builderForValue) {
+        copyOnWrite();
+        instance.setFileMetadata(builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+       */
+      public Builder mergeFileMetadata(viam.app.v1.AppOuterClass.FileMetadata value) {
+        copyOnWrite();
+        instance.mergeFileMetadata(value);
+        return this;
+      }
+      /**
+       * <code>.viam.app.v1.FileMetadata file_metadata = 20 [json_name = "fileMetadata"];</code>
+       */
+      public Builder clearFileMetadata() {
+        copyOnWrite();
+        instance.clearFileMetadata();
+        return this;
+      }
+
+      /**
        * <pre>
        * When the item was created
        * </pre>
@@ -106275,12 +107307,13 @@ java.lang.String defaultValue) {
               "deprecatedStatus_",
               viam.app.v1.AppOuterClass.MLTrainingMetadata.class,
               "billing_",
+              viam.app.v1.AppOuterClass.FileMetadata.class,
             };
             java.lang.String info =
-                "\u0000\u0013\u0001\u0001\u0001\u0013\u0013\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "\u0000\u0014\u0001\u0001\u0001\u0014\u0014\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
                 "\u0003\u0208\u0004\u0208\u0005\f\u0006\f\u0007\u0208\b\u0208\t\u0002\n\u0002\u000b" +
                 "<\u0000\f<\u0000\r\u0002\u000e\u0002\u000f\u1009\u0000\u0010\u1009\u0001\u0011\u1009" +
-                "\u0002\u0012<\u0000\u0013\u1009\u0003";
+                "\u0002\u0012<\u0000\u0013\u1009\u0003\u0014<\u0000";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {
@@ -109509,28 +110542,53 @@ java.lang.String defaultValue) {
         getOrganizationIdBytes();
 
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @return A list containing the types.
      */
     java.util.List<viam.app.packages.v1.Packages.PackageType> getTypesList();
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @return The count of types.
      */
     int getTypesCount();
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param index The index of the element to return.
      * @return The types at the given index.
      */
     viam.app.packages.v1.Packages.PackageType getTypes(int index);
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @return A list containing the enum numeric values on the wire for types.
      */
     java.util.List<java.lang.Integer>
     getTypesValueList();
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param index The index of the value to return.
      * @return The enum numeric value on the wire of types at the given index.
@@ -109889,6 +110947,11 @@ java.lang.String defaultValue) {
               }
             };
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @return A list containing the types.
      */
@@ -109898,6 +110961,11 @@ java.lang.String defaultValue) {
           viam.app.packages.v1.Packages.PackageType>(types_, types_converter_);
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @return The count of types.
      */
@@ -109906,6 +110974,11 @@ java.lang.String defaultValue) {
       return types_.size();
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param index The index of the element to return.
      * @return The types at the given index.
@@ -109916,6 +110989,11 @@ java.lang.String defaultValue) {
       return result == null ? viam.app.packages.v1.Packages.PackageType.UNRECOGNIZED : result;
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @return A list containing the enum numeric values on the wire for types.
      */
@@ -109925,6 +111003,11 @@ java.lang.String defaultValue) {
       return types_;
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param index The index of the value to return.
      * @return The enum numeric value on the wire of types at the given index.
@@ -109942,6 +111025,11 @@ java.lang.String defaultValue) {
       }
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param index The index to set the value at.
      * @param value The types to set.
@@ -109954,6 +111042,11 @@ java.lang.String defaultValue) {
       types_.setInt(index, value.getNumber());
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param value The types to add.
      */
@@ -109964,6 +111057,11 @@ java.lang.String defaultValue) {
       types_.addInt(value.getNumber());
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param values The types to add.
      */
@@ -109975,12 +111073,22 @@ java.lang.String defaultValue) {
       }
     }
     /**
+     * ```
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * ```
+     *
      * `repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];`
      */
     private void clearTypes() {
       types_ = emptyIntList();
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param value The enum numeric value on the wire for types to set.
      * @throws IllegalArgumentException if UNRECOGNIZED is provided.
@@ -109991,6 +111099,11 @@ java.lang.String defaultValue) {
       types_.setInt(index, value);
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param value The enum numeric value on the wire for types to add.
      * @throws IllegalArgumentException if UNRECOGNIZED is provided.
@@ -110000,6 +111113,11 @@ java.lang.String defaultValue) {
       types_.addInt(value);
     }
     /**
+     * <pre>
+     * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+     * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+     * </pre>
+     *
      * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
      * @param values The enum numeric values on the wire for types to add.
      * @throws IllegalArgumentException if UNRECOGNIZED is provided.
@@ -111141,6 +112259,11 @@ java.lang.String defaultValue) {
       }
 
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @return A list containing the types.
        */
@@ -111149,6 +112272,11 @@ java.lang.String defaultValue) {
         return instance.getTypesList();
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @return The count of types.
        */
@@ -111157,6 +112285,11 @@ java.lang.String defaultValue) {
         return instance.getTypesCount();
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param index The index of the element to return.
        * @return The types at the given index.
@@ -111166,6 +112299,11 @@ java.lang.String defaultValue) {
         return instance.getTypes(index);
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param index The index to set the value at.
        * @param value The types to set.
@@ -111178,6 +112316,11 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param value The types to add.
        * @return This builder for chaining.
@@ -111188,6 +112331,11 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param values The types to add.
        * @return This builder for chaining.
@@ -111198,6 +112346,11 @@ java.lang.String defaultValue) {
         instance.addAllTypes(values);  return this;
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @return This builder for chaining.
        */
@@ -111207,6 +112360,11 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @return A list containing the enum numeric values on the wire for types.
        */
@@ -111217,6 +112375,11 @@ java.lang.String defaultValue) {
             instance.getTypesValueList());
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param index The index of the value to return.
        * @return The enum numeric value on the wire of types at the given index.
@@ -111226,6 +112389,11 @@ java.lang.String defaultValue) {
         return instance.getTypesValue(index);
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param index The index to set the value at.
        * @param value The enum numeric value on the wire for types to set.
@@ -111238,6 +112406,11 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param value The enum numeric value on the wire for types to add.
        * @throws IllegalArgumentException if UNRECOGNIZED is provided.
@@ -111249,6 +112422,11 @@ java.lang.String defaultValue) {
         return this;
       }
       /**
+       * <pre>
+       * The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+       * file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+       * </pre>
+       *
        * <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code>
        * @param values The enum numeric values on the wire for types to add.
        * @throws IllegalArgumentException if UNRECOGNIZED is provided.

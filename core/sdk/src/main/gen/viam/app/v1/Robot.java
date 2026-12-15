@@ -11786,6 +11786,27 @@ java.lang.String defaultValue) {
      * @return The logConfiguration.
      */
     viam.app.v1.Robot.LogConfiguration getLogConfiguration();
+
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     * @return Whether the frame field is set.
+     */
+    boolean hasFrame();
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     * @return The frame.
+     */
+    viam.app.v1.Robot.Frame getFrame();
   }
   /**
    * Protobuf type {@code viam.app.v1.ServiceConfig}
@@ -12371,6 +12392,79 @@ java.lang.String defaultValue) {
     private void clearLogConfiguration() {
       logConfiguration_ = null;
       bitField0_ = (bitField0_ & ~0x00000002);
+    }
+
+    public static final int FRAME_FIELD_NUMBER = 12;
+    private viam.app.v1.Robot.Frame frame_;
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     */
+    @java.lang.Override
+    public boolean hasFrame() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     */
+    @java.lang.Override
+    public viam.app.v1.Robot.Frame getFrame() {
+      return frame_ == null ? viam.app.v1.Robot.Frame.getDefaultInstance() : frame_;
+    }
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setFrame(viam.app.v1.Robot.Frame value) {
+      value.getClass();  // minimal bytecode null check
+      frame_ = value;
+      bitField0_ |= 0x00000004;
+    }
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     */
+    @java.lang.SuppressWarnings({"ReferenceEquality", "ReturnValueIgnored"})
+    private void mergeFrame(viam.app.v1.Robot.Frame value) {
+      value.getClass();  // minimal bytecode null check
+      if (frame_ != null &&
+          frame_ != viam.app.v1.Robot.Frame.getDefaultInstance()) {
+        frame_ =
+          viam.app.v1.Robot.Frame.newBuilder(frame_).mergeFrom(value).buildPartial();
+      } else {
+        frame_ = value;
+      }
+      bitField0_ |= 0x00000004;
+    }
+    /**
+     * <pre>
+     * A composite can serve a component API while configured under a service API, so a service may
+     * carry a frame for the frame system, same as a component.
+     * </pre>
+     *
+     * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+     */
+    private void clearFrame() {
+      frame_ = null;
+      bitField0_ = (bitField0_ & ~0x00000004);
     }
 
     public static viam.app.v1.Robot.ServiceConfig parseFrom(
@@ -13043,6 +13137,83 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      /**
+       * <pre>
+       * A composite can serve a component API while configured under a service API, so a service may
+       * carry a frame for the frame system, same as a component.
+       * </pre>
+       *
+       * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+       */
+      @java.lang.Override
+      public boolean hasFrame() {
+        return instance.hasFrame();
+      }
+      /**
+       * <pre>
+       * A composite can serve a component API while configured under a service API, so a service may
+       * carry a frame for the frame system, same as a component.
+       * </pre>
+       *
+       * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+       */
+      @java.lang.Override
+      public viam.app.v1.Robot.Frame getFrame() {
+        return instance.getFrame();
+      }
+      /**
+       * <pre>
+       * A composite can serve a component API while configured under a service API, so a service may
+       * carry a frame for the frame system, same as a component.
+       * </pre>
+       *
+       * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+       */
+      public Builder setFrame(viam.app.v1.Robot.Frame value) {
+        copyOnWrite();
+        instance.setFrame(value);
+        return this;
+        }
+      /**
+       * <pre>
+       * A composite can serve a component API while configured under a service API, so a service may
+       * carry a frame for the frame system, same as a component.
+       * </pre>
+       *
+       * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+       */
+      public Builder setFrame(
+          viam.app.v1.Robot.Frame.Builder builderForValue) {
+        copyOnWrite();
+        instance.setFrame(builderForValue.build());
+        return this;
+      }
+      /**
+       * <pre>
+       * A composite can serve a component API while configured under a service API, so a service may
+       * carry a frame for the frame system, same as a component.
+       * </pre>
+       *
+       * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+       */
+      public Builder mergeFrame(viam.app.v1.Robot.Frame value) {
+        copyOnWrite();
+        instance.mergeFrame(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * A composite can serve a component API while configured under a service API, so a service may
+       * carry a frame for the frame system, same as a component.
+       * </pre>
+       *
+       * <code>.viam.app.v1.Frame frame = 12 [json_name = "frame"];</code>
+       */
+      public Builder clearFrame() {  copyOnWrite();
+        instance.clearFrame();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:viam.app.v1.ServiceConfig)
     }
     @java.lang.Override
@@ -13070,11 +13241,12 @@ java.lang.String defaultValue) {
               "serviceConfigs_",
               viam.app.v1.Robot.ResourceLevelServiceConfig.class,
               "logConfiguration_",
+              "frame_",
             };
             java.lang.String info =
-                "\u0000\t\u0000\u0001\u0001\u000b\t\u0000\u0002\u0000\u0001\u0208\u0002\u0208\u0003" +
-                "\u0208\u0004\u1009\u0000\u0005\u021a\u0006\u0208\t\u0208\n\u001b\u000b\u1009\u0001" +
-                "";
+                "\u0000\n\u0000\u0001\u0001\f\n\u0000\u0002\u0000\u0001\u0208\u0002\u0208\u0003\u0208" +
+                "\u0004\u1009\u0000\u0005\u021a\u0006\u0208\t\u0208\n\u001b\u000b\u1009\u0001\f\u1009" +
+                "\u0002";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {
@@ -24114,6 +24286,17 @@ java.lang.String defaultValue) {
      */
     com.google.protobuf.ByteString
         getPrefixBytes();
+
+    /**
+     * <pre>
+     * forward_caller is set by app when this machine's credential has member access on the
+     * remote. Calls proxied directly to the remote then carry the caller chain.
+     * </pre>
+     *
+     * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+     * @return The forwardCaller.
+     */
+    boolean getForwardCaller();
   }
   /**
    * <pre>
@@ -24732,6 +24915,47 @@ java.lang.String defaultValue) {
       checkByteStringIsUtf8(value);
       prefix_ = value.toStringUtf8();
 
+    }
+
+    public static final int FORWARD_CALLER_FIELD_NUMBER = 12;
+    private boolean forwardCaller_;
+    /**
+     * <pre>
+     * forward_caller is set by app when this machine's credential has member access on the
+     * remote. Calls proxied directly to the remote then carry the caller chain.
+     * </pre>
+     *
+     * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+     * @return The forwardCaller.
+     */
+    @java.lang.Override
+    public boolean getForwardCaller() {
+      return forwardCaller_;
+    }
+    /**
+     * <pre>
+     * forward_caller is set by app when this machine's credential has member access on the
+     * remote. Calls proxied directly to the remote then carry the caller chain.
+     * </pre>
+     *
+     * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+     * @param value The forwardCaller to set.
+     */
+    private void setForwardCaller(boolean value) {
+      
+      forwardCaller_ = value;
+    }
+    /**
+     * <pre>
+     * forward_caller is set by app when this machine's credential has member access on the
+     * remote. Calls proxied directly to the remote then carry the caller chain.
+     * </pre>
+     *
+     * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+     */
+    private void clearForwardCaller() {
+
+      forwardCaller_ = false;
     }
 
     public static viam.app.v1.Robot.RemoteConfig parseFrom(
@@ -25441,6 +25665,49 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      /**
+       * <pre>
+       * forward_caller is set by app when this machine's credential has member access on the
+       * remote. Calls proxied directly to the remote then carry the caller chain.
+       * </pre>
+       *
+       * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+       * @return The forwardCaller.
+       */
+      @java.lang.Override
+      public boolean getForwardCaller() {
+        return instance.getForwardCaller();
+      }
+      /**
+       * <pre>
+       * forward_caller is set by app when this machine's credential has member access on the
+       * remote. Calls proxied directly to the remote then carry the caller chain.
+       * </pre>
+       *
+       * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+       * @param value The forwardCaller to set.
+       * @return This builder for chaining.
+       */
+      public Builder setForwardCaller(boolean value) {
+        copyOnWrite();
+        instance.setForwardCaller(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * forward_caller is set by app when this machine's credential has member access on the
+       * remote. Calls proxied directly to the remote then carry the caller chain.
+       * </pre>
+       *
+       * <code>bool forward_caller = 12 [json_name = "forwardCaller"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearForwardCaller() {
+        copyOnWrite();
+        instance.clearForwardCaller();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:viam.app.v1.RemoteConfig)
     }
     @java.lang.Override
@@ -25470,11 +25737,12 @@ java.lang.String defaultValue) {
               viam.app.v1.Robot.ResourceLevelServiceConfig.class,
               "secret_",
               "prefix_",
+              "forwardCaller_",
             };
             java.lang.String info =
-                "\u0000\u000b\u0000\u0001\u0001\u000b\u000b\u0000\u0001\u0000\u0001\u0208\u0002\u0208" +
-                "\u0003\u1009\u0000\u0004\u1009\u0001\u0005\u0208\u0006\u0007\u0007\u1009\u0002\b" +
-                "\u1009\u0003\t\u001b\n\u0208\u000b\u0208";
+                "\u0000\f\u0000\u0001\u0001\f\f\u0000\u0001\u0000\u0001\u0208\u0002\u0208\u0003\u1009" +
+                "\u0000\u0004\u1009\u0001\u0005\u0208\u0006\u0007\u0007\u1009\u0002\b\u1009\u0003" +
+                "\t\u001b\n\u0208\u000b\u0208\f\u0007";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {
