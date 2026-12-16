@@ -38,7 +38,7 @@ import java.util.Optional;
  */
 public class MovementSensorRPCService extends
     MovementSensorServiceGrpc.MovementSensorServiceImplBase implements
-    ResourceRPCService<MovementSensor> {
+    ResourceRPCService<MovementSensorApi> {
 
   private final ResourceManager manager;
 
@@ -49,7 +49,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getLinearVelocity(GetLinearVelocityRequest request,
       StreamObserver<GetLinearVelocityResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final Vector3 result = sensor.getLinearVelocity(Optional.of(request.getExtra()));
     responseObserver.onNext(
@@ -60,7 +60,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getAngularVelocity(GetAngularVelocityRequest request,
       StreamObserver<GetAngularVelocityResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final Vector3 result = sensor.getAngularVelocity(Optional.of(request.getExtra()));
     responseObserver.onNext(
@@ -71,7 +71,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getCompassHeading(GetCompassHeadingRequest request,
       StreamObserver<GetCompassHeadingResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final double result = sensor.getCompassHeading(Optional.of(request.getExtra()));
     responseObserver.onNext(GetCompassHeadingResponse.newBuilder().setValue(result).build());
@@ -81,7 +81,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getOrientation(GetOrientationRequest request,
       StreamObserver<GetOrientationResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final Orientation result = sensor.getOrientation(Optional.of(request.getExtra()));
     responseObserver.onNext(GetOrientationResponse.newBuilder().setOrientation(result).build());
@@ -91,7 +91,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getPosition(GetPositionRequest request,
       StreamObserver<GetPositionResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final GetPositionResponse result = sensor.getPosition(Optional.of(request.getExtra()));
     responseObserver.onNext(result);
@@ -101,7 +101,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getProperties(GetPropertiesRequest request,
       StreamObserver<GetPropertiesResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final GetPropertiesResponse result = sensor.getProperties(Optional.of(request.getExtra()));
     responseObserver.onNext(result);
@@ -111,7 +111,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getAccuracy(GetAccuracyRequest request,
       StreamObserver<GetAccuracyResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final GetAccuracyResponse result = sensor.getAccuracy(Optional.of(request.getExtra()));
     responseObserver.onNext(result);
@@ -121,7 +121,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getLinearAcceleration(GetLinearAccelerationRequest request,
       StreamObserver<GetLinearAccelerationResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final Vector3 result = sensor.getLinearAcceleration(Optional.of(request.getExtra()));
     responseObserver.onNext(
@@ -132,7 +132,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getReadings(GetReadingsRequest request,
       StreamObserver<GetReadingsResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final Map<String, Value> result = sensor.getReadings(Optional.of(request.getExtra()));
     responseObserver.onNext(GetReadingsResponse.newBuilder().putAllReadings(result).build());
@@ -142,7 +142,7 @@ public class MovementSensorRPCService extends
   @Override
   public void doCommand(Common.DoCommandRequest request,
       StreamObserver<Common.DoCommandResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final Struct result = sensor.doCommand(request.getCommand().getFieldsMap());
     responseObserver.onNext(Common.DoCommandResponse.newBuilder().setResult(result).build());
@@ -152,7 +152,7 @@ public class MovementSensorRPCService extends
   @Override
   public void getGeometries(Common.GetGeometriesRequest request,
       StreamObserver<Common.GetGeometriesResponse> responseObserver) {
-    final com.viam.sdk.core.component.movementsensor.MovementSensor sensor = getResource(
+    final com.viam.sdk.core.component.movementsensor.MovementSensorApi sensor = getResource(
         com.viam.sdk.core.component.movementsensor.MovementSensor.named(request.getName()));
     final List<Geometry> result = sensor.getGeometries(Optional.of(request.getExtra()));
     responseObserver.onNext(GetGeometriesResponse.newBuilder().addAllGeometries(result).build());
@@ -160,8 +160,8 @@ public class MovementSensorRPCService extends
   }
 
   @Override
-  public Class<MovementSensor> getResourceClass() {
-    return MovementSensor.class;
+  public Class<MovementSensorApi> getResourceClass() {
+    return MovementSensorApi.class;
   }
 
   @Override

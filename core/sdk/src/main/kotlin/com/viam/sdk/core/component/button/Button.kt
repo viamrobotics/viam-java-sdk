@@ -11,7 +11,7 @@ import com.viam.sdk.core.robot.RobotClient
 /**
  * A Button represents a physical or virtual button that can be pushed.
  */
-abstract class Button(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Button(name: String) : Component(SUBTYPE, named(name)), ButtonApi {
     companion object {
         @JvmField
         val SUBTYPE = Subtype(Subtype.NAMESPACE_RDK, Subtype.RESOURCE_TYPE_COMPONENT, "button")
@@ -42,7 +42,7 @@ abstract class Button(name: String) : Component(SUBTYPE, named(name)) {
      * Push the button.
      * @param extra Additional arguments to the method
      */
-    abstract fun push(extra: Struct)
+    abstract override fun push(extra: Struct)
 
     /**
      * Push the button.

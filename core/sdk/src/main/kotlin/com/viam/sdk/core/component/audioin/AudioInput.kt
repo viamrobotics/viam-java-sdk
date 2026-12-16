@@ -15,7 +15,7 @@ typealias Properties = GetPropertiesResponse
 /**
  * AudioIn represents a component that can capture audio.
  */
-abstract class AudioIn(name: String) : Component(SUBTYPE, named(name)) {
+abstract class AudioIn(name: String) : Component(SUBTYPE, named(name)), AudioInApi {
 
     companion object {
         @JvmField
@@ -46,11 +46,11 @@ abstract class AudioIn(name: String) : Component(SUBTYPE, named(name)) {
     /**
      * Stream audio samples from the audio input of the underlying robot
      */
-    abstract fun getAudio(): AudioStream
+    abstract override fun getAudio(): AudioStream
 
     /**
      * Get the properties of the audio input of the underlying robot
      */
-    abstract fun getProperties(): Properties
+    abstract override fun getProperties(): Properties
 
 }

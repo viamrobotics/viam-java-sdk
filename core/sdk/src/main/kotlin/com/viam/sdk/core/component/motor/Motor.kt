@@ -10,7 +10,7 @@ import com.viam.sdk.core.robot.RobotClient
 /**
  * A [Motor] represents a physical motor
  */
-abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
+abstract class Motor(name: String) : Component(SUBTYPE, named(name)), MotorApi {
 
     @JvmInline
     value class Properties(val positionReporting: Boolean)
@@ -46,7 +46,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * When [power] is negative, the rotation will be in the backward direction.
      * @param power the power percent, between -1 and 1 (negative indicating backwards rotation)
      */
-    abstract fun setPower(power: Double, extra: Struct)
+    abstract override fun setPower(power: Double, extra: Struct)
 
     /**
      * Sets the "percentage" of power the motor should employ between -1 and 1.
@@ -64,7 +64,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * @param rpm         speed at which the motor should move in rotations per minute (negative implies backwards)
      * @param revolutions number of revolutions the motor should run for (negative implies backwards)
      */
-    abstract fun goFor(rpm: Double, revolutions: Double, extra: Struct)
+    abstract override fun goFor(rpm: Double, revolutions: Double, extra: Struct)
 
     /**
      * Spin the motor the specified number of [revolutions] at specified [rpm].
@@ -85,7 +85,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * @param rpm                 speed at which the motor should move in rotations per minute
      * @param positionRevolutions target position relative to home/zero, in revolutions
      */
-    abstract fun goTo(rpm: Double, positionRevolutions: Double, extra: Struct)
+    abstract override fun goTo(rpm: Double, positionRevolutions: Double, extra: Struct)
 
     /**
      * Spin the motor to the specified position (provided in revolutions from home/zero),
@@ -103,7 +103,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * Set the current position (modified by [offset]) to be the new zero (home) position.
      * @param offset the offset from the current position to new home/zero position
      */
-    abstract fun resetZeroPosition(offset: Double, extra: Struct)
+    abstract override fun resetZeroPosition(offset: Double, extra: Struct)
 
     /**
      * Set the current position (modified by [offset]) to be the new zero (home) position.
@@ -119,7 +119,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * This method will raise an exception if position reporting is not supported by the motor.
      * @returns number of revolutions the motor is away from zero/home
      */
-    abstract fun getPosition(extra: Struct): Double
+    abstract override fun getPosition(extra: Struct): Double
 
     /**
      * Report the position of the motor based on its encoder.
@@ -135,7 +135,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * Report which optional properties are supported by this motor
      * @returns the optional features and if they are supported by this motor
      */
-    abstract fun getProperties(extra: Struct): Properties
+    abstract override fun getProperties(extra: Struct): Properties
 
     /**
      * Report which optional properties are supported by this motor
@@ -148,7 +148,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
     /**
      * Stop the motor immediately, without any gradual step down.
      */
-    abstract fun stop(extra: Struct)
+    abstract override fun stop(extra: Struct)
 
     /**
      * Stop the motor immediately, without any gradual step down.
@@ -161,7 +161,7 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * Check to see if the motor is currently running and its current power level.
      * @returns if the motor is currently powered and its power level
      */
-    abstract fun isPowered(extra: Struct): Pair<Boolean, Double>
+    abstract override fun isPowered(extra: Struct): Pair<Boolean, Double>
 
     /**
      * Check to see if the motor is currently running and its current power level.
@@ -175,5 +175,5 @@ abstract class Motor(name: String) : Component(SUBTYPE, named(name)) {
      * Get if the motor is currently moving.
      * @returns if the motor is moving
      */
-    abstract fun isMoving(): Boolean
+    abstract override fun isMoving(): Boolean
 }

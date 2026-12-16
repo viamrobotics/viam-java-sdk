@@ -11,7 +11,7 @@ import com.viam.sdk.core.robot.RobotClient;
 /**
  * Servo represents a physical servo
  */
-public abstract class Servo extends Component {
+public abstract class Servo extends Component implements ServoApi {
     public static final Subtype SUBTYPE = new Subtype(
             Subtype.NAMESPACE_RDK,
             Subtype.RESOURCE_TYPE_COMPONENT,

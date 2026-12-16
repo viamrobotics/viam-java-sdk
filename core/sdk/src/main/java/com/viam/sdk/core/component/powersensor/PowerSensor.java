@@ -16,7 +16,7 @@ import java.util.Optional;
 /**
  * PowerSensor reports information about voltage, current and power.
  */
-public abstract class PowerSensor extends Component {
+public abstract class PowerSensor extends Component implements PowerSensorApi {
     public static final Subtype SUBTYPE = new Subtype(
             Subtype.NAMESPACE_RDK,
             Subtype.RESOURCE_TYPE_COMPONENT,

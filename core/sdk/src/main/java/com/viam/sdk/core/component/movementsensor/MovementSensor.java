@@ -19,7 +19,7 @@ import java.util.Optional;
 /**
  * MovementSensor reports information about the robot's direction, position, and speed
  */
-public abstract class MovementSensor extends Component {
+public abstract class MovementSensor extends Component implements MovementSensorApi {
 
   public static final Subtype SUBTYPE = new Subtype(
       Subtype.NAMESPACE_RDK,

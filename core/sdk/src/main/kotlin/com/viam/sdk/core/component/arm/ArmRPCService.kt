@@ -10,7 +10,7 @@ import io.grpc.stub.StreamObserver
 import java.util.*
 
 internal class ArmRPCService(private val manager: ResourceManager) : ArmServiceGrpc.ArmServiceImplBase(),
-    ResourceRPCService<Arm> {
+    ResourceRPCService<ArmApi> {
     override fun getEndPosition(
         request: GetEndPositionRequest,
         responseObserver: StreamObserver<GetEndPositionResponse>
@@ -105,8 +105,8 @@ internal class ArmRPCService(private val manager: ResourceManager) : ArmServiceG
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<Arm> {
-        return Arm::class.java
+    override fun getResourceClass(): Class<ArmApi> {
+        return ArmApi::class.java
     }
 
     override fun getManager(): ResourceManager {

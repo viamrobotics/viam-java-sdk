@@ -21,7 +21,7 @@ import java.util.Optional;
  */
 public class CameraRPCService extends
     CameraServiceGrpc.CameraServiceImplBase implements
-    ResourceRPCService<Camera> {
+    ResourceRPCService<CameraApi> {
 
   private final ResourceManager manager;
 
@@ -32,7 +32,7 @@ public class CameraRPCService extends
   @Override
   public void doCommand(Common.DoCommandRequest request,
       StreamObserver<Common.DoCommandResponse> responseObserver) {
-    final Camera camera = getResource(
+    final CameraApi camera = getResource(
         Camera.named(request.getName()));
     final Struct result = camera.doCommand(request.getCommand().getFieldsMap());
     responseObserver.onNext(Common.DoCommandResponse.newBuilder().setResult(result).build());
@@ -42,7 +42,7 @@ public class CameraRPCService extends
   @Override
   public void getGeometries(Common.GetGeometriesRequest request,
       StreamObserver<Common.GetGeometriesResponse> responseObserver) {
-    final Camera camera = getResource(
+    final CameraApi camera = getResource(
         Camera.named(request.getName()));
     final List<Geometry> result = camera.getGeometries(Optional.of(request.getExtra()));
     responseObserver.onNext(GetGeometriesResponse.newBuilder().addAllGeometries(result).build());
@@ -52,7 +52,7 @@ public class CameraRPCService extends
   @Override
   public void getImages(GetImagesRequest request,
       StreamObserver<GetImagesResponse> responseObserver) {
-    final Camera camera = getResource(
+    final CameraApi camera = getResource(
         Camera.named(request.getName()));
     final Entry<List<Image>, ResponseMetadata> result = camera.getImages(
         Optional.of(request.getFilterSourceNamesList()),
@@ -64,8 +64,8 @@ public class CameraRPCService extends
   }
 
   @Override
-  public Class<Camera> getResourceClass() {
-    return Camera.class;
+  public Class<CameraApi> getResourceClass() {
+    return CameraApi.class;
   }
 
   @Override

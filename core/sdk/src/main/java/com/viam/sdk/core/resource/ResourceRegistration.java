@@ -15,13 +15,13 @@ public class ResourceRegistration<ResourceT extends Resource> {
 
   private final Subtype subtype;
   private final String protoServiceName;
-  private final Function<ResourceManager, ResourceRPCService<ResourceT>> createRPCService;
+  private final Function<ResourceManager, ? extends ResourceRPCService<?>> createRPCService;
   private final BiFunction<String, Channel, ResourceT> createRPCClient;
 
   public ResourceRegistration(
       final Subtype subtype,
       final String protoServiceName,
-      final Function<ResourceManager, ResourceRPCService<ResourceT>> createRPCService,
+      final Function<ResourceManager, ? extends ResourceRPCService<?>> createRPCService,
       final BiFunction<String, Channel, ResourceT> createRPCClient
   ) {
     this.subtype = subtype;
@@ -41,7 +41,12 @@ public class ResourceRegistration<ResourceT extends Resource> {
     this.createRPCClient = createRPCClient;
   }
 
-  public Optional<Function<ResourceManager, ResourceRPCService<ResourceT>>> getCreateRPCService() {
+  /**
+   * The factory for this API's RPC service. The service is typed by the API's interface (e.g.
+   * {@code CameraApi}) rather than by ResourceT (the client's class, e.g. {@code Camera}), so that
+   * any object implementing the interface can be served, including one that serves several APIs.
+   */
+  public Optional<Function<ResourceManager, ? extends ResourceRPCService<?>>> getCreateRPCService() {
     return Optional.ofNullable(createRPCService);
   }
 

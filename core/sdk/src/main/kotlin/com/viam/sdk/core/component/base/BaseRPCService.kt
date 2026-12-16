@@ -10,7 +10,7 @@ import java.util.*
 
 
 internal class BaseRPCService(private val manager: ResourceManager) : BaseServiceGrpc.BaseServiceImplBase(),
-    ResourceRPCService<Base> {
+    ResourceRPCService<BaseApi> {
 
     override fun moveStraight(request: MoveStraightRequest, responseObserver: StreamObserver<MoveStraightResponse>) {
        val base = getResource(Base.named(request.name))
@@ -87,8 +87,8 @@ internal class BaseRPCService(private val manager: ResourceManager) : BaseServic
         responseObserver.onCompleted()
     }
     
-    override fun getResourceClass(): Class<Base> {
-        return Base::class.java
+    override fun getResourceClass(): Class<BaseApi> {
+        return BaseApi::class.java
     }
 
     override fun getManager(): ResourceManager {

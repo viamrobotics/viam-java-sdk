@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class SensorRPCService extends SensorServiceGrpc.SensorServiceImplBase
-        implements ResourceRPCService<Sensor> {
+        implements ResourceRPCService<SensorApi> {
 
     private final ResourceManager manager;
 
@@ -46,7 +46,7 @@ public class SensorRPCService extends SensorServiceGrpc.SensorServiceImplBase
     @Override
     public void doCommand(Common.DoCommandRequest request,
         StreamObserver<Common.DoCommandResponse> responseObserver) {
-        final com.viam.sdk.core.component.sensor.Sensor sensor = getResource(
+        final com.viam.sdk.core.component.sensor.SensorApi sensor = getResource(
                 com.viam.sdk.core.component.sensor.Sensor.named(request.getName())
         );
       final Struct result = sensor.doCommand(request.getCommand().getFieldsMap());
@@ -57,7 +57,7 @@ public class SensorRPCService extends SensorServiceGrpc.SensorServiceImplBase
     @Override
     public void getReadings(GetReadingsRequest request,
                            StreamObserver<GetReadingsResponse> responseObserver) {
-        final com.viam.sdk.core.component.sensor.Sensor sensor = getResource(
+        final com.viam.sdk.core.component.sensor.SensorApi sensor = getResource(
                 com.viam.sdk.core.component.sensor.Sensor.named(request.getName())
         );
         final GetReadingsResponse result = sensor.getReadings(Optional.of(request.getExtra()));
@@ -68,7 +68,7 @@ public class SensorRPCService extends SensorServiceGrpc.SensorServiceImplBase
     @Override
     public void getGeometries(Common.GetGeometriesRequest request,
                               StreamObserver<GetGeometriesResponse> responseObserver) {
-        final com.viam.sdk.core.component.sensor.Sensor sensor = getResource(
+        final com.viam.sdk.core.component.sensor.SensorApi sensor = getResource(
                 com.viam.sdk.core.component.sensor.Sensor.named(request.getName())
         );
         final List<Geometry> result = sensor.getGeometries(Optional.of(request.getExtra()));
@@ -77,8 +77,8 @@ public class SensorRPCService extends SensorServiceGrpc.SensorServiceImplBase
     }
 
     @Override
-    public Class<Sensor> getResourceClass() {
-        return Sensor.class;
+    public Class<SensorApi> getResourceClass() {
+        return SensorApi.class;
     }
 
     @Override

@@ -8,7 +8,7 @@ import com.viam.sdk.core.resource.ResourceRPCService
 import io.grpc.stub.StreamObserver
 
 internal class SwitchRPCService(private val manager: ResourceManager) : SwitchServiceGrpc.SwitchServiceImplBase(),
-    ResourceRPCService<Switch> {
+    ResourceRPCService<SwitchApi> {
 
     override fun setPosition(
         request: SetPositionRequest,
@@ -49,8 +49,8 @@ internal class SwitchRPCService(private val manager: ResourceManager) : SwitchSe
         responseObserver.onCompleted()
     }
 
-    override fun getResourceClass(): Class<Switch> {
-        return Switch::class.java
+    override fun getResourceClass(): Class<SwitchApi> {
+        return SwitchApi::class.java
     }
 
     override fun getManager(): ResourceManager {
