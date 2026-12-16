@@ -369,27 +369,32 @@ implements <a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title=
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../packages/v1/Packages.PackageType.html" title="enum class in viam.app.packages.v1">Packages.PackageType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypes(int)" class="member-name-link">getTypes</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block">
+ The types of registry items to return.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypesCount()" class="member-name-link">getTypesCount</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block">
+ The types of registry items to return.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../packages/v1/Packages.PackageType.html" title="enum class in viam.app.packages.v1">Packages.PackageType</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypesList()" class="member-name-link">getTypesList</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block">
+ The types of registry items to return.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypesValue(int)" class="member-name-link">getTypesValue</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block">
+ The types of registry items to return.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTypesValueList()" class="member-name-link">getTypesValueList</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block">
+ The types of registry items to return.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AppOuterClass.Visibility.html" title="enum class in viam.app.v1">AppOuterClass.Visibility</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVisibilities(int)" class="member-name-link">getVisibilities</a><wbr>(int&nbsp;index)</code></div>
@@ -750,7 +755,12 @@ implements <a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title=
 <section class="detail" id="getTypesList()">
 <h3>getTypesList</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../packages/v1/Packages.PackageType.html" title="enum class in viam.app.packages.v1">Packages.PackageType</a>&gt;</span>&nbsp;<span class="element-name">getTypesList</span>()</div>
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block"><pre>
+ The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+ file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+ </pre>
+
+ <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html#getTypesList()">getTypesList</a></code>&nbsp;in interface&nbsp;<code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title="interface in viam.app.v1">AppOuterClass.ListRegistryItemsRequestOrBuilder</a></code></dd>
@@ -763,7 +773,12 @@ implements <a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title=
 <section class="detail" id="getTypesCount()">
 <h3>getTypesCount</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTypesCount</span>()</div>
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block"><pre>
+ The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+ file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+ </pre>
+
+ <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html#getTypesCount()">getTypesCount</a></code>&nbsp;in interface&nbsp;<code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title="interface in viam.app.v1">AppOuterClass.ListRegistryItemsRequestOrBuilder</a></code></dd>
@@ -776,7 +791,12 @@ implements <a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title=
 <section class="detail" id="getTypes(int)">
 <h3>getTypes</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../packages/v1/Packages.PackageType.html" title="enum class in viam.app.packages.v1">Packages.PackageType</a></span>&nbsp;<span class="element-name">getTypes</span><wbr><span class="parameters">(int&nbsp;index)</span></div>
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block"><pre>
+ The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+ file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+ </pre>
+
+ <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html#getTypes(int)">getTypes</a></code>&nbsp;in interface&nbsp;<code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title="interface in viam.app.v1">AppOuterClass.ListRegistryItemsRequestOrBuilder</a></code></dd>
@@ -791,7 +811,12 @@ implements <a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title=
 <section class="detail" id="getTypesValueList()">
 <h3>getTypesValueList</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">getTypesValueList</span>()</div>
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block"><pre>
+ The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+ file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+ </pre>
+
+ <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html#getTypesValueList()">getTypesValueList</a></code>&nbsp;in interface&nbsp;<code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title="interface in viam.app.v1">AppOuterClass.ListRegistryItemsRequestOrBuilder</a></code></dd>
@@ -804,7 +829,12 @@ implements <a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title=
 <section class="detail" id="getTypesValue(int)">
 <h3>getTypesValue</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getTypesValue</span><wbr><span class="parameters">(int&nbsp;index)</span></div>
-<div class="block"><code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
+<div class="block"><pre>
+ The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+ file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+ </pre>
+
+ <code>repeated .viam.app.packages.v1.PackageType types = 2 [json_name = "types"];</code></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html#getTypesValue(int)">getTypesValue</a></code>&nbsp;in interface&nbsp;<code><a href="AppOuterClass.ListRegistryItemsRequestOrBuilder.html" title="interface in viam.app.v1">AppOuterClass.ListRegistryItemsRequestOrBuilder</a></code></dd>

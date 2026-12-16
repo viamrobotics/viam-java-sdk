@@ -115,39 +115,46 @@ loadScripts(document, 'script');</script>
  io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.DoCommandResponse.html" title="class in com.viam.common.v1">Common.DoCommandResponse</a>&gt;&nbsp;responseObserver)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getGeometries(com.viam.common.v1.Common.GetGeometriesRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getGeometries</a><wbr>(<a href="../../../common/v1/Common.GetGeometriesRequest.html" title="class in com.viam.common.v1">Common.GetGeometriesRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.GetGeometriesResponse.html" title="class in com.viam.common.v1">Common.GetGeometriesResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#get3DModels(com.viam.common.v1.Common.Get3DModelsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">get3DModels</a><wbr>(<a href="../../../common/v1/Common.Get3DModelsRequest.html" title="class in com.viam.common.v1">Common.Get3DModelsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.Get3DModelsResponse.html" title="class in com.viam.common.v1">Common.Get3DModelsResponse</a>&gt;&nbsp;responseObserver)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">
+ Get3DModels returns the 3D models of the component</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getGeometries(com.viam.common.v1.Common.GetGeometriesRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getGeometries</a><wbr>(<a href="../../../common/v1/Common.GetGeometriesRequest.html" title="class in com.viam.common.v1">Common.GetGeometriesRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.GetGeometriesResponse.html" title="class in com.viam.common.v1">Common.GetGeometriesResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">
  GetGeometries returns the geometries of the component in their current configuration</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getPosition(com.viam.component.encoder.v1.Encoder.GetPositionRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getPosition</a><wbr>(<a href="Encoder.GetPositionRequest.html" title="class in com.viam.component.encoder.v1">Encoder.GetPositionRequest</a>&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getPosition(com.viam.component.encoder.v1.Encoder.GetPositionRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getPosition</a><wbr>(<a href="Encoder.GetPositionRequest.html" title="class in com.viam.component.encoder.v1">Encoder.GetPositionRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="Encoder.GetPositionResponse.html" title="class in com.viam.component.encoder.v1">Encoder.GetPositionResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">
  Returns position of the encoder which can either be ticks since last
  zeroing for an incremental encoder or degrees for an absolute encoder.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getProperties(com.viam.component.encoder.v1.Encoder.GetPropertiesRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getProperties</a><wbr>(<a href="Encoder.GetPropertiesRequest.html" title="class in com.viam.component.encoder.v1">Encoder.GetPropertiesRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getProperties(com.viam.component.encoder.v1.Encoder.GetPropertiesRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getProperties</a><wbr>(<a href="Encoder.GetPropertiesRequest.html" title="class in com.viam.component.encoder.v1">Encoder.GetPropertiesRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="Encoder.GetPropertiesResponse.html" title="class in com.viam.component.encoder.v1">Encoder.GetPropertiesResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">
  Returns a list of all the methods that are
  supported by a given robot.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getStatus(com.viam.common.v1.Common.GetStatusRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getStatus</a><wbr>(<a href="../../../common/v1/Common.GetStatusRequest.html" title="class in com.viam.common.v1">Common.GetStatusRequest</a>&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getStatus(com.viam.common.v1.Common.GetStatusRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getStatus</a><wbr>(<a href="../../../common/v1/Common.GetStatusRequest.html" title="class in com.viam.common.v1">Common.GetStatusRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.GetStatusResponse.html" title="class in com.viam.common.v1">Common.GetStatusResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">
  GetStatus returns the status of the resource</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#resetPosition(com.viam.component.encoder.v1.Encoder.ResetPositionRequest,io.grpc.stub.StreamObserver)" class="member-name-link">resetPosition</a><wbr>(<a href="Encoder.ResetPositionRequest.html" title="class in com.viam.component.encoder.v1">Encoder.ResetPositionRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#resetPosition(com.viam.component.encoder.v1.Encoder.ResetPositionRequest,io.grpc.stub.StreamObserver)" class="member-name-link">resetPosition</a><wbr>(<a href="Encoder.ResetPositionRequest.html" title="class in com.viam.component.encoder.v1">Encoder.ResetPositionRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="Encoder.ResetPositionResponse.html" title="class in com.viam.component.encoder.v1">Encoder.ResetPositionResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -215,6 +222,16 @@ loadScripts(document, 'script');</script>
  io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.GetGeometriesResponse.html" title="class in com.viam.common.v1">Common.GetGeometriesResponse</a>&gt;&nbsp;responseObserver)</span></div>
 <div class="block"><pre>
  GetGeometries returns the geometries of the component in their current configuration
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="get3DModels(com.viam.common.v1.Common.Get3DModelsRequest,io.grpc.stub.StreamObserver)">
+<h3>get3DModels</h3>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">get3DModels</span><wbr><span class="parameters">(<a href="../../../common/v1/Common.Get3DModelsRequest.html" title="class in com.viam.common.v1">Common.Get3DModelsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="../../../common/v1/Common.Get3DModelsResponse.html" title="class in com.viam.common.v1">Common.Get3DModelsResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ Get3DModels returns the 3D models of the component
  </pre></div>
 </section>
 </li>

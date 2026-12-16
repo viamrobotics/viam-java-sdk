@@ -161,6 +161,9 @@ implements <a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.vi
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#STATE_FIELD_NUMBER" class="member-name-link">STATE_FIELD_NUMBER</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#VERSION_FIELD_NUMBER" class="member-name-link">VERSION_FIELD_NUMBER</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.google.protobuf.GeneratedMessageLite">Fields inherited from class&nbsp;com.google.protobuf.GeneratedMessageLite</h3>
@@ -234,6 +237,18 @@ implements <a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.vi
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStateValue()" class="member-name-link">getStateValue</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>.viam.robot.v1.ModuleStatus.State state = 2 [json_name = "state"];</code></div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVersion()" class="member-name-link">getVersion</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ package version the running process started from.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.google.protobuf.ByteString</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVersionBytes()" class="member-name-link">getVersionBytes</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ package version the running process started from.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasLastUpdated()" class="member-name-link">hasLastUpdated</a>()</code></div>
@@ -388,6 +403,20 @@ implements <a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.vi
 </dl>
 </section>
 </li>
+<li>
+<section class="detail" id="VERSION_FIELD_NUMBER">
+<h3>VERSION_FIELD_NUMBER</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">VERSION_FIELD_NUMBER</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../constant-values.html#com.viam.robot.v1.Robot.ModuleStatus.VERSION_FIELD_NUMBER">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -535,6 +564,40 @@ implements <a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.vi
 <dd><code><a href="Robot.ModuleStatusOrBuilder.html#getConsecutiveFailures()">getConsecutiveFailures</a></code>&nbsp;in interface&nbsp;<code><a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.viam.robot.v1">Robot.ModuleStatusOrBuilder</a></code></dd>
 <dt>Returns:</dt>
 <dd>The consecutiveFailures.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getVersion()">
+<h3>getVersion</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getVersion</span>()</div>
+<div class="block"><pre>
+ package version the running process started from. Set only while READY.
+ </pre>
+
+ <code>string version = 6 [json_name = "version"];</code></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="Robot.ModuleStatusOrBuilder.html#getVersion()">getVersion</a></code>&nbsp;in interface&nbsp;<code><a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.viam.robot.v1">Robot.ModuleStatusOrBuilder</a></code></dd>
+<dt>Returns:</dt>
+<dd>The version.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getVersionBytes()">
+<h3>getVersionBytes</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.google.protobuf.ByteString</span>&nbsp;<span class="element-name">getVersionBytes</span>()</div>
+<div class="block"><pre>
+ package version the running process started from. Set only while READY.
+ </pre>
+
+ <code>string version = 6 [json_name = "version"];</code></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="Robot.ModuleStatusOrBuilder.html#getVersionBytes()">getVersionBytes</a></code>&nbsp;in interface&nbsp;<code><a href="Robot.ModuleStatusOrBuilder.html" title="interface in com.viam.robot.v1">Robot.ModuleStatusOrBuilder</a></code></dd>
+<dt>Returns:</dt>
+<dd>The bytes for version.</dd>
 </dl>
 </section>
 </li>

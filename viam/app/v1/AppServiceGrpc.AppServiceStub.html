@@ -354,6 +354,20 @@ loadScripts(document, 'script');</script>
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.GetAppContentResponse.html" title="class in viam.app.v1">AppOuterClass.GetAppContentResponse</a>&gt;&nbsp;responseObserver)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAssistantConversation(viam.app.v1.Assistant.GetAssistantConversationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getAssistantConversation</a><wbr>(<a href="Assistant.GetAssistantConversationRequest.html" title="class in viam.app.v1">Assistant.GetAssistantConversationRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.GetAssistantConversationResponse.html" title="class in viam.app.v1">Assistant.GetAssistantConversationResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ One of the caller's App assistant conversations.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAssistantUsage(viam.app.v1.Assistant.GetAssistantUsageRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getAssistantUsage</a><wbr>(<a href="Assistant.GetAssistantUsageRequest.html" title="class in viam.app.v1">Assistant.GetAssistantUsageRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.GetAssistantUsageResponse.html" title="class in viam.app.v1">Assistant.GetAssistantUsageResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ The month's AI cost for the organization that pays for a context, before any turn runs.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBillingServiceConfig(viam.app.v1.AppOuterClass.GetBillingServiceConfigRequest,io.grpc.stub.StreamObserver)" class="member-name-link">getBillingServiceConfig</a><wbr>(<a href="AppOuterClass.GetBillingServiceConfigRequest.html" title="class in viam.app.v1">AppOuterClass.GetBillingServiceConfigRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.GetBillingServiceConfigResponse.html" title="class in viam.app.v1">AppOuterClass.GetBillingServiceConfigResponse</a>&gt;&nbsp;responseObserver)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -512,6 +526,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Get the id of the user with the email</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#listAssistantConversations(viam.app.v1.Assistant.ListAssistantConversationsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">listAssistantConversations</a><wbr>(<a href="Assistant.ListAssistantConversationsRequest.html" title="class in viam.app.v1">Assistant.ListAssistantConversationsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.ListAssistantConversationsResponse.html" title="class in viam.app.v1">Assistant.ListAssistantConversationsResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ The caller's App assistant conversations.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#listAssistantModels(viam.app.v1.Assistant.ListAssistantModelsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">listAssistantModels</a><wbr>(<a href="Assistant.ListAssistantModelsRequest.html" title="class in viam.app.v1">Assistant.ListAssistantModelsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.ListAssistantModelsResponse.html" title="class in viam.app.v1">Assistant.ListAssistantModelsResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ The models an App assistant conversation can use, in display order.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#listAuthorizations(viam.app.v1.AppOuterClass.ListAuthorizationsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">listAuthorizations</a><wbr>(<a href="AppOuterClass.ListAuthorizationsRequest.html" title="class in viam.app.v1">AppOuterClass.ListAuthorizationsRequest</a>&nbsp;request,
@@ -744,131 +772,152 @@ loadScripts(document, 'script');</script>
  Share a location with an organization</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tailRobotPartLogs(viam.app.v1.AppOuterClass.TailRobotPartLogsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">tailRobotPartLogs</a><wbr>(<a href="AppOuterClass.TailRobotPartLogsRequest.html" title="class in viam.app.v1">AppOuterClass.TailRobotPartLogsRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.TailRobotPartLogsResponse.html" title="class in viam.app.v1">AppOuterClass.TailRobotPartLogsResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#transferRegistryItem(viam.app.v1.AppOuterClass.TransferRegistryItemRequest,io.grpc.stub.StreamObserver)" class="member-name-link">transferRegistryItem</a><wbr>(<a href="AppOuterClass.TransferRegistryItemRequest.html" title="class in viam.app.v1">AppOuterClass.TransferRegistryItemRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.TransferRegistryItemResponse.html" title="class in viam.app.v1">AppOuterClass.TransferRegistryItemResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#undeprecateRegistryItem(viam.app.v1.AppOuterClass.UndeprecateRegistryItemRequest,io.grpc.stub.StreamObserver)" class="member-name-link">undeprecateRegistryItem</a><wbr>(<a href="AppOuterClass.UndeprecateRegistryItemRequest.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UndeprecateRegistryItemResponse.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#undeprecateRegistryItemVersion(viam.app.v1.AppOuterClass.UndeprecateRegistryItemVersionRequest,io.grpc.stub.StreamObserver)" class="member-name-link">undeprecateRegistryItemVersion</a><wbr>(<a href="AppOuterClass.UndeprecateRegistryItemVersionRequest.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemVersionRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UndeprecateRegistryItemVersionResponse.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemVersionResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unshareLocation(viam.app.v1.AppOuterClass.UnshareLocationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">unshareLocation</a><wbr>(<a href="AppOuterClass.UnshareLocationRequest.html" title="class in viam.app.v1">AppOuterClass.UnshareLocationRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UnshareLocationResponse.html" title="class in viam.app.v1">AppOuterClass.UnshareLocationResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopAssistantTurn(viam.app.v1.Assistant.StopAssistantTurnRequest,io.grpc.stub.StreamObserver)" class="member-name-link">stopAssistantTurn</a><wbr>(<a href="Assistant.StopAssistantTurnRequest.html" title="class in viam.app.v1">Assistant.StopAssistantTurnRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.StopAssistantTurnResponse.html" title="class in viam.app.v1">Assistant.StopAssistantTurnResponse</a>&gt;&nbsp;responseObserver)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Stops the turn running in one of the caller's App assistant conversations.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#streamAssistantTurn(viam.app.v1.Assistant.StreamAssistantTurnRequest,io.grpc.stub.StreamObserver)" class="member-name-link">streamAssistantTurn</a><wbr>(<a href="Assistant.StreamAssistantTurnRequest.html" title="class in viam.app.v1">Assistant.StreamAssistantTurnRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.StreamAssistantTurnResponse.html" title="class in viam.app.v1">Assistant.StreamAssistantTurnResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ One turn of an App assistant conversation.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#submitAssistantFeedback(viam.app.v1.Assistant.SubmitAssistantFeedbackRequest,io.grpc.stub.StreamObserver)" class="member-name-link">submitAssistantFeedback</a><wbr>(<a href="Assistant.SubmitAssistantFeedbackRequest.html" title="class in viam.app.v1">Assistant.SubmitAssistantFeedbackRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.SubmitAssistantFeedbackResponse.html" title="class in viam.app.v1">Assistant.SubmitAssistantFeedbackResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">
+ Grades one of the caller's App assistant conversations.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tailRobotPartLogs(viam.app.v1.AppOuterClass.TailRobotPartLogsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">tailRobotPartLogs</a><wbr>(<a href="AppOuterClass.TailRobotPartLogsRequest.html" title="class in viam.app.v1">AppOuterClass.TailRobotPartLogsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.TailRobotPartLogsResponse.html" title="class in viam.app.v1">AppOuterClass.TailRobotPartLogsResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#transferRegistryItem(viam.app.v1.AppOuterClass.TransferRegistryItemRequest,io.grpc.stub.StreamObserver)" class="member-name-link">transferRegistryItem</a><wbr>(<a href="AppOuterClass.TransferRegistryItemRequest.html" title="class in viam.app.v1">AppOuterClass.TransferRegistryItemRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.TransferRegistryItemResponse.html" title="class in viam.app.v1">AppOuterClass.TransferRegistryItemResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#undeprecateRegistryItem(viam.app.v1.AppOuterClass.UndeprecateRegistryItemRequest,io.grpc.stub.StreamObserver)" class="member-name-link">undeprecateRegistryItem</a><wbr>(<a href="AppOuterClass.UndeprecateRegistryItemRequest.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UndeprecateRegistryItemResponse.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#undeprecateRegistryItemVersion(viam.app.v1.AppOuterClass.UndeprecateRegistryItemVersionRequest,io.grpc.stub.StreamObserver)" class="member-name-link">undeprecateRegistryItemVersion</a><wbr>(<a href="AppOuterClass.UndeprecateRegistryItemVersionRequest.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemVersionRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UndeprecateRegistryItemVersionResponse.html" title="class in viam.app.v1">AppOuterClass.UndeprecateRegistryItemVersionResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unshareLocation(viam.app.v1.AppOuterClass.UnshareLocationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">unshareLocation</a><wbr>(<a href="AppOuterClass.UnshareLocationRequest.html" title="class in viam.app.v1">AppOuterClass.UnshareLocationRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UnshareLocationResponse.html" title="class in viam.app.v1">AppOuterClass.UnshareLocationResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Stop sharing a location with an organization</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBillingService(viam.app.v1.AppOuterClass.UpdateBillingServiceRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateBillingService</a><wbr>(<a href="AppOuterClass.UpdateBillingServiceRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateBillingServiceRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateBillingServiceResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateBillingServiceResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateFragment(viam.app.v1.AppOuterClass.UpdateFragmentRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateFragment</a><wbr>(<a href="AppOuterClass.UpdateFragmentRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateFragmentRequest</a>&nbsp;request,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBillingService(viam.app.v1.AppOuterClass.UpdateBillingServiceRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateBillingService</a><wbr>(<a href="AppOuterClass.UpdateBillingServiceRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateBillingServiceRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateBillingServiceResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateBillingServiceResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateFragment(viam.app.v1.AppOuterClass.UpdateFragmentRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateFragment</a><wbr>(<a href="AppOuterClass.UpdateFragmentRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateFragmentRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateFragmentResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateFragmentResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Updates a fragment</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateLocation(viam.app.v1.AppOuterClass.UpdateLocationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateLocation</a><wbr>(<a href="AppOuterClass.UpdateLocationRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateLocationRequest</a>&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateLocation(viam.app.v1.AppOuterClass.UpdateLocationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateLocation</a><wbr>(<a href="AppOuterClass.UpdateLocationRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateLocationRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateLocationResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateLocationResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update a location</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateLocationMetadata(viam.app.v1.AppOuterClass.UpdateLocationMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateLocationMetadata</a><wbr>(<a href="AppOuterClass.UpdateLocationMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateLocationMetadataRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateLocationMetadata(viam.app.v1.AppOuterClass.UpdateLocationMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateLocationMetadata</a><wbr>(<a href="AppOuterClass.UpdateLocationMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateLocationMetadataRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateLocationMetadataResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateLocationMetadataResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update user-defined metadata for a location</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateModule(viam.app.v1.AppOuterClass.UpdateModuleRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateModule</a><wbr>(<a href="AppOuterClass.UpdateModuleRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateModuleRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateModuleResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateModuleResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOAuthApp(viam.app.v1.AppOuterClass.UpdateOAuthAppRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOAuthApp</a><wbr>(<a href="AppOuterClass.UpdateOAuthAppRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOAuthAppRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateOAuthAppResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateOAuthAppResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateModule(viam.app.v1.AppOuterClass.UpdateModuleRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateModule</a><wbr>(<a href="AppOuterClass.UpdateModuleRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateModuleRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateModuleResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateModuleResponse</a>&gt;&nbsp;responseObserver)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganization(viam.app.v1.AppOuterClass.UpdateOrganizationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganization</a><wbr>(<a href="AppOuterClass.UpdateOrganizationRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationRequest</a>&nbsp;request,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOAuthApp(viam.app.v1.AppOuterClass.UpdateOAuthAppRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOAuthApp</a><wbr>(<a href="AppOuterClass.UpdateOAuthAppRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOAuthAppRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateOAuthAppResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateOAuthAppResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganization(viam.app.v1.AppOuterClass.UpdateOrganizationRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganization</a><wbr>(<a href="AppOuterClass.UpdateOrganizationRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateOrganizationResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update an organization</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganizationInviteAuthorizations(viam.app.v1.AppOuterClass.UpdateOrganizationInviteAuthorizationsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganizationInviteAuthorizations</a><wbr>(<a href="AppOuterClass.UpdateOrganizationInviteAuthorizationsRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationInviteAuthorizationsRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganizationInviteAuthorizations(viam.app.v1.AppOuterClass.UpdateOrganizationInviteAuthorizationsRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganizationInviteAuthorizations</a><wbr>(<a href="AppOuterClass.UpdateOrganizationInviteAuthorizationsRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationInviteAuthorizationsRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateOrganizationInviteAuthorizationsResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationInviteAuthorizationsResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update the authorizations attached to an organization invite</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganizationMetadata(viam.app.v1.AppOuterClass.UpdateOrganizationMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganizationMetadata</a><wbr>(<a href="AppOuterClass.UpdateOrganizationMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationMetadataRequest</a>&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganizationMetadata(viam.app.v1.AppOuterClass.UpdateOrganizationMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganizationMetadata</a><wbr>(<a href="AppOuterClass.UpdateOrganizationMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationMetadataRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateOrganizationMetadataResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationMetadataResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update user-defined metadata for an organization</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganizationNamespace(viam.app.v1.AppOuterClass.UpdateOrganizationNamespaceRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganizationNamespace</a><wbr>(<a href="AppOuterClass.UpdateOrganizationNamespaceRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationNamespaceRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateOrganizationNamespace(viam.app.v1.AppOuterClass.UpdateOrganizationNamespaceRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateOrganizationNamespace</a><wbr>(<a href="AppOuterClass.UpdateOrganizationNamespaceRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationNamespaceRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateOrganizationNamespaceResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateOrganizationNamespaceResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update an organization's namespace if it's already been set.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRegistryItem(viam.app.v1.AppOuterClass.UpdateRegistryItemRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRegistryItem</a><wbr>(<a href="AppOuterClass.UpdateRegistryItemRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRegistryItemRequest</a>&nbsp;request,
- io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateRegistryItemResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateRegistryItemResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobot(viam.app.v1.AppOuterClass.UpdateRobotRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobot</a><wbr>(<a href="AppOuterClass.UpdateRobotRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotRequest</a>&nbsp;request,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRegistryItem(viam.app.v1.AppOuterClass.UpdateRegistryItemRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRegistryItem</a><wbr>(<a href="AppOuterClass.UpdateRegistryItemRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRegistryItemRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateRegistryItemResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateRegistryItemResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobot(viam.app.v1.AppOuterClass.UpdateRobotRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobot</a><wbr>(<a href="AppOuterClass.UpdateRobotRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateRobotResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  UpdateRobot updates a robot</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobotMetadata(viam.app.v1.AppOuterClass.UpdateRobotMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobotMetadata</a><wbr>(<a href="AppOuterClass.UpdateRobotMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotMetadataRequest</a>&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobotMetadata(viam.app.v1.AppOuterClass.UpdateRobotMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobotMetadata</a><wbr>(<a href="AppOuterClass.UpdateRobotMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotMetadataRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateRobotMetadataResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotMetadataResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update user-defined metadata for an robot</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobotPart(viam.app.v1.AppOuterClass.UpdateRobotPartRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobotPart</a><wbr>(<a href="AppOuterClass.UpdateRobotPartRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotPartRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobotPart(viam.app.v1.AppOuterClass.UpdateRobotPartRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobotPart</a><wbr>(<a href="AppOuterClass.UpdateRobotPartRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotPartRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateRobotPartResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotPartResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update a robot</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobotPartMetadata(viam.app.v1.AppOuterClass.UpdateRobotPartMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobotPartMetadata</a><wbr>(<a href="AppOuterClass.UpdateRobotPartMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotPartMetadataRequest</a>&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateRobotPartMetadata(viam.app.v1.AppOuterClass.UpdateRobotPartMetadataRequest,io.grpc.stub.StreamObserver)" class="member-name-link">updateRobotPartMetadata</a><wbr>(<a href="AppOuterClass.UpdateRobotPartMetadataRequest.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotPartMetadataRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UpdateRobotPartMetadataResponse.html" title="class in viam.app.v1">AppOuterClass.UpdateRobotPartMetadataResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Update user-defined metadata for an robot part</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uploadDevicePushToken(viam.app.v1.AppOuterClass.UploadDevicePushTokenRequest,io.grpc.stub.StreamObserver)" class="member-name-link">uploadDevicePushToken</a><wbr>(<a href="AppOuterClass.UploadDevicePushTokenRequest.html" title="class in viam.app.v1">AppOuterClass.UploadDevicePushTokenRequest</a>&nbsp;request,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uploadDevicePushToken(viam.app.v1.AppOuterClass.UploadDevicePushTokenRequest,io.grpc.stub.StreamObserver)" class="member-name-link">uploadDevicePushToken</a><wbr>(<a href="AppOuterClass.UploadDevicePushTokenRequest.html" title="class in viam.app.v1">AppOuterClass.UploadDevicePushTokenRequest</a>&nbsp;request,
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UploadDevicePushTokenResponse.html" title="class in viam.app.v1">AppOuterClass.UploadDevicePushTokenResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Upload a device push token for the user.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>io.grpc.stub.StreamObserver<wbr>&lt;<a href="AppOuterClass.UploadModuleFileRequest.html" title="class in viam.app.v1">AppOuterClass.UploadModuleFileRequest</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uploadModuleFile(io.grpc.stub.StreamObserver)" class="member-name-link">uploadModuleFile</a><wbr>(io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UploadModuleFileResponse.html" title="class in viam.app.v1">AppOuterClass.UploadModuleFileResponse</a>&gt;&nbsp;responseObserver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>io.grpc.stub.StreamObserver<wbr>&lt;<a href="AppOuterClass.UploadModuleFileRequest.html" title="class in viam.app.v1">AppOuterClass.UploadModuleFileRequest</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uploadModuleFile(io.grpc.stub.StreamObserver)" class="member-name-link">uploadModuleFile</a><wbr>(io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.UploadModuleFileResponse.html" title="class in viam.app.v1">AppOuterClass.UploadModuleFileResponse</a>&gt;&nbsp;responseObserver)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -2017,6 +2066,79 @@ loadScripts(document, 'script');</script>
  io.grpc.stub.StreamObserver&lt;<a href="AppOuterClass.DeleteFirebaseConfigResponse.html" title="class in viam.app.v1">AppOuterClass.DeleteFirebaseConfigResponse</a>&gt;&nbsp;responseObserver)</span></div>
 <div class="block"><pre>
  Deletes a Firebase config JSON for a specific app id.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="streamAssistantTurn(viam.app.v1.Assistant.StreamAssistantTurnRequest,io.grpc.stub.StreamObserver)">
+<h3>streamAssistantTurn</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">streamAssistantTurn</span><wbr><span class="parameters">(<a href="Assistant.StreamAssistantTurnRequest.html" title="class in viam.app.v1">Assistant.StreamAssistantTurnRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.StreamAssistantTurnResponse.html" title="class in viam.app.v1">Assistant.StreamAssistantTurnResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ One turn of an App assistant conversation. Responses arrive as the model writes. The stream
+ ends on complete or on client_tool.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="stopAssistantTurn(viam.app.v1.Assistant.StopAssistantTurnRequest,io.grpc.stub.StreamObserver)">
+<h3>stopAssistantTurn</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stopAssistantTurn</span><wbr><span class="parameters">(<a href="Assistant.StopAssistantTurnRequest.html" title="class in viam.app.v1">Assistant.StopAssistantTurnRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.StopAssistantTurnResponse.html" title="class in viam.app.v1">Assistant.StopAssistantTurnResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ Stops the turn running in one of the caller's App assistant conversations. A tool call already
+ running finishes; nothing after it starts. The stopped turn ends with
+ ASSISTANT_STOP_REASON_STOPPED. Stopping a conversation with no turn running does nothing.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="listAssistantConversations(viam.app.v1.Assistant.ListAssistantConversationsRequest,io.grpc.stub.StreamObserver)">
+<h3>listAssistantConversations</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">listAssistantConversations</span><wbr><span class="parameters">(<a href="Assistant.ListAssistantConversationsRequest.html" title="class in viam.app.v1">Assistant.ListAssistantConversationsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.ListAssistantConversationsResponse.html" title="class in viam.app.v1">Assistant.ListAssistantConversationsResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ The caller's App assistant conversations.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAssistantConversation(viam.app.v1.Assistant.GetAssistantConversationRequest,io.grpc.stub.StreamObserver)">
+<h3>getAssistantConversation</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">getAssistantConversation</span><wbr><span class="parameters">(<a href="Assistant.GetAssistantConversationRequest.html" title="class in viam.app.v1">Assistant.GetAssistantConversationRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.GetAssistantConversationResponse.html" title="class in viam.app.v1">Assistant.GetAssistantConversationResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ One of the caller's App assistant conversations.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="listAssistantModels(viam.app.v1.Assistant.ListAssistantModelsRequest,io.grpc.stub.StreamObserver)">
+<h3>listAssistantModels</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">listAssistantModels</span><wbr><span class="parameters">(<a href="Assistant.ListAssistantModelsRequest.html" title="class in viam.app.v1">Assistant.ListAssistantModelsRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.ListAssistantModelsResponse.html" title="class in viam.app.v1">Assistant.ListAssistantModelsResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ The models an App assistant conversation can use, in display order.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="submitAssistantFeedback(viam.app.v1.Assistant.SubmitAssistantFeedbackRequest,io.grpc.stub.StreamObserver)">
+<h3>submitAssistantFeedback</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">submitAssistantFeedback</span><wbr><span class="parameters">(<a href="Assistant.SubmitAssistantFeedbackRequest.html" title="class in viam.app.v1">Assistant.SubmitAssistantFeedbackRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.SubmitAssistantFeedbackResponse.html" title="class in viam.app.v1">Assistant.SubmitAssistantFeedbackResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ Grades one of the caller's App assistant conversations. A conversation can be graded more than once.
+ </pre></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAssistantUsage(viam.app.v1.Assistant.GetAssistantUsageRequest,io.grpc.stub.StreamObserver)">
+<h3>getAssistantUsage</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">getAssistantUsage</span><wbr><span class="parameters">(<a href="Assistant.GetAssistantUsageRequest.html" title="class in viam.app.v1">Assistant.GetAssistantUsageRequest</a>&nbsp;request,
+ io.grpc.stub.StreamObserver&lt;<a href="Assistant.GetAssistantUsageResponse.html" title="class in viam.app.v1">Assistant.GetAssistantUsageResponse</a>&gt;&nbsp;responseObserver)</span></div>
+<div class="block"><pre>
+ The month's AI cost for the organization that pays for a context, before any turn runs.
  </pre></div>
 </section>
 </li>
