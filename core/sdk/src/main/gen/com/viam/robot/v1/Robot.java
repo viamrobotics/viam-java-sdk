@@ -25523,6 +25523,26 @@ public final class Robot {
      * @return The consecutiveFailures.
      */
     int getConsecutiveFailures();
+
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return The version.
+     */
+    java.lang.String getVersion();
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return The bytes for version.
+     */
+    com.google.protobuf.ByteString
+        getVersionBytes();
   }
   /**
    * Protobuf type {@code viam.robot.v1.ModuleStatus}
@@ -25535,6 +25555,7 @@ public final class Robot {
     private ModuleStatus() {
       moduleName_ = "";
       error_ = "";
+      version_ = "";
     }
     /**
      * Protobuf enum {@code viam.robot.v1.ModuleStatus.State}
@@ -26008,6 +26029,74 @@ public final class Robot {
       consecutiveFailures_ = 0;
     }
 
+    public static final int VERSION_FIELD_NUMBER = 6;
+    private java.lang.String version_;
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return The version.
+     */
+    @java.lang.Override
+    public java.lang.String getVersion() {
+      return version_;
+    }
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @return The bytes for version.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getVersionBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(version_);
+    }
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @param value The version to set.
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setVersion(
+        java.lang.String value) {
+      value.getClass();  // minimal bytecode null check
+
+      version_ = value;
+    }
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     */
+    private void clearVersion() {
+
+      version_ = getDefaultInstance().getVersion();
+    }
+    /**
+     * <pre>
+     * package version the running process started from. Set only while READY.
+     * </pre>
+     *
+     * <code>string version = 6 [json_name = "version"];</code>
+     * @param value The bytes for version to set.
+     */
+    private void setVersionBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      version_ = value.toStringUtf8();
+
+    }
+
     public static com.viam.robot.v1.Robot.ModuleStatus parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -26395,6 +26484,75 @@ public final class Robot {
         return this;
       }
 
+      /**
+       * <pre>
+       * package version the running process started from. Set only while READY.
+       * </pre>
+       *
+       * <code>string version = 6 [json_name = "version"];</code>
+       * @return The version.
+       */
+      @java.lang.Override
+      public java.lang.String getVersion() {
+        return instance.getVersion();
+      }
+      /**
+       * <pre>
+       * package version the running process started from. Set only while READY.
+       * </pre>
+       *
+       * <code>string version = 6 [json_name = "version"];</code>
+       * @return The bytes for version.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getVersionBytes() {
+        return instance.getVersionBytes();
+      }
+      /**
+       * <pre>
+       * package version the running process started from. Set only while READY.
+       * </pre>
+       *
+       * <code>string version = 6 [json_name = "version"];</code>
+       * @param value The version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersion(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setVersion(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * package version the running process started from. Set only while READY.
+       * </pre>
+       *
+       * <code>string version = 6 [json_name = "version"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersion() {
+        copyOnWrite();
+        instance.clearVersion();
+        return this;
+      }
+      /**
+       * <pre>
+       * package version the running process started from. Set only while READY.
+       * </pre>
+       *
+       * <code>string version = 6 [json_name = "version"];</code>
+       * @param value The bytes for version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersionBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setVersionBytes(value);
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:viam.robot.v1.ModuleStatus)
     }
     @java.lang.Override
@@ -26417,10 +26575,11 @@ public final class Robot {
               "lastUpdated_",
               "error_",
               "consecutiveFailures_",
+              "version_",
             };
             java.lang.String info =
-                "\u0000\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001\u0208\u0002\f" +
-                "\u0003\u1009\u0000\u0004\u0208\u0005\u000b";
+                "\u0000\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001\u0208\u0002\f" +
+                "\u0003\u1009\u0000\u0004\u0208\u0005\u000b\u0006\u0208";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {
