@@ -24,8 +24,6 @@ import com.viam.robot.v1.Robot.TransformPoseRequest;
 import com.viam.robot.v1.RobotServiceGrpc;
 import com.viam.robot.v1.RobotServiceGrpc.RobotServiceBlockingStub;
 import com.viam.sdk.core.component.Component;
-import com.viam.sdk.core.component.movementsensor.MovementSensor;
-import com.viam.sdk.core.component.sensor.Sensor;
 import com.viam.sdk.core.exception.ResourceSubtypeNotFoundException;
 import com.viam.sdk.core.resource.Registry;
 import com.viam.sdk.core.resource.ResourceManager;
@@ -131,11 +129,8 @@ public class RobotClient implements Closeable {
           continue;
         }
 
-        // If the resource is a MovementSensor, DO NOT include Sensor as well (it will get added via MovementSensor)
-        if (name.getSubtype().equals(Sensor.SUBTYPE.getResourceSubtype()) && resourceNames.contains(
-            MovementSensor.named(name.getName()))) {
-          continue;
-        }
+        // A sensor and a movement sensor with the same name are one composite resource serving
+        // both APIs (names are unique machine-wide), so create a client for each.
         try {
           createOrResetClient(name);
         } catch (final Throwable t) {
