@@ -30,3 +30,13 @@ tasks.register('runExample3Client', JavaExec) {
     classpath sourceSets.main.runtimeClasspath
     mainClass = "com.viam.sdk.java.examples.Example3Client"
 }
+
+tasks.register('runExample4Client', JavaExec) {
+    classpath sourceSets.main.runtimeClasspath
+    mainClass = "com.viam.sdk.java.examples.Example4Client"
+}
+
+tasks.register('runExample4Server', JavaExec) {
+    classpath sourceSets.main.runtimeClasspath
+    mainClass = "com.viam.sdk.java.examples.Example4Server"
+}
