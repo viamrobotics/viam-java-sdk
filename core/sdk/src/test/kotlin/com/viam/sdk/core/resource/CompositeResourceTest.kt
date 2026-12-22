@@ -46,6 +46,12 @@ class CompositeResourceTest {
             CompositeResource.compose(FakeResource(camera, "dev"), FakeResource(camera, "dev"))
         }
         assertThrows<IllegalArgumentException> { CompositeResource("dev", emptyMap()) }
+        // The constructor checks names too, not only compose.
+        val misnamed = assertThrows<IllegalArgumentException> {
+            CompositeResource("dev", mapOf(camera to FakeResource(camera, "dev"), sensor to FakeResource(sensor, "other")))
+        }
+        assertTrue(misnamed.message!!.contains("\"other\""))
+        assertTrue(misnamed.message!!.contains("rdk:component:sensor"))
     }
 
     @Test

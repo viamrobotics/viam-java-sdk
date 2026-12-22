@@ -32,14 +32,15 @@ public final class CompositeResource extends Resource implements MultiApiResourc
   private final List<Subtype> apis;
 
   /**
-   * Assemble a composite from a map of API to the sub-resource serving it. Prefer
-   * {@link #compose(Resource...)}, which also checks the sub-resources agree.
+   * Assemble a composite from a map of API to the sub-resource serving it.
    *
    * @param name  The shared (bare) name of the composite, e.g. "my-device"
    * @param byApi Each served API mapped to its sub-resource; must be non-empty. It is copied.
+   * @throws IllegalArgumentException if byApi is empty or holds a null, or if a sub-resource is
+   *                                  not named {@code name}
    */
   public CompositeResource(final String name, final Map<Subtype, Resource> byApi) {
-    this(name, copyNonEmpty(byApi), Registry.sortApis(byApi.keySet()));
+    this(name, copyChecked(name, byApi), Registry.sortApis(byApi.keySet()));
   }
 
   private CompositeResource(final String name, final Map<Subtype, Resource> byApi,
@@ -49,13 +50,20 @@ public final class CompositeResource extends Resource implements MultiApiResourc
     this.apis = Collections.unmodifiableList(sortedApis);
   }
 
-  private static Map<Subtype, Resource> copyNonEmpty(final Map<Subtype, Resource> byApi) {
+  private static Map<Subtype, Resource> copyChecked(final String name,
+      final Map<Subtype, Resource> byApi) {
     if (byApi == null || byApi.isEmpty()) {
       throw new IllegalArgumentException("A composite resource requires at least one API");
     }
     for (final Map.Entry<Subtype, Resource> entry : byApi.entrySet()) {
       if (entry.getKey() == null || entry.getValue() == null) {
         throw new IllegalArgumentException("A composite resource cannot hold null APIs or resources");
+      }
+      final String subName = entry.getValue().getName().getName();
+      if (!subName.equals(name)) {
+        throw new IllegalArgumentException(String.format(
+            "A composite resource has one name, but \"%s\" was given a sub-resource named \"%s\" for API %s",
+            name, subName, entry.getKey()));
       }
     }
     return new HashMap<>(byApi);
@@ -79,11 +87,6 @@ public final class CompositeResource extends Resource implements MultiApiResourc
     for (final Resource sub : subs) {
       if (sub == null) {
         throw new IllegalArgumentException("compose was given a null sub-resource");
-      }
-      if (!sub.getName().getName().equals(name)) {
-        throw new IllegalArgumentException(String.format(
-            "compose was given sub-resources with mismatched names: \"%s\" and \"%s\"",
-            name, sub.getName().getName()));
       }
       if (byApi.containsKey(sub.getSubtype())) {
         throw new IllegalArgumentException(String.format(

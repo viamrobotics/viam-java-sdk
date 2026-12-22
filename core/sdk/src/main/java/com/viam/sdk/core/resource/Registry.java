@@ -114,25 +114,16 @@ public class Registry {
    * @param subtype      The Subtype of the resource
    * @param model        The Model of the resource
    * @param registration The registration functions of the model
-   * @throws DuplicateModelException Thrown if the Subtype and Model pairing is already registered
+   * @throws DuplicateModelException Thrown if the Model is already registered, under this or any
+   *                                 other Subtype
    */
   public static synchronized void registerResourceCreator(
       final Subtype subtype,
       final Model model,
       final ResourceCreatorRegistration registration
   ) throws DuplicateModelException {
-    final SubtypeModel key = new SubtypeModel(subtype, model);
-    if (resources.containsKey(key)) {
-      throw new DuplicateModelException(subtype, model);
-    }
-    // A model already declared as a composite may not also be registered under an API outside its
-    // declared set: that API would be served by a separate, unrelated object.
-    final List<Subtype> compositeApis = multiApiByModel.get(model);
-    if (compositeApis != null && !compositeApis.contains(subtype)) {
-      throw new DuplicateModelException(subtype, model);
-    }
-
-    resources.put(key, registration);
+    rejectIfRegistered(model, Collections.singletonList(subtype));
+    resources.put(new SubtypeModel(subtype, model), registration);
   }
 
   /**
@@ -169,11 +160,7 @@ public class Registry {
           model, kinematic));
     }
 
-    for (final SubtypeModel existing : resources.keySet()) {
-      if (existing.model.equals(model)) {
-        throw new DuplicateModelException(existing.subtype, model);
-      }
-    }
+    rejectIfRegistered(model, sorted);
 
     for (final Subtype api : sorted) {
       resources.put(new SubtypeModel(api, model), registration);
@@ -199,21 +186,19 @@ public class Registry {
   }
 
   /**
-   * Every API the given model is registered under, sorted, whether or not it was declared a
-   * composite. Used to catch a model registered under several APIs one at a time, which would build
-   * a separate, unrelated object per API instead of one composite.
-   *
-   * @param model The Model of the resource
-   * @return The sorted APIs, or an empty list if the model is not registered
+   * A model is registered once, under one API or (with {@link #registerMultiApi}) several. A second
+   * registration under another API would be served by a separate, unrelated object.
    */
-  public static synchronized List<Subtype> registeredApisForModel(final Model model) {
-    final List<Subtype> apis = new ArrayList<>();
+  private static void rejectIfRegistered(final Model model, final List<Subtype> added) {
+    final List<Subtype> existing = new ArrayList<>();
     for (final SubtypeModel key : resources.keySet()) {
       if (key.model.equals(model)) {
-        apis.add(key.subtype);
+        existing.add(key.subtype);
       }
     }
-    return sortApis(apis);
+    if (!existing.isEmpty()) {
+      throw new DuplicateModelException(model, sortApis(existing), added);
+    }
   }
 
   /**

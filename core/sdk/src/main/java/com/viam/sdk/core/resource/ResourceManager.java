@@ -319,6 +319,10 @@ public class ResourceManager implements Closeable {
             if (resourceClass.isAssignableFrom(resourceRaw.getClass())) {
                 return resourceClass.cast(resourceRaw);
             }
+            // The name is this resource's own. Do not go on to the short-name fallback, which
+            // could return a different resource (a remote's) in its place.
+            throw ResourceNotFoundException.wrongType(name.getSubtype(), name.getName(),
+                    resourceRaw.getClass(), resourceClass);
         }
         // Fall back to the one resource of the same API with this short name, e.g. "myremote:dev".
         // Same API only, since a composite's other APIs share its name.

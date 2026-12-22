@@ -3,6 +3,7 @@ package com.viam.sdk.core.resource
 import com.viam.sdk.core.exception.DuplicateResourceException
 import com.viam.sdk.core.exception.ResourceNotFoundException
 import com.viam.sdk.core.exception.ResourceSubtypeNotFoundException
+import com.viam.sdk.core.module.CamSensor
 import com.viam.sdk.core.resource.FakeResource.Companion.component
 import com.viam.sdk.core.resource.FakeResource.Companion.resourceName
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -163,5 +164,22 @@ class ResourceManagerCompositeTest {
         val manager = ResourceManager(listOf(FakeResource(camera, "r1:dev"), FakeResource(camera, "r2:dev")))
 
         assertThrows<ResourceNotFoundException> { manager.getResource(Resource::class.java, resourceName(camera, "dev")) }
+    }
+
+    @Test
+    fun exactNameOfTheWrongTypeThrowsInsteadOfFallingBackToARemote() {
+        // "dev" is a local camera that is not a CamSensor. A remote's camera shares the short name
+        // and is one, but it is a different resource and must not be returned in its place.
+        val local = FakeResource(camera, "dev")
+        val remote = CamSensor("remote:dev")
+        val manager = ResourceManager(listOf(local, remote))
+
+        val error = assertThrows<ResourceNotFoundException> {
+            manager.getResource(CamSensor::class.java, resourceName(camera, "dev"))
+        }
+
+        assertTrue(error.message!!.contains(FakeResource::class.java.name))
+        assertTrue(error.message!!.contains(CamSensor::class.java.name))
+        assertSame(local, manager.getResource(Resource::class.java, resourceName(camera, "dev")))
     }
 }

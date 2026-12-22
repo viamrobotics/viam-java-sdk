@@ -166,11 +166,11 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
     final ComponentConfig config = request.getConfig();
     final Subtype subtype = new Subtype(config.getApi());
     final Model model = new Model(config.getModel());
-    validateCompositeDeclaration(model);
     final ResourceCreator creator = Registry.lookupResourceCreator(subtype, model);
-    final Resource resource = wrapSingleObjectComposite(config, model,
-        creator.apply(config, deps));
+    Resource resource = creator.apply(config, deps);
     try {
+      // Wrapping can reject what was built, so it is inside the try: the resource is then closed.
+      resource = wrapSingleObjectComposite(config, model, resource);
       checkBuiltResource(config, model, resource);
       // For a composite, this adds each API's resource under its own name, or nothing at all.
       server.add(resource);
@@ -201,19 +201,6 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
       byApi.put(api, resource);
     }
     return new CompositeResource(config.getName(), byApi);
-  }
-
-  /**
-   * Reject a model registered under several APIs one at a time instead of with
-   * {@link Registry#registerMultiApi}: each API would get its own, unrelated object.
-   */
-  private static void validateCompositeDeclaration(final Model model) {
-    if (Registry.registeredApisForModel(model).size() > 1
-        && Registry.apisForModel(model).isEmpty()) {
-      throw new IllegalStateException(String.format(
-          "model %s is registered under multiple APIs but was not declared as a composite; "
-              + "serve one model under several APIs with Registry.registerMultiApi", model));
-    }
   }
 
   /**

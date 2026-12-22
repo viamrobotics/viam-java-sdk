@@ -275,15 +275,13 @@ class ModuleCompositeTest {
     }
 
     @Test
-    fun undeclaredMultiApiModelIsRejected() {
-        val model = uniqueModel()
-        val reg = ResourceCreatorRegistration { config, _ -> CamFacade(config.name) }
-        Registry.registerResourceCreator(Camera.SUBTYPE, model, reg)
-        Registry.registerResourceCreator(Sensor.SUBTYPE, model, reg)
+    fun singleObjectMustUseTheConfiguredName() {
+        val model = registerComposite { _ -> CamSensor("other") }
 
-        val error = assertThrows<IllegalStateException> { add(config(model)) }
+        val error = assertThrows<IllegalArgumentException> { add(config(model)) }
 
-        assertTrue(error.message!!.contains("not declared as a composite"))
+        assertTrue(error.message!!.contains("\"other\""))
+        assertEquals(1, (built.single() as CamSensor).closes)
         assertTrue(server.resourceNames().isEmpty())
     }
 

@@ -106,6 +106,26 @@ class RegistryMultiApiTest {
     }
 
     @Test
+    fun modelCannotBeRegisteredASecondTimeUnderAnotherApi() {
+        // Two separate registrations would build two unrelated objects, so the second is rejected
+        // here rather than later, when a resource is added.
+        val model = uniqueModel()
+        Registry.registerResourceCreator(camera, model, registration())
+
+        val error = assertThrows<DuplicateModelException> {
+            Registry.registerResourceCreator(sensor, model, registration())
+        }
+
+        assertTrue(error.message!!.contains("already registered under [rdk:component:camera]"))
+        assertTrue(error.message!!.contains("registerMultiApi"))
+        assertThrows<ModelNotFoundException> { Registry.lookupResourceCreator(sensor, model) }
+        // The same API again is rejected too, as before.
+        assertThrows<DuplicateModelException> {
+            Registry.registerResourceCreator(camera, model, registration())
+        }
+    }
+
+    @Test
     fun compositeModelCannotGainAnApiOutsideItsSet() {
         val model = uniqueModel()
         Registry.registerMultiApi(listOf(camera, sensor), model, registration())
