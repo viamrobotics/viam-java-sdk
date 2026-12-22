@@ -16,6 +16,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.logging.Logger;
 import viam.app.v1.Robot;
 
 /**
@@ -27,7 +28,15 @@ import viam.app.v1.Robot;
  */
 public class Registry {
 
+  private static final Logger LOGGER = Logger.getLogger(Registry.class.getName());
+
   private static final Map<Subtype, ResourceRegistration<? extends Resource>> subtypes = new HashMap<>();
+
+  /**
+   * For each API registered with a class that stands for it (e.g. {@code CameraApi.class}), that
+   * class mapped to the API. {@link #apiForResourceClass(Class)} reads it.
+   */
+  private static final Map<Class<?>, Subtype> apiByClass = new HashMap<>();
   private static final Map<SubtypeModel, ResourceCreatorRegistration> resources = new HashMap<>();
 
   /**
@@ -61,6 +70,41 @@ public class Registry {
     }
 
     subtypes.put(registration.getSubtype(), registration);
+    registration.getApiClass().ifPresent(apiClass -> {
+      final Subtype existing = apiByClass.put(apiClass, registration.getSubtype());
+      if (existing != null && !existing.equals(registration.getSubtype())) {
+        LOGGER.severe(String.format(
+            "%s is registered as the class of API %s and now of API %s; asType will resolve it to the latter",
+            apiClass.getName(), existing, registration.getSubtype()));
+      }
+    });
+  }
+
+  /**
+   * The API a class stands for. A class registered with an API (e.g. {@code CameraApi}) gives that
+   * API. Any other class gives the API of the one registered class it extends or implements (e.g.
+   * {@code Camera} implements {@code CameraApi}); if it has none, or more than one, the result is
+   * empty, since the choice would be a guess.
+   *
+   * @param resourceClass The class
+   * @return The API, or empty
+   */
+  public static synchronized Optional<Subtype> apiForResourceClass(final Class<?> resourceClass) {
+    final Subtype exact = apiByClass.get(resourceClass);
+    if (exact != null) {
+      return Optional.of(exact);
+    }
+    Subtype found = null;
+    for (final Map.Entry<Class<?>, Subtype> entry : apiByClass.entrySet()) {
+      if (!entry.getKey().isAssignableFrom(resourceClass)) {
+        continue;
+      }
+      if (found != null && !found.equals(entry.getValue())) {
+        return Optional.empty();
+      }
+      found = entry.getValue();
+    }
+    return Optional.ofNullable(found);
   }
 
   /**

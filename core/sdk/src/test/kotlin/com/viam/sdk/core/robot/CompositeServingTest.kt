@@ -8,13 +8,16 @@ import com.viam.robot.v1.Robot.StopAllRequest
 import com.viam.robot.v1.Robot.StopAllResponse
 import com.viam.robot.v1.Robot.StopExtraParameters
 import com.viam.sdk.core.component.camera.Camera
+import com.viam.sdk.core.component.camera.CameraApi
 import com.viam.sdk.core.component.camera.CameraRPCClient
 import com.viam.sdk.core.component.camera.CameraRPCService
 import com.viam.sdk.core.component.movementsensor.MovementSensor
 import com.viam.sdk.core.component.movementsensor.MovementSensorRPCClient
 import com.viam.sdk.core.component.sensor.Sensor
+import com.viam.sdk.core.component.sensor.SensorApi
 import com.viam.sdk.core.component.sensor.SensorRPCClient
 import com.viam.sdk.core.component.sensor.SensorRPCService
+import com.viam.sdk.core.exception.ResourceNotFoundException
 import com.viam.sdk.core.module.CamSensor
 import com.viam.sdk.core.resource.CompositeResource
 import com.viam.sdk.core.resource.FakeResource
@@ -31,8 +34,10 @@ import io.grpc.stub.StreamObserver
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import java.util.Optional
 
 /** Collects what a gRPC handler sends back, for calling service methods directly. */
@@ -162,6 +167,46 @@ class CompositeServingTest {
 
         assertTrue(robot.getResource(Sensor::class.java, Sensor.named("dev")) is SensorRPCClient)
         assertTrue(robot.getResource(MovementSensor::class.java, MovementSensor.named("dev")) is MovementSensorRPCClient)
+    }
+
+    @Test
+    fun robotClientGivesOneHandleForANameServedUnderSeveralApis() {
+        val composite = CompositeResource.compose(
+            FakeResource(Sensor.SUBTYPE, "dev"), FakeResource(MovementSensor.SUBTYPE, "dev")
+        )
+        val name = InProcessServerBuilder.generateName()
+        server = InProcessServerBuilder.forName(name).directExecutor()
+            .addService(RobotRPCService(ResourceManager(listOf(composite, FakeResource(Camera.SUBTYPE, "cam")))))
+            .build().start()
+        channel = InProcessChannelBuilder.forName(name).directExecutor().build()
+        val robot = RobotClient(channel!!)
+
+        val handle = CompositeResource.namedFromProvider(robot, "dev")
+
+        assertEquals(listOf(MovementSensor.SUBTYPE, Sensor.SUBTYPE), CompositeResource.apisOf(handle))
+        // By the API's interface, and by the client's own base class.
+        assertTrue(CompositeResource.asType(handle, SensorApi::class.java) is SensorRPCClient)
+        assertTrue(CompositeResource.asType(handle, MovementSensor::class.java) is MovementSensorRPCClient)
+        // The same clients the per-API getters return.
+        assertSame(Sensor.fromRobot(robot, "dev"), CompositeResource.asType(handle, Sensor::class.java))
+        assertThrows<ClassCastException> { CompositeResource.asType(handle, CameraApi::class.java) }
+
+        // A name served under one API is that API's client, not a composite.
+        val cam = robot.getResourceByName("cam")
+        assertTrue(cam is CameraRPCClient)
+        assertSame(cam, CompositeResource.asType(cam, CameraApi::class.java))
+        assertThrows<ResourceNotFoundException> { robot.getResourceByName("nope") }
+    }
+
+    @Test
+    fun managerReturnsTheCompositeItHoldsRatherThanANewView() {
+        val (device, manager) = singleObjectManager()
+
+        val found = manager.getResourceByName("dev")
+
+        assertSame(manager.getComposite(Camera.named("dev")).get(), found)
+        assertSame(device, CompositeResource.asType(found, CameraApi::class.java))
+        assertSame(device, CompositeResource.asType(found, SensorApi::class.java))
     }
 
     private fun resourceNames(manager: ResourceManager): List<ResourceName> {

@@ -1,9 +1,16 @@
 package com.viam.sdk.core.resource
 
+import com.viam.sdk.core.component.arm.Arm
+import com.viam.sdk.core.component.camera.Camera
+import com.viam.sdk.core.component.camera.CameraApi
+import com.viam.sdk.core.component.sensor.Sensor
+import com.viam.sdk.core.component.sensor.SensorRPCClient
 import com.viam.sdk.core.exception.DuplicateModelException
 import com.viam.sdk.core.exception.ModelNotFoundException
+import com.viam.sdk.core.module.CamSensor
 import com.viam.sdk.core.resource.FakeResource.Companion.component
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -119,5 +126,20 @@ class RegistryMultiApiTest {
 
         assertTrue(Registry.lookupValidator(camera, model).isPresent)
         assertTrue(Registry.lookupValidator(sensor, model).isPresent)
+    }
+
+    @Test
+    fun apiForResourceClassResolvesAnApiFromItsClass() {
+        ResourceManager(emptyList()) // registers the built-in APIs
+
+        // The registered class itself.
+        assertEquals(Camera.SUBTYPE, Registry.apiForResourceClass(CameraApi::class.java).get())
+        assertEquals(Arm.SUBTYPE, Registry.apiForResourceClass(Arm::class.java).get())
+        // A class that implements exactly one registered class.
+        assertEquals(Camera.SUBTYPE, Registry.apiForResourceClass(Camera::class.java).get())
+        assertEquals(Sensor.SUBTYPE, Registry.apiForResourceClass(SensorRPCClient::class.java).get())
+        // No registered class, or more than one: no guess.
+        assertFalse(Registry.apiForResourceClass(String::class.java).isPresent)
+        assertFalse(Registry.apiForResourceClass(CamSensor::class.java).isPresent)
     }
 }

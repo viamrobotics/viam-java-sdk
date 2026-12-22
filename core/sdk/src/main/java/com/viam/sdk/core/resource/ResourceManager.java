@@ -27,6 +27,7 @@ import com.viam.sdk.core.component.board.Board;
 import com.viam.sdk.core.component.board.BoardRPCClient;
 import com.viam.sdk.core.component.board.BoardRPCService;
 import com.viam.sdk.core.component.camera.Camera;
+import com.viam.sdk.core.component.camera.CameraApi;
 import com.viam.sdk.core.component.camera.CameraRPCClient;
 import com.viam.sdk.core.component.camera.CameraRPCService;
 import com.viam.sdk.core.component.encoder.*;
@@ -34,25 +35,31 @@ import com.viam.sdk.core.component.gantry.Gantry;
 import com.viam.sdk.core.component.gantry.GantryRPCClient;
 import com.viam.sdk.core.component.gantry.GantryRPCService;
 import com.viam.sdk.core.component.generic.Generic;
+import com.viam.sdk.core.component.generic.GenericApi;
 import com.viam.sdk.core.component.generic.GenericRPCClient;
 import com.viam.sdk.core.component.generic.GenericRPCService;
 import com.viam.sdk.core.component.gripper.Gripper;
+import com.viam.sdk.core.component.gripper.GripperApi;
 import com.viam.sdk.core.component.gripper.GripperRPCClient;
 import com.viam.sdk.core.component.gripper.GripperRPCService;
 import com.viam.sdk.core.component.motor.Motor;
 import com.viam.sdk.core.component.motor.MotorRPCClient;
 import com.viam.sdk.core.component.motor.MotorRPCService;
 import com.viam.sdk.core.component.movementsensor.MovementSensor;
+import com.viam.sdk.core.component.movementsensor.MovementSensorApi;
 import com.viam.sdk.core.component.movementsensor.MovementSensorRPCClient;
 import com.viam.sdk.core.component.movementsensor.MovementSensorRPCService;
 import com.viam.sdk.core.component.posetracker.*;
 import com.viam.sdk.core.component.powersensor.PowerSensor;
+import com.viam.sdk.core.component.powersensor.PowerSensorApi;
 import com.viam.sdk.core.component.powersensor.PowerSensorRPCClient;
 import com.viam.sdk.core.component.powersensor.PowerSensorRPCService;
 import com.viam.sdk.core.component.sensor.Sensor;
+import com.viam.sdk.core.component.sensor.SensorApi;
 import com.viam.sdk.core.component.sensor.SensorRPCClient;
 import com.viam.sdk.core.component.sensor.SensorRPCService;
 import com.viam.sdk.core.component.servo.Servo;
+import com.viam.sdk.core.component.servo.ServoApi;
 import com.viam.sdk.core.component.servo.ServoRPCClient;
 import com.viam.sdk.core.component.servo.ServoRPCService;
 import com.viam.sdk.core.component.nswitch.*;
@@ -82,102 +89,119 @@ public class ResourceManager implements Closeable {
         Registry.registerSubtype(new ResourceRegistration<>(
                 Arm.SUBTYPE,
                 ArmServiceGrpc.SERVICE_NAME,
+                Arm.class,
                 ArmRPCService::new,
                 ArmRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 AudioIn.SUBTYPE,
                 AudioInServiceGrpc.SERVICE_NAME,
+                AudioIn.class,
                 AudioInRPCService::new,
                 AudioInRPCClient::new
          ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Base.SUBTYPE,
                 BaseServiceGrpc.SERVICE_NAME,
+                Base.class,
                 BaseRPCService::new,
                 BaseRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Board.SUBTYPE,
                 BoardServiceGrpc.SERVICE_NAME,
+                Board.class,
                 BoardRPCService::new,
                 BoardRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Button.SUBTYPE,
                 ButtonServiceGrpc.SERVICE_NAME,
+                Button.class,
                 ButtonRPCService::new,
                 ButtonRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Camera.SUBTYPE,
                 CameraServiceGrpc.SERVICE_NAME,
+                CameraApi.class,
                 CameraRPCService::new,
                 CameraRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Encoder.SUBTYPE,
                 EncoderServiceGrpc.SERVICE_NAME,
+                Encoder.class,
                 EncoderRPCService::new,
                 EncoderRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Gantry.SUBTYPE,
                 GantryServiceGrpc.SERVICE_NAME,
+                Gantry.class,
                 GantryRPCService::new,
                 GantryRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Generic.SUBTYPE,
                 GenericServiceGrpc.SERVICE_NAME,
+                GenericApi.class,
                 GenericRPCService::new,
                 GenericRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Gripper.SUBTYPE,
                 GripperServiceGrpc.SERVICE_NAME,
+                GripperApi.class,
                 GripperRPCService::new,
                 GripperRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Motor.SUBTYPE,
                 MotorServiceGrpc.SERVICE_NAME,
+                Motor.class,
                 MotorRPCService::new,
                 MotorRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 MovementSensor.SUBTYPE,
                 MovementSensorServiceGrpc.SERVICE_NAME,
+                MovementSensorApi.class,
                 MovementSensorRPCService::new,
                 MovementSensorRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 PoseTracker.SUBTYPE,
                 PoseTrackerServiceGrpc.SERVICE_NAME,
+                PoseTrackerApi.class,
                 PoseTrackerRPCService::new,
                 PoseTrackerRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 PowerSensor.SUBTYPE,
                 PowerSensorServiceGrpc.SERVICE_NAME,
+                PowerSensorApi.class,
                 PowerSensorRPCService::new,
                 PowerSensorRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Sensor.SUBTYPE,
                 SensorServiceGrpc.SERVICE_NAME,
+                SensorApi.class,
                 SensorRPCService::new,
                 SensorRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Servo.SUBTYPE,
                 ServoServiceGrpc.SERVICE_NAME,
+                ServoApi.class,
                 ServoRPCService::new,
                 ServoRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Switch.SUBTYPE,
                 SwitchServiceGrpc.SERVICE_NAME,
+                Switch.class,
                 SwitchRPCService::new,
                 SwitchRPCClient::new
         ));
@@ -186,11 +210,13 @@ public class ResourceManager implements Closeable {
         Registry.registerSubtype(new ResourceRegistration<>(
                 DataManager.SUBTYPE,
                 DataManagerServiceGrpc.SERVICE_NAME,
+                DataManager.class,
                 DataManagerRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Sensors.SUBTYPE,
                 SensorsServiceGrpc.SERVICE_NAME,
+                Sensors.class,
                 SensorsRPCClient::new
         ));
     }
@@ -310,6 +336,26 @@ public class ResourceManager implements Closeable {
             }
         }
         throw new ResourceNotFoundException(name.getSubtype(), name.getName());
+    }
+
+    /**
+     * Get a resource by name alone, without naming its API. A name served under one API gives that
+     * resource; a name served under several gives one composite covering all of them.
+     *
+     * @param name The name of the resource, e.g. {@code dev}
+     * @return The resource
+     * @see CompositeResource#namedFromProvider(Map, String)
+     */
+    public synchronized Resource getResourceByName(final String name) {
+        final Resource found = CompositeResource.namedFromProvider(resources, name);
+        // A composite added whole is already held as one object: return it rather than a new view.
+        for (final Subtype api : CompositeResource.apisOf(found)) {
+            final Resource composite = compositeByName.get(Resource.named(api, found.getName().getName()));
+            if (composite != null) {
+                return composite;
+            }
+        }
+        return found;
     }
 
     private static boolean sameApi(final Common.ResourceName a, final Common.ResourceName b) {

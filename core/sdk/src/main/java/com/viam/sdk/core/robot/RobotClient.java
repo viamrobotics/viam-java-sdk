@@ -25,7 +25,9 @@ import com.viam.robot.v1.RobotServiceGrpc;
 import com.viam.robot.v1.RobotServiceGrpc.RobotServiceBlockingStub;
 import com.viam.sdk.core.component.Component;
 import com.viam.sdk.core.exception.ResourceSubtypeNotFoundException;
+import com.viam.sdk.core.resource.CompositeResource;
 import com.viam.sdk.core.resource.Registry;
+import com.viam.sdk.core.resource.Resource;
 import com.viam.sdk.core.resource.ResourceManager;
 import com.viam.sdk.core.resource.Subtype;
 import com.viam.sdk.core.rpc.BasicManagedChannel;
@@ -187,6 +189,18 @@ public class RobotClient implements Closeable {
   public <ResourceT> ResourceT getResource(Class<ResourceT> resourceClass,
       ResourceName name) {
     return manager.getResource(resourceClass, name);
+  }
+
+  /**
+   * Get a resource by name alone, without naming its API. A name served under one API gives that
+   * resource's client. A name served under several APIs gives one composite over the client of each
+   * API; get one API out of it with {@link CompositeResource#asType(Resource, Class)}.
+   *
+   * @param name the name of the resource, e.g. {@code dev}
+   * @return the resource
+   */
+  public Resource getResourceByName(final String name) {
+    return manager.getResourceByName(name);
   }
 
   public synchronized List<ResourceName> getResourceNames() {

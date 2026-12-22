@@ -1,5 +1,13 @@
 package com.viam.sdk.core.resource
 
+import com.viam.sdk.core.component.camera.Camera
+import com.viam.sdk.core.component.camera.CameraApi
+import com.viam.sdk.core.component.movementsensor.MovementSensor
+import com.viam.sdk.core.component.movementsensor.MovementSensorApi
+import com.viam.sdk.core.component.sensor.Sensor
+import com.viam.sdk.core.component.sensor.SensorApi
+import com.viam.sdk.core.exception.ResourceNotFoundException
+import com.viam.sdk.core.module.CamSensor
 import com.viam.sdk.core.resource.FakeResource.Companion.component
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -91,11 +99,99 @@ class CompositeResourceTest {
         assertSame(plain, CompositeResource.subresourceForApi(plain, sensor).get())
         assertFalse(CompositeResource.subresourceForApi(plain, camera).isPresent)
 
-        assertSame(cameraSub, CompositeResource.asType(composite, camera, FakeResource::class.java).get())
-        assertFalse(CompositeResource.asType(composite, camera, String::class.java).isPresent)
-
         assertEquals(listOf(camera, sensor), CompositeResource.apisOf(composite))
         assertEquals(listOf(sensor), CompositeResource.apisOf(plain))
         assertTrue(composite is MultiApiResource)
+    }
+
+    @Test
+    fun asTypeReturnsAResourceThatAlreadyIsTheType() {
+        val plain = FakeResource(sensor, "plain")
+        val composite = CompositeResource.compose(FakeResource(camera, "dev"), FakeResource(sensor, "dev"))
+
+        assertSame(plain, CompositeResource.asType(plain, FakeResource::class.java))
+        assertSame(composite, CompositeResource.asType(composite, Resource::class.java))
+    }
+
+    @Test
+    fun asTypePicksTheSubForTheClassesOwnApi() {
+        ResourceManager(emptyList()) // registers the built-in APIs
+        val device = CamSensor("dev")
+        val other = FakeResource(MovementSensor.SUBTYPE, "dev")
+        val composite = CompositeResource(
+            "dev", mapOf(Camera.SUBTYPE to device, Sensor.SUBTYPE to device, MovementSensor.SUBTYPE to other)
+        )
+
+        assertSame(device, CompositeResource.asType(composite, CameraApi::class.java))
+        assertSame(device, CompositeResource.asType(composite, SensorApi::class.java))
+    }
+
+    @Test
+    fun asTypeSaysWhyItFails() {
+        ResourceManager(emptyList())
+        val composite = CompositeResource.compose(FakeResource(camera, "dev"), FakeResource(sensor, "dev"))
+
+        // Not an API class at all.
+        assertThrows<ClassCastException> { CompositeResource.asType(composite, String::class.java) }
+        // An API the composite does not serve.
+        val notServed = assertThrows<ClassCastException> {
+            CompositeResource.asType(composite, MovementSensorApi::class.java)
+        }
+        assertTrue(notServed.message!!.contains("dev"))
+        assertTrue(notServed.message!!.contains(MovementSensorApi::class.java.name))
+        // An API it serves, but with an object that is not of the requested type.
+        assertThrows<ClassCastException> { CompositeResource.asType(composite, CameraApi::class.java) }
+        // A plain resource of another type.
+        assertThrows<ClassCastException> {
+            CompositeResource.asType(FakeResource(sensor, "plain"), CameraApi::class.java)
+        }
+    }
+
+    @Test
+    fun namedFromProviderReturnsAPlainResourceAsIs() {
+        val plain = FakeResource(sensor, "plain")
+        val resources = mapOf(plain.name to plain, FakeResource.resourceName(camera, "other") to FakeResource(camera, "other"))
+
+        assertSame(plain, CompositeResource.namedFromProvider(resources, "plain"))
+    }
+
+    @Test
+    fun namedFromProviderGroupsEveryApiOfANameIntoOneComposite() {
+        val cameraSub = FakeResource(camera, "dev")
+        val sensorSub = FakeResource(sensor, "dev")
+        val resources = mapOf(cameraSub.name to cameraSub, sensorSub.name to sensorSub)
+
+        val found = CompositeResource.namedFromProvider(resources, "dev")
+
+        assertEquals(listOf(camera, sensor), CompositeResource.apisOf(found))
+        assertSame(cameraSub, CompositeResource.subresourceForApi(found, camera).get())
+        assertSame(sensorSub, CompositeResource.subresourceForApi(found, sensor).get())
+        assertEquals("dev", found.name.name)
+    }
+
+    @Test
+    fun namedFromProviderMatchesARemoteByItsShortName() {
+        val cameraSub = FakeResource(camera, "remote:dev")
+        val sensorSub = FakeResource(sensor, "remote:dev")
+        val resources = mapOf(cameraSub.name to cameraSub, sensorSub.name to sensorSub)
+
+        val found = CompositeResource.namedFromProvider(resources, "dev")
+
+        assertEquals(listOf(camera, sensor), CompositeResource.apisOf(found))
+        assertEquals("remote:dev", found.name.name)
+    }
+
+    @Test
+    fun namedFromProviderRejectsMissingAndAmbiguousNames() {
+        val a = FakeResource(camera, "one:dev")
+        val b = FakeResource(camera, "two:dev")
+        val resources = mapOf(a.name to a, b.name to b)
+
+        assertThrows<ResourceNotFoundException> { CompositeResource.namedFromProvider(resources, "nope") }
+        val ambiguous = assertThrows<IllegalArgumentException> {
+            CompositeResource.namedFromProvider(resources, "dev")
+        }
+        assertTrue(ambiguous.message!!.contains("one:dev"))
+        assertTrue(ambiguous.message!!.contains("two:dev"))
     }
 }

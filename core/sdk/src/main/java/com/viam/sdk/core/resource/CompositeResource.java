@@ -2,7 +2,10 @@ package com.viam.sdk.core.resource;
 
 import com.google.protobuf.Struct;
 import com.google.protobuf.Value;
+import com.viam.common.v1.Common;
 import com.viam.robot.v1.Robot.Status;
+import com.viam.sdk.core.exception.ResourceNotFoundException;
+import com.viam.sdk.core.robot.RobotClient;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -10,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * The default {@link MultiApiResource}: one name, plus one sub-resource per API it serves.
@@ -109,19 +113,104 @@ public final class CompositeResource extends Resource implements MultiApiResourc
   }
 
   /**
-   * Get the part of a resource that serves the given API, as a specific type.
+   * Get a resource as a more specific type, e.g. {@code asType(res, CameraApi.class)}.
+   *
+   * <p>A resource that already is of that type is returned as is. For a composite, the class picks
+   * the API (see {@link Registry#apiForResourceClass(Class)}) and the result is the sub-resource
+   * serving that API, never another API's sub-resource that happens to be of the same type.
    *
    * @param resource      The resource, composite or not
-   * @param api           The API
-   * @param resourceClass The type to return, e.g. {@code Camera.class}
+   * @param resourceClass The type to return, e.g. {@code CameraApi.class} or {@code Camera.class}
    * @param <T>           The type to return
-   * @return The typed resource, or empty if it does not serve the API or is not of that type
+   * @return The typed resource
+   * @throws ClassCastException if the resource is not of that type and does not serve its API
    */
-  public static <T> Optional<T> asType(final Resource resource, final Subtype api,
-      final Class<T> resourceClass) {
-    return subresourceForApi(resource, api)
-        .filter(resourceClass::isInstance)
-        .map(resourceClass::cast);
+  public static <T> T asType(final Resource resource, final Class<T> resourceClass) {
+    if (resourceClass.isInstance(resource)) {
+      return resourceClass.cast(resource);
+    }
+    if (resource instanceof MultiApiResource) {
+      final Optional<Resource> sub = Registry.apiForResourceClass(resourceClass)
+          .flatMap(((MultiApiResource) resource)::resourceForApi);
+      if (sub.isPresent() && resourceClass.isInstance(sub.get())) {
+        return resourceClass.cast(sub.get());
+      }
+    }
+    throw new ClassCastException(String.format(
+        "resource \"%s\" serving %s is not a %s",
+        resource.getName().getName(), apisOf(resource), resourceClass.getName()));
+  }
+
+  /**
+   * Get a resource by name alone, without naming its API.
+   *
+   * <p>A name served under one API gives that resource. A name served under several APIs gives one
+   * composite covering all of them; get one API out of it with {@link #asType(Resource, Class)}.
+   *
+   * @param robot The machine connection
+   * @param name  The name of the resource
+   * @return The resource
+   * @throws ResourceNotFoundException if the machine has no resource with that name
+   */
+  public static Resource namedFromProvider(final RobotClient robot, final String name) {
+    return robot.getResourceByName(name);
+  }
+
+  /**
+   * Get a resource by name alone from a set of resources, such as the dependencies passed to a
+   * resource in a module. See {@link #namedFromProvider(RobotClient, String)}.
+   *
+   * <p>If nothing has that exact name, a remote resource is matched by its short name ({@code arm}
+   * for {@code remote:arm}), as long as only one resource has that short name.
+   *
+   * @param resources The resources to look in
+   * @param name      The name of the resource
+   * @return The resource
+   * @throws ResourceNotFoundException if no resource has that name
+   * @throws IllegalArgumentException  if the name is a short name that several resources share
+   */
+  public static Resource namedFromProvider(final Map<Common.ResourceName, Resource> resources,
+      final String name) {
+    Map<Subtype, Resource> byApi = withName(resources, name);
+    String fullName = name;
+    if (byApi.isEmpty()) {
+      final Set<String> fullNames = new TreeSet<>();
+      for (final Common.ResourceName resourceName : resources.keySet()) {
+        if (shortName(resourceName.getName()).equals(name)) {
+          fullNames.add(resourceName.getName());
+        }
+      }
+      if (fullNames.size() > 1) {
+        throw new IllegalArgumentException(String.format(
+            "several resources share the short name \"%s\" (%s); use the full name instead",
+            name, String.join(", ", fullNames)));
+      }
+      if (fullNames.isEmpty()) {
+        throw new ResourceNotFoundException("resource", name);
+      }
+      fullName = fullNames.iterator().next();
+      byApi = withName(resources, fullName);
+    }
+    if (byApi.size() == 1) {
+      return byApi.values().iterator().next();
+    }
+    return new CompositeResource(fullName, byApi);
+  }
+
+  private static String shortName(final String name) {
+    return name.substring(name.lastIndexOf(':') + 1);
+  }
+
+  /** Every resource with exactly the given name, by the API it is served under. */
+  private static Map<Subtype, Resource> withName(
+      final Map<Common.ResourceName, Resource> resources, final String name) {
+    final Map<Subtype, Resource> byApi = new HashMap<>();
+    for (final Map.Entry<Common.ResourceName, Resource> entry : resources.entrySet()) {
+      if (entry.getKey().getName().equals(name)) {
+        byApi.put(Subtype.fromResourceName(entry.getKey()), entry.getValue());
+      }
+    }
+    return byApi;
   }
 
   /**
