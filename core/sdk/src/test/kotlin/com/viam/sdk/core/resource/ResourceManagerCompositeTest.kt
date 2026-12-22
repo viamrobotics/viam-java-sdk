@@ -31,8 +31,8 @@ class ResourceManagerCompositeTest {
             setOf(resourceName(camera, "dev"), resourceName(sensor, "dev")),
             manager.resourceNames()
         )
-        assertSame(composite, manager.getComposite(resourceName(camera, "dev")).get())
-        assertSame(composite, manager.getComposite(resourceName(sensor, "dev")).get())
+        assertSame(composite, manager.getHandle(resourceName(camera, "dev")))
+        assertSame(composite, manager.getHandle(resourceName(sensor, "dev")))
     }
 
     @Test
@@ -41,7 +41,7 @@ class ResourceManagerCompositeTest {
         val manager = ResourceManager(listOf(plain))
 
         assertSame(plain, manager.getResource(FakeResource::class.java, resourceName(camera, "plain")))
-        assertFalse(manager.getComposite(resourceName(camera, "plain")).isPresent)
+        assertSame(plain, manager.getHandle(resourceName(camera, "plain")))
         assertThrows<DuplicateResourceException> { manager.add(FakeResource(camera, "plain")) }
     }
 
@@ -56,7 +56,7 @@ class ResourceManagerCompositeTest {
 
         assertFalse(manager.isManaging(resourceName(camera, "dev")))
         assertFalse(manager.isManaging(resourceName(sensor, "dev")))
-        assertFalse(manager.getComposite(resourceName(camera, "dev")).isPresent)
+        assertThrows<ResourceNotFoundException> { manager.getHandle(resourceName(camera, "dev")) }
         assertEquals(1, cameraSub.closeCount)
         assertEquals(1, sensorSub.closeCount)
         assertTrue(manager.isManaging(resourceName(camera, "other")))
@@ -87,7 +87,7 @@ class ResourceManagerCompositeTest {
         assertThrows<DuplicateResourceException> { manager.add(composite) }
 
         assertFalse(manager.isManaging(resourceName(camera, "dev")))
-        assertFalse(manager.getComposite(resourceName(sensor, "dev")).isPresent)
+        assertFalse(manager.getHandle(resourceName(sensor, "dev")) is CompositeResource)
     }
 
     @Test
@@ -124,7 +124,7 @@ class ResourceManagerCompositeTest {
         assertThrows<IllegalStateException> { manager.removeResource(resourceName(camera, "dev")) }
 
         assertTrue(manager.resourceNames().isEmpty())
-        assertFalse(manager.getComposite(resourceName(sensor, "dev")).isPresent)
+        assertThrows<ResourceNotFoundException> { manager.getHandle(resourceName(sensor, "dev")) }
     }
 
     @Test

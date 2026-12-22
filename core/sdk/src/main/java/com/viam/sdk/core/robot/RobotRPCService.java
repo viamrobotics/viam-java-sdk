@@ -19,6 +19,7 @@ import com.viam.robot.v1.RobotServiceGrpc.RobotServiceImplBase;
 import com.viam.sdk.core.component.movementsensor.MovementSensor;
 import com.viam.sdk.core.component.sensor.Sensor;
 import com.viam.sdk.core.exception.ResourceNotFoundException;
+import com.viam.sdk.core.resource.CompositeResource;
 import com.viam.sdk.core.resource.Registry;
 import com.viam.sdk.core.resource.Resource;
 import com.viam.sdk.core.resource.Resource.Stoppable;
@@ -60,7 +61,7 @@ public class RobotRPCService extends RobotServiceImplBase {
             // genuinely has a sensor API, so keep its sensor name.
             .filter(name -> !(name.getSubtype().equals(Sensor.SUBTYPE.getResourceSubtype())
                 && manager.isManaging(MovementSensor.named(name.getName()))
-                && !manager.getComposite(name).isPresent()))
+                && !(manager.getHandle(name) instanceof CompositeResource)))
             .collect(Collectors.toList()))
         .build());
     responseObserver.onCompleted();

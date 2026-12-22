@@ -230,7 +230,7 @@ public class ResourceManager implements Closeable {
      * each API's RPC service finds an object of its own type. This map ties those names back to the
      * one composite, so that removing any of them removes and closes the whole composite once.
      */
-    private final Map<Common.ResourceName, Resource> compositeByName = new HashMap<>();
+    private final Map<Common.ResourceName, CompositeResource> compositeByName = new HashMap<>();
 
     public ResourceManager(final List<Resource> resources) {
         this.resources = new HashMap<>();
@@ -243,15 +243,15 @@ public class ResourceManager implements Closeable {
      * Adds a new resource with the manager. Resources may not have the same name. If a resource is
      * remote and the short name is unique, save a short name version.
      *
-     * <p>A composite ({@link MultiApiResource}) is added under one name per API it serves, each
+     * <p>A composite ({@link CompositeResource}) is added under one name per API it serves, each
      * holding that API's sub-resource. Either every name is added or, if any is invalid or taken,
      * none is.
      *
      * @param resource The resource to add
      */
     public synchronized void add(final Resource resource) throws DuplicateResourceException {
-        if (resource instanceof MultiApiResource) {
-            addComposite(resource, (MultiApiResource) resource);
+        if (resource instanceof CompositeResource) {
+            addComposite((CompositeResource) resource);
             return;
         }
 
@@ -266,18 +266,18 @@ public class ResourceManager implements Closeable {
         resources.put(name, resource);
     }
 
-    private void addComposite(final Resource composite, final MultiApiResource multi) {
+    private void addComposite(final CompositeResource composite) {
         final String bareName = composite.getName().getName();
         final Map<Common.ResourceName, Resource> toAdd = new LinkedHashMap<>();
 
         // Check every API before adding anything.
-        for (final Subtype api : multi.getApis()) {
+        for (final Subtype api : composite.getApis()) {
             Registry.lookupSubtype(api);
             final Common.ResourceName name = Resource.named(api, bareName);
             if (resources.containsKey(name)) {
                 throw new DuplicateResourceException(name);
             }
-            final Resource sub = multi.resourceForApi(api).orElseThrow(() -> new IllegalArgumentException(
+            final Resource sub = composite.resourceForApi(api).orElseThrow(() -> new IllegalArgumentException(
                     String.format("composite %s lists API %s but has no sub-resource for it", bareName, api)));
             toAdd.put(name, sub);
         }
@@ -354,7 +354,8 @@ public class ResourceManager implements Closeable {
         final Resource found = CompositeResource.namedFromProvider(resources, name);
         // A composite added whole is already held as one object: return it rather than a new view.
         for (final Subtype api : CompositeResource.apisOf(found)) {
-            final Resource composite = compositeByName.get(Resource.named(api, found.getName().getName()));
+            final CompositeResource composite =
+                    compositeByName.get(Resource.named(api, found.getName().getName()));
             if (composite != null) {
                 return composite;
             }
@@ -369,14 +370,19 @@ public class ResourceManager implements Closeable {
     }
 
     /**
-     * Get the composite stored under the given name, if that name belongs to one.
+     * Get the whole resource a name belongs to. For a name of a composite this is the composite,
+     * whichever of its APIs the name is for; for any other name it is the resource itself.
+     *
+     * <p>Use it to act on a resource as a whole (stop, reconfigure, remove). To call one API's
+     * methods use {@link #getResource(Class, Common.ResourceName)}, which gives that API's
+     * sub-resource.
      *
      * @param name The per-API name of the resource, e.g. {@code rdk:component:camera/dev}
-     * @return The composite (a {@link Resource} that is a {@link MultiApiResource}), or empty if the
-     * name belongs to an ordinary resource or is not managed
+     * @return The composite, or the ordinary resource
      */
-    public synchronized Optional<Resource> getComposite(final Common.ResourceName name) {
-        return Optional.ofNullable(compositeByName.get(name));
+    public synchronized Resource getHandle(final Common.ResourceName name) {
+        final CompositeResource composite = compositeByName.get(name);
+        return composite != null ? composite : getResource(Resource.class, name);
     }
 
     /**
@@ -391,31 +397,25 @@ public class ResourceManager implements Closeable {
         if (!resources.containsKey(name)) {
             return;
         }
-        final Resource composite = compositeByName.get(name);
-        if (composite != null) {
-            try {
-                composite.close();
-            } finally {
-                final List<Common.ResourceName> names = new ArrayList<>();
-                for (final Map.Entry<Common.ResourceName, Resource> entry : compositeByName.entrySet()) {
-                    if (entry.getValue() == composite) {
-                        names.add(entry.getKey());
-                    }
-                }
-                for (final Common.ResourceName memberName : names) {
-                    compositeByName.remove(memberName);
-                    resources.remove(memberName);
-                    unindexShortName(memberName);
-                }
+        // An ordinary resource is handled as a composite with one name: itself.
+        final CompositeResource composite = compositeByName.get(name);
+        final Resource resource = composite != null ? composite : resources.get(name);
+        final List<Common.ResourceName> names = new ArrayList<>();
+        if (composite == null) {
+            names.add(name);
+        } else {
+            for (final Subtype api : composite.getApis()) {
+                names.add(Resource.named(api, composite.getName().getName()));
             }
-            return;
         }
         try {
-            final Resource resource = resources.get(name);
             resource.close();
         } finally {
-            resources.remove(name);
-            unindexShortName(name);
+            for (final Common.ResourceName memberName : names) {
+                compositeByName.remove(memberName);
+                resources.remove(memberName);
+                unindexShortName(memberName);
+            }
         }
     }
 

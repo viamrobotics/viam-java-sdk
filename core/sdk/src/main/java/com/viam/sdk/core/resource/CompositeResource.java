@@ -6,6 +6,7 @@ import com.viam.common.v1.Common;
 import com.viam.robot.v1.Robot.Status;
 import com.viam.sdk.core.exception.ResourceNotFoundException;
 import com.viam.sdk.core.robot.RobotClient;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -16,7 +17,9 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * The default {@link MultiApiResource}: one name, plus one sub-resource per API it serves.
+ * A resource that serves more than one co-equal API under a single name (a "composite"), for
+ * example one device that is both a camera and a movement sensor. It has one name, plus one
+ * sub-resource per API it serves: the object that carries that API's methods.
  *
  * <p>The canonical API is the sorted-first API. The composite itself is named under the canonical
  * API, and the methods every resource shares ({@link #doCommand}, {@link #createStatus}) are routed
@@ -26,7 +29,7 @@ import java.util.TreeSet;
  * <p>Build one with {@link #compose(Resource...)} from per-API sub-resources (for example facades
  * that extend {@code Camera} and {@code MovementSensor} and share one underlying object).
  */
-public final class CompositeResource extends Resource implements MultiApiResource {
+public final class CompositeResource extends Resource {
 
   private final Map<Subtype, Resource> byApi;
   private final List<Subtype> apis;
@@ -82,12 +85,14 @@ public final class CompositeResource extends Resource implements MultiApiResourc
     if (subs == null || subs.length == 0) {
       throw new IllegalArgumentException("compose requires at least one sub-resource");
     }
-    final String name = subs[0].getName().getName();
-    final Map<Subtype, Resource> byApi = new HashMap<>();
     for (final Resource sub : subs) {
       if (sub == null) {
         throw new IllegalArgumentException("compose was given a null sub-resource");
       }
+    }
+    final String name = subs[0].getName().getName();
+    final Map<Subtype, Resource> byApi = new HashMap<>();
+    for (final Resource sub : subs) {
       if (byApi.containsKey(sub.getSubtype())) {
         throw new IllegalArgumentException(String.format(
             "compose was given more than one sub-resource for API %s", sub.getSubtype()));
@@ -106,8 +111,8 @@ public final class CompositeResource extends Resource implements MultiApiResourc
    * @return The resource serving the API, or empty
    */
   public static Optional<Resource> subresourceForApi(final Resource resource, final Subtype api) {
-    if (resource instanceof MultiApiResource) {
-      return ((MultiApiResource) resource).resourceForApi(api);
+    if (resource instanceof CompositeResource) {
+      return ((CompositeResource) resource).resourceForApi(api);
     }
     if (resource.getSubtype().equals(api)) {
       return Optional.of(resource);
@@ -132,9 +137,9 @@ public final class CompositeResource extends Resource implements MultiApiResourc
     if (resourceClass.isInstance(resource)) {
       return resourceClass.cast(resource);
     }
-    if (resource instanceof MultiApiResource) {
+    if (resource instanceof CompositeResource) {
       final Optional<Resource> sub = Registry.apiForResourceClass(resourceClass)
-          .flatMap(((MultiApiResource) resource)::resourceForApi);
+          .flatMap(((CompositeResource) resource)::resourceForApi);
       if (sub.isPresent() && resourceClass.isInstance(sub.get())) {
         return resourceClass.cast(sub.get());
       }
@@ -223,18 +228,51 @@ public final class CompositeResource extends Resource implements MultiApiResourc
    * @return The APIs, sorted for a composite
    */
   public static List<Subtype> apisOf(final Resource resource) {
-    if (resource instanceof MultiApiResource) {
-      return ((MultiApiResource) resource).getApis();
+    if (resource instanceof CompositeResource) {
+      return ((CompositeResource) resource).getApis();
     }
     return Collections.singletonList(resource.getSubtype());
   }
 
-  @Override
+  /**
+   * The distinct objects behind a resource, each once, in the order of its APIs. For a composite
+   * whose APIs share one object this is that one object; for an ordinary resource it is the
+   * resource itself. Use it to act on each object once (close, stop, reconfigure).
+   *
+   * @param resource The resource, composite or not
+   * @return The distinct objects
+   */
+  public static List<Resource> distinctSubresources(final Resource resource) {
+    if (!(resource instanceof CompositeResource)) {
+      return Collections.singletonList(resource);
+    }
+    final CompositeResource composite = (CompositeResource) resource;
+    final Set<Resource> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+    final List<Resource> distinct = new ArrayList<>();
+    for (final Subtype api : composite.apis) {
+      final Resource sub = composite.byApi.get(api);
+      if (seen.add(sub)) {
+        distinct.add(sub);
+      }
+    }
+    return distinct;
+  }
+
+  /**
+   * Get the sub-resource serving the given API.
+   *
+   * @param api The API
+   * @return The sub-resource, or empty if this composite does not serve the API
+   */
   public Optional<Resource> resourceForApi(final Subtype api) {
     return Optional.ofNullable(byApi.get(api));
   }
 
-  @Override
+  /**
+   * The APIs this composite serves, sorted by API string. The first entry is the canonical API.
+   *
+   * @return The sorted APIs
+   */
   public List<Subtype> getApis() {
     return apis;
   }
@@ -260,13 +298,8 @@ public final class CompositeResource extends Resource implements MultiApiResourc
    */
   @Override
   public void close() {
-    final Set<Resource> seen = Collections.newSetFromMap(new IdentityHashMap<>());
     RuntimeException failure = null;
-    for (final Subtype api : apis) {
-      final Resource sub = byApi.get(api);
-      if (!seen.add(sub)) {
-        continue;
-      }
+    for (final Resource sub : distinctSubresources(this)) {
       try {
         sub.close();
       } catch (final RuntimeException e) {

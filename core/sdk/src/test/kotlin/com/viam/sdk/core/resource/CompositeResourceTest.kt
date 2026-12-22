@@ -39,6 +39,11 @@ class CompositeResourceTest {
     @Test
     fun composeRejectsBadInput() {
         assertThrows<IllegalArgumentException> { CompositeResource.compose() }
+        // A null in first place gets the same clear error as a null anywhere else.
+        val nullFirst = assertThrows<IllegalArgumentException> {
+            CompositeResource.compose(null, FakeResource(camera, "dev"))
+        }
+        assertTrue(nullFirst.message!!.contains("null sub-resource"))
         assertThrows<IllegalArgumentException> {
             CompositeResource.compose(FakeResource(camera, "a"), FakeResource(sensor, "b"))
         }
@@ -77,6 +82,8 @@ class CompositeResourceTest {
         val other = FakeResource(movementSensor, "dev")
         val composite = CompositeResource("dev", mapOf(camera to shared, sensor to shared, movementSensor to other))
 
+        assertEquals(listOf(shared, other), CompositeResource.distinctSubresources(composite))
+
         composite.close()
 
         assertEquals(1, shared.closeCount)
@@ -107,7 +114,9 @@ class CompositeResourceTest {
 
         assertEquals(listOf(camera, sensor), CompositeResource.apisOf(composite))
         assertEquals(listOf(sensor), CompositeResource.apisOf(plain))
-        assertTrue(composite is MultiApiResource)
+
+        assertEquals(listOf(cameraSub, composite.resourceForApi(sensor).get()), CompositeResource.distinctSubresources(composite))
+        assertEquals(listOf(plain), CompositeResource.distinctSubresources(plain))
     }
 
     @Test

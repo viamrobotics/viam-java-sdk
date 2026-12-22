@@ -185,7 +185,7 @@ class ModuleCompositeTest {
         val composite = built.single() as CompositeResource
         assertSame(composite.resourceForApi(Camera.SUBTYPE).get(), server.getResource(Camera::class.java, camera()))
         assertSame(composite.resourceForApi(Sensor.SUBTYPE).get(), server.getResource(Sensor::class.java, sensor()))
-        assertSame(composite, server.getComposite(sensor()).get())
+        assertSame(composite, server.getHandle(sensor()))
     }
 
     @Test
@@ -230,7 +230,7 @@ class ModuleCompositeTest {
         val newCamera = server.getResource(Camera::class.java, camera())
         val newSensor = server.getResource(Sensor::class.java, sensor())
         assertNotSame(old.resourceForApi(Camera.SUBTYPE).get(), newCamera)
-        assertSame(built[1], server.getComposite(camera()).get())
+        assertSame(built[1], server.getHandle(camera()))
         assertSame((built[1] as CompositeResource).resourceForApi(Sensor.SUBTYPE).get(), newSensor)
     }
 
@@ -306,7 +306,7 @@ class ModuleCompositeTest {
         val device = built.single() as CamSensor
         assertSame(device, server.getResource(CameraApi::class.java, camera()))
         assertSame(device, server.getResource(SensorApi::class.java, sensor()))
-        assertTrue(server.getComposite(camera()).isPresent)
+        assertTrue(server.getHandle(camera()) is CompositeResource)
 
         module.removeResource(RemoveResourceRequest.newBuilder().setName("rdk:component:camera/dev").build())
 

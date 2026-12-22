@@ -8,7 +8,6 @@ import com.viam.common.v1.Common.ResourceName;
 import com.viam.robot.v1.Robot;
 import com.viam.sdk.core.resource.CompositeResource;
 import com.viam.sdk.core.resource.Model;
-import com.viam.sdk.core.resource.MultiApiResource;
 import com.viam.sdk.core.resource.Registry;
 import com.viam.sdk.core.resource.Registry.SubtypeModel;
 import com.viam.sdk.core.resource.Resource;
@@ -31,7 +30,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -193,7 +191,7 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
   private static Resource wrapSingleObjectComposite(final ComponentConfig config,
       final Model model, final Resource resource) {
     final List<Subtype> declared = Registry.apisForModel(model);
-    if (declared.isEmpty() || resource instanceof MultiApiResource) {
+    if (declared.isEmpty() || resource instanceof CompositeResource) {
       return resource;
     }
     final Map<Subtype, Resource> byApi = new HashMap<>();
@@ -213,8 +211,7 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
       final Resource resource) {
     final List<Subtype> declared = Registry.apisForModel(model);
     if (declared.isEmpty()) {
-      if (resource instanceof MultiApiResource
-          && ((MultiApiResource) resource).getApis().size() > 1) {
+      if (CompositeResource.apisOf(resource).size() > 1) {
         throw new IllegalStateException(String.format(
             "model %s built a composite but was not declared as one; register it with "
                 + "Registry.registerMultiApi", model));
@@ -222,7 +219,7 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
       return;
     }
 
-    final MultiApiResource composite = (MultiApiResource) resource;
+    final CompositeResource composite = (CompositeResource) resource;
     if (!composite.getApis().equals(declared)) {
       throw new IllegalStateException(String.format(
           "model %s is declared under APIs %s but its constructor built a composite serving %s",
@@ -250,10 +247,8 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
    * resource that is Stoppable is stopped once.
    */
   private static void stopForRemoval(final Resource resource) {
-    final Set<Resource> seen = Collections.newSetFromMap(new IdentityHashMap<>());
-    for (final Subtype api : CompositeResource.apisOf(resource)) {
-      final Resource part = CompositeResource.subresourceForApi(resource, api).orElse(resource);
-      if (seen.add(part) && part instanceof Stoppable) {
+    for (final Resource part : CompositeResource.distinctSubresources(resource)) {
+      if (part instanceof Stoppable) {
         ((Stoppable) part).stop(Optional.empty());
       }
     }
@@ -274,8 +269,7 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
     // object serving every API is reconfigured in place if it can be, like any other resource.
     // Otherwise (separate per-API objects, or not Reconfigurable) every API's resource is rebuilt
     // together.
-    final Resource resource = server.getComposite(name)
-        .orElseGet(() -> server.getResource(Resource.class, name));
+    final Resource resource = server.getHandle(name);
     final Resource target = singleObject(resource);
     if (target instanceof Reconfigurable) {
       ((Reconfigurable) target).reconfigure(config, deps);
@@ -295,21 +289,13 @@ public abstract class BaseModule extends ModuleServiceGrpc.ModuleServiceImplBase
    * Reconfigurable), since reconfiguring each part could reconfigure shared state more than once.
    */
   private static Resource singleObject(final Resource resource) {
-    if (!(resource instanceof MultiApiResource)) {
-      return resource;
-    }
-    final MultiApiResource composite = (MultiApiResource) resource;
-    final Set<Resource> distinct = Collections.newSetFromMap(new IdentityHashMap<>());
-    for (final Subtype api : composite.getApis()) {
-      composite.resourceForApi(api).ifPresent(distinct::add);
-    }
-    return distinct.size() == 1 ? distinct.iterator().next() : resource;
+    final List<Resource> distinct = CompositeResource.distinctSubresources(resource);
+    return distinct.size() == 1 ? distinct.get(0) : resource;
   }
 
   public void removeResource(final RemoveResourceRequest request) {
     final ResourceName name = Utils.resourceNameFromString(request.getName());
-    final Resource resource = server.getComposite(name)
-        .orElseGet(() -> server.getResource(Resource.class, name));
+    final Resource resource = server.getHandle(name);
     try {
       stopForRemoval(resource);
     } finally {

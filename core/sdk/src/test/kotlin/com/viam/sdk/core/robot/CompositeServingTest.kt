@@ -204,7 +204,7 @@ class CompositeServingTest {
 
         val found = manager.getResourceByName("dev")
 
-        assertSame(manager.getComposite(Camera.named("dev")).get(), found)
+        assertSame(manager.getHandle(Camera.named("dev")), found)
         assertSame(device, CompositeResource.asType(found, CameraApi::class.java))
         assertSame(device, CompositeResource.asType(found, SensorApi::class.java))
     }
