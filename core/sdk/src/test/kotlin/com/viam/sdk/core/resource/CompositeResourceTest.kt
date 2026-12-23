@@ -1,5 +1,7 @@
 package com.viam.sdk.core.resource
 
+import com.viam.sdk.core.component.arm.Arm
+import com.viam.sdk.core.component.arm.ArmApi
 import com.viam.sdk.core.component.camera.Camera
 import com.viam.sdk.core.component.camera.CameraApi
 import com.viam.sdk.core.component.movementsensor.MovementSensor
@@ -15,6 +17,9 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import org.mockito.Mockito.CALLS_REAL_METHODS
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.withSettings
 
 class CompositeResourceTest {
     private val camera = component("camera")
@@ -194,6 +199,34 @@ class CompositeResourceTest {
 
         assertEquals(listOf(camera, sensor), CompositeResource.apisOf(found))
         assertEquals("remote:dev", found.name.name)
+    }
+
+    @Test
+    fun namedFromProviderNamesTheCompositeAsItsPartsNameThemselves() {
+        // A module's dependencies are keyed by the name viam-server sent ("dev"), but a remote's
+        // clients name themselves in full ("r:dev").
+        val cameraSub = FakeResource(camera, "r:dev")
+        val sensorSub = FakeResource(sensor, "r:dev")
+        val resources = mapOf(
+            FakeResource.resourceName(camera, "dev") to cameraSub,
+            FakeResource.resourceName(sensor, "dev") to sensorSub
+        )
+
+        val found = CompositeResource.namedFromProvider(resources, "dev")
+
+        assertEquals(listOf(camera, sensor), CompositeResource.apisOf(found))
+        assertSame(sensorSub, CompositeResource.subresourceForApi(found, sensor).get())
+        assertEquals("r:dev", found.name.name)
+    }
+
+    @Test
+    fun asTypeWorksForEveryBuiltInApiByItsInterfaceAndItsClass() {
+        ResourceManager(emptyList())
+        val armSub = mock(Arm::class.java, withSettings().useConstructor("dev").defaultAnswer(CALLS_REAL_METHODS))
+        val composite = CompositeResource.compose(armSub, FakeResource(sensor, "dev"))
+
+        assertSame(armSub, CompositeResource.asType(composite, ArmApi::class.java))
+        assertSame(armSub, CompositeResource.asType(composite, Arm::class.java))
     }
 
     @Test

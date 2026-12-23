@@ -24,6 +24,7 @@ import com.viam.sdk.core.component.arm.*;
 import com.viam.component.servo.v1.ServoServiceGrpc;
 import com.viam.sdk.core.component.audioin.*;
 import com.viam.sdk.core.component.board.Board;
+import com.viam.sdk.core.component.board.BoardApi;
 import com.viam.sdk.core.component.board.BoardRPCClient;
 import com.viam.sdk.core.component.board.BoardRPCService;
 import com.viam.sdk.core.component.camera.Camera;
@@ -32,6 +33,7 @@ import com.viam.sdk.core.component.camera.CameraRPCClient;
 import com.viam.sdk.core.component.camera.CameraRPCService;
 import com.viam.sdk.core.component.encoder.*;
 import com.viam.sdk.core.component.gantry.Gantry;
+import com.viam.sdk.core.component.gantry.GantryApi;
 import com.viam.sdk.core.component.gantry.GantryRPCClient;
 import com.viam.sdk.core.component.gantry.GantryRPCService;
 import com.viam.sdk.core.component.generic.Generic;
@@ -43,6 +45,7 @@ import com.viam.sdk.core.component.gripper.GripperApi;
 import com.viam.sdk.core.component.gripper.GripperRPCClient;
 import com.viam.sdk.core.component.gripper.GripperRPCService;
 import com.viam.sdk.core.component.motor.Motor;
+import com.viam.sdk.core.component.motor.MotorApi;
 import com.viam.sdk.core.component.motor.MotorRPCClient;
 import com.viam.sdk.core.component.motor.MotorRPCService;
 import com.viam.sdk.core.component.movementsensor.MovementSensor;
@@ -89,35 +92,35 @@ public class ResourceManager implements Closeable {
         Registry.registerSubtype(new ResourceRegistration<>(
                 Arm.SUBTYPE,
                 ArmServiceGrpc.SERVICE_NAME,
-                Arm.class,
+                ArmApi.class,
                 ArmRPCService::new,
                 ArmRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 AudioIn.SUBTYPE,
                 AudioInServiceGrpc.SERVICE_NAME,
-                AudioIn.class,
+                AudioInApi.class,
                 AudioInRPCService::new,
                 AudioInRPCClient::new
          ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Base.SUBTYPE,
                 BaseServiceGrpc.SERVICE_NAME,
-                Base.class,
+                BaseApi.class,
                 BaseRPCService::new,
                 BaseRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Board.SUBTYPE,
                 BoardServiceGrpc.SERVICE_NAME,
-                Board.class,
+                BoardApi.class,
                 BoardRPCService::new,
                 BoardRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Button.SUBTYPE,
                 ButtonServiceGrpc.SERVICE_NAME,
-                Button.class,
+                ButtonApi.class,
                 ButtonRPCService::new,
                 ButtonRPCClient::new
         ));
@@ -131,14 +134,14 @@ public class ResourceManager implements Closeable {
         Registry.registerSubtype(new ResourceRegistration<>(
                 Encoder.SUBTYPE,
                 EncoderServiceGrpc.SERVICE_NAME,
-                Encoder.class,
+                EncoderApi.class,
                 EncoderRPCService::new,
                 EncoderRPCClient::new
         ));
         Registry.registerSubtype(new ResourceRegistration<>(
                 Gantry.SUBTYPE,
                 GantryServiceGrpc.SERVICE_NAME,
-                Gantry.class,
+                GantryApi.class,
                 GantryRPCService::new,
                 GantryRPCClient::new
         ));
@@ -159,7 +162,7 @@ public class ResourceManager implements Closeable {
         Registry.registerSubtype(new ResourceRegistration<>(
                 Motor.SUBTYPE,
                 MotorServiceGrpc.SERVICE_NAME,
-                Motor.class,
+                MotorApi.class,
                 MotorRPCService::new,
                 MotorRPCClient::new
         ));
@@ -201,7 +204,7 @@ public class ResourceManager implements Closeable {
         Registry.registerSubtype(new ResourceRegistration<>(
                 Switch.SUBTYPE,
                 SwitchServiceGrpc.SERVICE_NAME,
-                Switch.class,
+                SwitchApi.class,
                 SwitchRPCService::new,
                 SwitchRPCClient::new
         ));

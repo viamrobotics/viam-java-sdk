@@ -69,7 +69,8 @@ public class ResourceRegistration<ResourceT extends Resource> {
 
   /**
    * The class that stands for this API: its interface (e.g. {@code CameraApi}) where there is one,
-   * otherwise its resource class (e.g. {@code Arm}). Empty if the registration did not give one.
+   * otherwise its resource class (e.g. {@code DataManager}). Empty if the registration did not
+   * give one.
    */
   public Optional<Class<?>> getApiClass() {
     return Optional.ofNullable(apiClass);

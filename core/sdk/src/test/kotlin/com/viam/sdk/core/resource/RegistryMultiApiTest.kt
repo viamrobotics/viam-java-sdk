@@ -155,6 +155,14 @@ class RegistryMultiApiTest {
         // The registered class itself.
         assertEquals(Camera.SUBTYPE, Registry.apiForResourceClass(CameraApi::class.java).get())
         assertEquals(Arm.SUBTYPE, Registry.apiForResourceClass(Arm::class.java).get())
+        // Every built-in API with an RPC service is registered by its interface, which is the
+        // class that service is typed by.
+        val manager = ResourceManager(emptyList())
+        for ((api, registration) in Registry.registeredSubtypes()) {
+            val service = registration.createRPCService.orElse(null) ?: continue
+            val apiClass = service.apply(manager).resourceClass
+            assertEquals(api, Registry.apiForResourceClass(apiClass).orElse(null), apiClass.name)
+        }
         // A class that implements exactly one registered class.
         assertEquals(Camera.SUBTYPE, Registry.apiForResourceClass(Camera::class.java).get())
         assertEquals(Sensor.SUBTYPE, Registry.apiForResourceClass(SensorRPCClient::class.java).get())

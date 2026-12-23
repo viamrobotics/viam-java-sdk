@@ -15,6 +15,7 @@ public class Registry {
     com.viam.sdk.core.resource.Registry.registerSubtype(new ResourceRegistration<>(
         MLModel.SUBTYPE,
         MLModelServiceGrpc.SERVICE_NAME,
+        MLModelApi.class,
         MLModelRPCService::new,
         MLModelRPCClient::new
     ));

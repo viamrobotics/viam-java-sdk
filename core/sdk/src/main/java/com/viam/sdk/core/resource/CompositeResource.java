@@ -202,7 +202,9 @@ public final class CompositeResource extends Resource {
     if (byApi.size() == 1) {
       return byApi.values().iterator().next();
     }
-    return new CompositeResource(fullName, byApi);
+    // Name the composite as its parts name themselves. That can differ from the name they are
+    // listed under: a dependency listed as "dev" may be a remote's resource named "remote:dev".
+    return new CompositeResource(byApi.values().iterator().next().getName().getName(), byApi);
   }
 
   private static String shortName(final String name) {
