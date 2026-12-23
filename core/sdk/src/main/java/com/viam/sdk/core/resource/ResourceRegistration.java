@@ -15,6 +15,7 @@ public class ResourceRegistration<ResourceT extends Resource> {
 
   private final Subtype subtype;
   private final String protoServiceName;
+  private final Class<?> apiClass;
   private final Function<ResourceManager, ? extends ResourceRPCService<?>> createRPCService;
   private final BiFunction<String, Channel, ResourceT> createRPCClient;
 
@@ -24,8 +25,24 @@ public class ResourceRegistration<ResourceT extends Resource> {
       final Function<ResourceManager, ? extends ResourceRPCService<?>> createRPCService,
       final BiFunction<String, Channel, ResourceT> createRPCClient
   ) {
+    this(subtype, protoServiceName, null, createRPCService, createRPCClient);
+  }
+
+  /**
+   * @param apiClass The class that stands for this API, e.g. {@code CameraApi.class}. It lets
+   *                 {@link CompositeResource#asType(Resource, Class)} find this API from the class
+   *                 alone. May be null.
+   */
+  public ResourceRegistration(
+      final Subtype subtype,
+      final String protoServiceName,
+      final Class<?> apiClass,
+      final Function<ResourceManager, ? extends ResourceRPCService<?>> createRPCService,
+      final BiFunction<String, Channel, ResourceT> createRPCClient
+  ) {
     this.subtype = subtype;
     this.protoServiceName = protoServiceName;
+    this.apiClass = apiClass;
     this.createRPCService = createRPCService;
     this.createRPCClient = createRPCClient;
   }
@@ -35,10 +52,30 @@ public class ResourceRegistration<ResourceT extends Resource> {
       final String protoServiceName,
       final BiFunction<String, Channel, ResourceT> createRPCClient
   ) {
-    this.subtype = subtype;
-    this.protoServiceName = protoServiceName;
-    this.createRPCService = null;
-    this.createRPCClient = createRPCClient;
+    this(subtype, protoServiceName, null, null, createRPCClient);
+  }
+
+  /**
+   * @param apiClass The class that stands for this API, e.g. {@code DataManager.class}. It lets
+   *                 {@link CompositeResource#asType(Resource, Class)} find this API from the class
+   *                 alone. May be null.
+   */
+  public ResourceRegistration(
+      final Subtype subtype,
+      final String protoServiceName,
+      final Class<?> apiClass,
+      final BiFunction<String, Channel, ResourceT> createRPCClient
+  ) {
+    this(subtype, protoServiceName, apiClass, null, createRPCClient);
+  }
+
+  /**
+   * The class that stands for this API: its interface (e.g. {@code CameraApi}) where there is one,
+   * otherwise its resource class (e.g. {@code DataManager}). Empty if the registration did not
+   * give one.
+   */
+  public Optional<Class<?>> getApiClass() {
+    return Optional.ofNullable(apiClass);
   }
 
   /**

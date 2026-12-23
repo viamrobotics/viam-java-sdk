@@ -24,10 +24,10 @@ import com.viam.robot.v1.Robot.TransformPoseRequest;
 import com.viam.robot.v1.RobotServiceGrpc;
 import com.viam.robot.v1.RobotServiceGrpc.RobotServiceBlockingStub;
 import com.viam.sdk.core.component.Component;
-import com.viam.sdk.core.component.movementsensor.MovementSensor;
-import com.viam.sdk.core.component.sensor.Sensor;
 import com.viam.sdk.core.exception.ResourceSubtypeNotFoundException;
+import com.viam.sdk.core.resource.CompositeResource;
 import com.viam.sdk.core.resource.Registry;
+import com.viam.sdk.core.resource.Resource;
 import com.viam.sdk.core.resource.ResourceManager;
 import com.viam.sdk.core.resource.Subtype;
 import com.viam.sdk.core.rpc.BasicManagedChannel;
@@ -131,11 +131,8 @@ public class RobotClient implements Closeable {
           continue;
         }
 
-        // If the resource is a MovementSensor, DO NOT include Sensor as well (it will get added via MovementSensor)
-        if (name.getSubtype().equals(Sensor.SUBTYPE.getResourceSubtype()) && resourceNames.contains(
-            MovementSensor.named(name.getName()))) {
-          continue;
-        }
+        // A sensor and a movement sensor with the same name are one composite resource serving
+        // both APIs (names are unique machine-wide), so create a client for each.
         try {
           createOrResetClient(name);
         } catch (final Throwable t) {
@@ -192,6 +189,18 @@ public class RobotClient implements Closeable {
   public <ResourceT> ResourceT getResource(Class<ResourceT> resourceClass,
       ResourceName name) {
     return manager.getResource(resourceClass, name);
+  }
+
+  /**
+   * Get a resource by name alone, without naming its API. A name served under one API gives that
+   * resource's client. A name served under several APIs gives one composite over the client of each
+   * API; get one API out of it with {@link CompositeResource#asType(Resource, Class)}.
+   *
+   * @param name The name of the resource, e.g. {@code dev}
+   * @return The resource
+   */
+  public Resource getResourceByName(final String name) {
+    return manager.getResourceByName(name);
   }
 
   public synchronized List<ResourceName> getResourceNames() {
