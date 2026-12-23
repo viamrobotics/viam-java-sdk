@@ -54111,6 +54111,61 @@ public final class AppOuterClass {
      * @return The createdOn.
      */
     com.google.protobuf.Timestamp getCreatedOn();
+
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @return Whether the createdByUserId field is set.
+     */
+    boolean hasCreatedByUserId();
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @return The createdByUserId.
+     */
+    java.lang.String getCreatedByUserId();
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @return The bytes for createdByUserId.
+     */
+    com.google.protobuf.ByteString
+        getCreatedByUserIdBytes();
+
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @return Whether the createdByApiKeyId field is set.
+     */
+    boolean hasCreatedByApiKeyId();
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @return The createdByApiKeyId.
+     */
+    java.lang.String getCreatedByApiKeyId();
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @return The bytes for createdByApiKeyId.
+     */
+    com.google.protobuf.ByteString
+        getCreatedByApiKeyIdBytes();
+
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     * @return Whether the lastUsed field is set.
+     */
+    boolean hasLastUsed();
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     * @return The lastUsed.
+     */
+    com.google.protobuf.Timestamp getLastUsed();
+
+    public viam.app.v1.AppOuterClass.APIKey.CreatedByCase getCreatedByCase();
   }
   /**
    * Protobuf type {@code viam.app.v1.APIKey}
@@ -54126,6 +54181,50 @@ public final class AppOuterClass {
       name_ = "";
     }
     private int bitField0_;
+    private int createdByCase_ = 0;
+    private java.lang.Object createdBy_;
+    public enum CreatedByCase
+        implements com.google.protobuf.AbstractMessageLite.InternalOneOfEnum {
+      CREATED_BY_USER_ID(5),
+      CREATED_BY_API_KEY_ID(6),
+      CREATEDBY_NOT_SET(0);
+      private final int value;
+      private CreatedByCase(int value) {
+        this.value = value;
+      }
+      /**
+       * @deprecated Use {@link #forNumber(int)} instead.
+       */
+      @java.lang.Deprecated
+      public static CreatedByCase valueOf(int value) {
+        return forNumber(value);
+      }
+
+      public static CreatedByCase forNumber(int value) {
+        switch (value) {
+          case 5: return CREATED_BY_USER_ID;
+          case 6: return CREATED_BY_API_KEY_ID;
+          case 0: return CREATEDBY_NOT_SET;
+          default: return null;
+        }
+      }
+      @java.lang.Override public int getNumber() {
+        return this.value;
+      }
+    };
+
+    @java.lang.Override
+    public CreatedByCase
+    getCreatedByCase() {
+      return CreatedByCase.forNumber(
+          createdByCase_);
+    }
+
+    private void clearCreatedBy() {
+      createdByCase_ = 0;
+      createdBy_ = null;
+    }
+
     public static final int ID_FIELD_NUMBER = 1;
     private java.lang.String id_;
     /**
@@ -54318,6 +54417,204 @@ public final class AppOuterClass {
       bitField0_ = (bitField0_ & ~0x00000001);
     }
 
+    public static final int CREATED_BY_USER_ID_FIELD_NUMBER = 5;
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @return Whether the createdByUserId field is set.
+     */
+    @java.lang.Override
+    public boolean hasCreatedByUserId() {
+      return createdByCase_ == 5;
+    }
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @return The createdByUserId.
+     */
+    @java.lang.Override
+    public java.lang.String getCreatedByUserId() {
+      java.lang.String ref = "";
+      if (createdByCase_ == 5) {
+        ref = (java.lang.String) createdBy_;
+      }
+      return ref;
+    }
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @return The bytes for createdByUserId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCreatedByUserIdBytes() {
+      java.lang.String ref = "";
+      if (createdByCase_ == 5) {
+        ref = (java.lang.String) createdBy_;
+      }
+      return com.google.protobuf.ByteString.copyFromUtf8(ref);
+    }
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @param value The createdByUserId to set.
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setCreatedByUserId(
+        java.lang.String value) {
+      value.getClass();  // minimal bytecode null check
+      createdByCase_ = 5;
+      createdBy_ = value;
+    }
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     */
+    private void clearCreatedByUserId() {
+      if (createdByCase_ == 5) {
+        createdByCase_ = 0;
+        createdBy_ = null;
+      }
+    }
+    /**
+     * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+     * @param value The bytes for createdByUserId to set.
+     */
+    private void setCreatedByUserIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      createdBy_ = value.toStringUtf8();
+      createdByCase_ = 5;
+    }
+
+    public static final int CREATED_BY_API_KEY_ID_FIELD_NUMBER = 6;
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @return Whether the createdByApiKeyId field is set.
+     */
+    @java.lang.Override
+    public boolean hasCreatedByApiKeyId() {
+      return createdByCase_ == 6;
+    }
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @return The createdByApiKeyId.
+     */
+    @java.lang.Override
+    public java.lang.String getCreatedByApiKeyId() {
+      java.lang.String ref = "";
+      if (createdByCase_ == 6) {
+        ref = (java.lang.String) createdBy_;
+      }
+      return ref;
+    }
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @return The bytes for createdByApiKeyId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCreatedByApiKeyIdBytes() {
+      java.lang.String ref = "";
+      if (createdByCase_ == 6) {
+        ref = (java.lang.String) createdBy_;
+      }
+      return com.google.protobuf.ByteString.copyFromUtf8(ref);
+    }
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @param value The createdByApiKeyId to set.
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setCreatedByApiKeyId(
+        java.lang.String value) {
+      value.getClass();  // minimal bytecode null check
+      createdByCase_ = 6;
+      createdBy_ = value;
+    }
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     */
+    private void clearCreatedByApiKeyId() {
+      if (createdByCase_ == 6) {
+        createdByCase_ = 0;
+        createdBy_ = null;
+      }
+    }
+    /**
+     * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+     * @param value The bytes for createdByApiKeyId to set.
+     */
+    private void setCreatedByApiKeyIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      createdBy_ = value.toStringUtf8();
+      createdByCase_ = 6;
+    }
+
+    public static final int LAST_USED_FIELD_NUMBER = 7;
+    private com.google.protobuf.Timestamp lastUsed_;
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     */
+    @java.lang.Override
+    public boolean hasLastUsed() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     */
+    @java.lang.Override
+    public com.google.protobuf.Timestamp getLastUsed() {
+      return lastUsed_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : lastUsed_;
+    }
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     */
+    @java.lang.SuppressWarnings("ReturnValueIgnored")
+    private void setLastUsed(com.google.protobuf.Timestamp value) {
+      value.getClass();  // minimal bytecode null check
+      lastUsed_ = value;
+      bitField0_ |= 0x00000002;
+    }
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     */
+    @java.lang.SuppressWarnings({"ReferenceEquality", "ReturnValueIgnored"})
+    private void mergeLastUsed(com.google.protobuf.Timestamp value) {
+      value.getClass();  // minimal bytecode null check
+      if (lastUsed_ != null &&
+          lastUsed_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
+        lastUsed_ =
+          com.google.protobuf.Timestamp.newBuilder(lastUsed_).mergeFrom(value).buildPartial();
+      } else {
+        lastUsed_ = value;
+      }
+      bitField0_ |= 0x00000002;
+    }
+    /**
+     * <pre>
+     * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+     * </pre>
+     *
+     * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+     */
+    private void clearLastUsed() {
+      lastUsed_ = null;
+      bitField0_ = (bitField0_ & ~0x00000002);
+    }
+
     public static viam.app.v1.AppOuterClass.APIKey parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -54412,6 +54709,18 @@ public final class AppOuterClass {
       // Construct using viam.app.v1.AppOuterClass.APIKey.newBuilder()
       private Builder() {
         super(DEFAULT_INSTANCE);
+      }
+
+      @java.lang.Override
+      public CreatedByCase
+          getCreatedByCase() {
+        return instance.getCreatedByCase();
+      }
+
+      public Builder clearCreatedBy() {
+        copyOnWrite();
+        instance.clearCreatedBy();
+        return this;
       }
 
 
@@ -54609,6 +54918,191 @@ public final class AppOuterClass {
         return this;
       }
 
+      /**
+       * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+       * @return Whether the createdByUserId field is set.
+       */
+      @java.lang.Override
+      public boolean hasCreatedByUserId() {
+        return instance.hasCreatedByUserId();
+      }
+      /**
+       * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+       * @return The createdByUserId.
+       */
+      @java.lang.Override
+      public java.lang.String getCreatedByUserId() {
+        return instance.getCreatedByUserId();
+      }
+      /**
+       * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+       * @return The bytes for createdByUserId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getCreatedByUserIdBytes() {
+        return instance.getCreatedByUserIdBytes();
+      }
+      /**
+       * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+       * @param value The createdByUserId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedByUserId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setCreatedByUserId(value);
+        return this;
+      }
+      /**
+       * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCreatedByUserId() {
+        copyOnWrite();
+        instance.clearCreatedByUserId();
+        return this;
+      }
+      /**
+       * <code>string created_by_user_id = 5 [json_name = "createdByUserId"];</code>
+       * @param value The bytes for createdByUserId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedByUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setCreatedByUserIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+       * @return Whether the createdByApiKeyId field is set.
+       */
+      @java.lang.Override
+      public boolean hasCreatedByApiKeyId() {
+        return instance.hasCreatedByApiKeyId();
+      }
+      /**
+       * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+       * @return The createdByApiKeyId.
+       */
+      @java.lang.Override
+      public java.lang.String getCreatedByApiKeyId() {
+        return instance.getCreatedByApiKeyId();
+      }
+      /**
+       * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+       * @return The bytes for createdByApiKeyId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getCreatedByApiKeyIdBytes() {
+        return instance.getCreatedByApiKeyIdBytes();
+      }
+      /**
+       * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+       * @param value The createdByApiKeyId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedByApiKeyId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setCreatedByApiKeyId(value);
+        return this;
+      }
+      /**
+       * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCreatedByApiKeyId() {
+        copyOnWrite();
+        instance.clearCreatedByApiKeyId();
+        return this;
+      }
+      /**
+       * <code>string created_by_api_key_id = 6 [json_name = "createdByApiKeyId"];</code>
+       * @param value The bytes for createdByApiKeyId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedByApiKeyIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setCreatedByApiKeyIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <pre>
+       * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+       * </pre>
+       *
+       * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+       */
+      @java.lang.Override
+      public boolean hasLastUsed() {
+        return instance.hasLastUsed();
+      }
+      /**
+       * <pre>
+       * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+       * </pre>
+       *
+       * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+       */
+      @java.lang.Override
+      public com.google.protobuf.Timestamp getLastUsed() {
+        return instance.getLastUsed();
+      }
+      /**
+       * <pre>
+       * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+       * </pre>
+       *
+       * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+       */
+      public Builder setLastUsed(com.google.protobuf.Timestamp value) {
+        copyOnWrite();
+        instance.setLastUsed(value);
+        return this;
+        }
+      /**
+       * <pre>
+       * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+       * </pre>
+       *
+       * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+       */
+      public Builder setLastUsed(
+          com.google.protobuf.Timestamp.Builder builderForValue) {
+        copyOnWrite();
+        instance.setLastUsed(builderForValue.build());
+        return this;
+      }
+      /**
+       * <pre>
+       * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+       * </pre>
+       *
+       * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+       */
+      public Builder mergeLastUsed(com.google.protobuf.Timestamp value) {
+        copyOnWrite();
+        instance.mergeLastUsed(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded.
+       * </pre>
+       *
+       * <code>optional .google.protobuf.Timestamp last_used = 7 [json_name = "lastUsed"];</code>
+       */
+      public Builder clearLastUsed() {  copyOnWrite();
+        instance.clearLastUsed();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:viam.app.v1.APIKey)
     }
     @java.lang.Override
@@ -54625,15 +55119,19 @@ public final class AppOuterClass {
         }
         case BUILD_MESSAGE_INFO: {
             java.lang.Object[] objects = new java.lang.Object[] {
+              "createdBy_",
+              "createdByCase_",
               "bitField0_",
               "id_",
               "key_",
               "name_",
               "createdOn_",
+              "lastUsed_",
             };
             java.lang.String info =
-                "\u0000\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
-                "\u0003\u0208\u0004\u1009\u0000";
+                "\u0000\u0007\u0001\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "\u0003\u0208\u0004\u1009\u0000\u0005\u023b\u0000\u0006\u023b\u0000\u0007\u1009\u0001" +
+                "";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {
@@ -99205,7 +99703,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @return A list containing the versions.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -99217,7 +99715,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @return The count of versions.
      */
     @java.lang.Deprecated int getVersionsCount();
@@ -99228,7 +99726,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99240,7 +99738,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99358,7 +99856,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @return A list containing the versions.
      */
     @java.lang.Override
@@ -99372,7 +99870,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @return The count of versions.
      */
     @java.lang.Override
@@ -99386,7 +99884,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @param index The index of the element to return.
      * @return The versions at the given index.
      */
@@ -99401,7 +99899,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
      * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-     *     See app/v1/app.proto;l=1574
+     *     See app/v1/app.proto;l=1582
      * @param index The index of the value to return.
      * @return The bytes of the versions at the given index.
      */
@@ -99933,7 +100431,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @return A list containing the versions.
        */
       @java.lang.Override
@@ -99949,7 +100447,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @return The count of versions.
        */
       @java.lang.Override
@@ -99963,7 +100461,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @param index The index of the element to return.
        * @return The versions at the given index.
        */
@@ -99978,7 +100476,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @param index The index of the value to return.
        * @return The bytes of the versions at the given index.
        */
@@ -99994,7 +100492,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @param index The index to set the value at.
        * @param value The versions to set.
        * @return This builder for chaining.
@@ -100012,7 +100510,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @param value The versions to add.
        * @return This builder for chaining.
        */
@@ -100029,7 +100527,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @param values The versions to add.
        * @return This builder for chaining.
        */
@@ -100046,7 +100544,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearVersions() {
@@ -100061,7 +100559,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string versions = 1 [json_name = "versions", deprecated = true];</code>
        * @deprecated viam.app.v1.MLModelMetadata.versions is deprecated.
-       *     See app/v1/app.proto;l=1574
+       *     See app/v1/app.proto;l=1582
        * @param value The bytes of the versions to add.
        * @return This builder for chaining.
        */
