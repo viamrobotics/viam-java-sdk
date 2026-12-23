@@ -26698,7 +26698,8 @@ public final class Robot {
 
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -26707,7 +26708,8 @@ public final class Robot {
     java.lang.String getError();
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -26775,6 +26777,17 @@ public final class Robot {
      * @return The totalBytes.
      */
     long getTotalBytes();
+
+    /**
+     * <pre>
+     * number of consecutive failed first runs for this version. Reset when the package
+     * reaches STATE_READY or its version changes.
+     * </pre>
+     *
+     * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+     * @return The consecutiveFailures.
+     */
+    int getConsecutiveFailures();
   }
   /**
    * Protobuf type {@code viam.robot.v1.PackageStatus}
@@ -27162,7 +27175,8 @@ public final class Robot {
     private java.lang.String error_;
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -27174,7 +27188,8 @@ public final class Robot {
     }
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -27187,7 +27202,8 @@ public final class Robot {
     }
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -27202,7 +27218,8 @@ public final class Robot {
     }
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -27213,7 +27230,8 @@ public final class Robot {
     }
     /**
      * <pre>
-     * human-readable error detail when state == STATE_FAILED
+     * human-readable error detail from the most recent failure. Kept through retries of
+     * the same version, and cleared once the package reaches STATE_READY.
      * </pre>
      *
      * <code>string error = 4 [json_name = "error"];</code>
@@ -27439,6 +27457,47 @@ public final class Robot {
     private void clearTotalBytes() {
 
       totalBytes_ = 0L;
+    }
+
+    public static final int CONSECUTIVE_FAILURES_FIELD_NUMBER = 9;
+    private int consecutiveFailures_;
+    /**
+     * <pre>
+     * number of consecutive failed first runs for this version. Reset when the package
+     * reaches STATE_READY or its version changes.
+     * </pre>
+     *
+     * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+     * @return The consecutiveFailures.
+     */
+    @java.lang.Override
+    public int getConsecutiveFailures() {
+      return consecutiveFailures_;
+    }
+    /**
+     * <pre>
+     * number of consecutive failed first runs for this version. Reset when the package
+     * reaches STATE_READY or its version changes.
+     * </pre>
+     *
+     * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+     * @param value The consecutiveFailures to set.
+     */
+    private void setConsecutiveFailures(int value) {
+      
+      consecutiveFailures_ = value;
+    }
+    /**
+     * <pre>
+     * number of consecutive failed first runs for this version. Reset when the package
+     * reaches STATE_READY or its version changes.
+     * </pre>
+     *
+     * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+     */
+    private void clearConsecutiveFailures() {
+
+      consecutiveFailures_ = 0;
     }
 
     public static com.viam.robot.v1.Robot.PackageStatus parseFrom(
@@ -27743,7 +27802,8 @@ public final class Robot {
 
       /**
        * <pre>
-       * human-readable error detail when state == STATE_FAILED
+       * human-readable error detail from the most recent failure. Kept through retries of
+       * the same version, and cleared once the package reaches STATE_READY.
        * </pre>
        *
        * <code>string error = 4 [json_name = "error"];</code>
@@ -27755,7 +27815,8 @@ public final class Robot {
       }
       /**
        * <pre>
-       * human-readable error detail when state == STATE_FAILED
+       * human-readable error detail from the most recent failure. Kept through retries of
+       * the same version, and cleared once the package reaches STATE_READY.
        * </pre>
        *
        * <code>string error = 4 [json_name = "error"];</code>
@@ -27768,7 +27829,8 @@ public final class Robot {
       }
       /**
        * <pre>
-       * human-readable error detail when state == STATE_FAILED
+       * human-readable error detail from the most recent failure. Kept through retries of
+       * the same version, and cleared once the package reaches STATE_READY.
        * </pre>
        *
        * <code>string error = 4 [json_name = "error"];</code>
@@ -27783,7 +27845,8 @@ public final class Robot {
       }
       /**
        * <pre>
-       * human-readable error detail when state == STATE_FAILED
+       * human-readable error detail from the most recent failure. Kept through retries of
+       * the same version, and cleared once the package reaches STATE_READY.
        * </pre>
        *
        * <code>string error = 4 [json_name = "error"];</code>
@@ -27796,7 +27859,8 @@ public final class Robot {
       }
       /**
        * <pre>
-       * human-readable error detail when state == STATE_FAILED
+       * human-readable error detail from the most recent failure. Kept through retries of
+       * the same version, and cleared once the package reaches STATE_READY.
        * </pre>
        *
        * <code>string error = 4 [json_name = "error"];</code>
@@ -28033,6 +28097,49 @@ public final class Robot {
         return this;
       }
 
+      /**
+       * <pre>
+       * number of consecutive failed first runs for this version. Reset when the package
+       * reaches STATE_READY or its version changes.
+       * </pre>
+       *
+       * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+       * @return The consecutiveFailures.
+       */
+      @java.lang.Override
+      public int getConsecutiveFailures() {
+        return instance.getConsecutiveFailures();
+      }
+      /**
+       * <pre>
+       * number of consecutive failed first runs for this version. Reset when the package
+       * reaches STATE_READY or its version changes.
+       * </pre>
+       *
+       * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+       * @param value The consecutiveFailures to set.
+       * @return This builder for chaining.
+       */
+      public Builder setConsecutiveFailures(int value) {
+        copyOnWrite();
+        instance.setConsecutiveFailures(value);
+        return this;
+      }
+      /**
+       * <pre>
+       * number of consecutive failed first runs for this version. Reset when the package
+       * reaches STATE_READY or its version changes.
+       * </pre>
+       *
+       * <code>uint32 consecutive_failures = 9 [json_name = "consecutiveFailures"];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearConsecutiveFailures() {
+        copyOnWrite();
+        instance.clearConsecutiveFailures();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:viam.robot.v1.PackageStatus)
     }
     @java.lang.Override
@@ -28058,10 +28165,11 @@ public final class Robot {
               "version_",
               "bytesDownloaded_",
               "totalBytes_",
+              "consecutiveFailures_",
             };
             java.lang.String info =
-                "\u0000\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001\u0208\u0002\f\u0003\f\u0004" +
-                "\u0208\u0005\u1009\u0000\u0006\u0208\u0007\u0003\b\u0003";
+                "\u0000\t\u0000\u0001\u0001\t\t\u0000\u0000\u0000\u0001\u0208\u0002\f\u0003\f\u0004" +
+                "\u0208\u0005\u1009\u0000\u0006\u0208\u0007\u0003\b\u0003\t\u000b";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         case GET_DEFAULT_INSTANCE: {
