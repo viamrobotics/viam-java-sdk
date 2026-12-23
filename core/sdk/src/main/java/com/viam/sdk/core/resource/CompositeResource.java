@@ -78,8 +78,8 @@ public final class CompositeResource extends Resource {
    *
    * @param subs The sub-resources, one per API
    * @return The composite
-   * @throws IllegalArgumentException if no subs are given, if two subs serve the same API, or if the
-   *                                  subs do not share one name
+   * @throws IllegalArgumentException if no subs are given, if a sub is null, if two subs serve the
+   *                                  same API, or if the subs do not share one name
    */
   public static CompositeResource compose(final Resource... subs) {
     if (subs == null || subs.length == 0) {

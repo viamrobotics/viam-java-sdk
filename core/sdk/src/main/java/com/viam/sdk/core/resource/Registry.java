@@ -37,6 +37,7 @@ public class Registry {
    * class mapped to the API. {@link #apiForResourceClass(Class)} reads it.
    */
   private static final Map<Class<?>, Subtype> apiByClass = new HashMap<>();
+
   private static final Map<SubtypeModel, ResourceCreatorRegistration> resources = new HashMap<>();
 
   /**

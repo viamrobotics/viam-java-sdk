@@ -56,7 +56,9 @@ public class ResourceRegistration<ResourceT extends Resource> {
   }
 
   /**
-   * @param apiClass The class that stands for this API. See the constructor above. May be null.
+   * @param apiClass The class that stands for this API, e.g. {@code DataManager.class}. It lets
+   *                 {@link CompositeResource#asType(Resource, Class)} find this API from the class
+   *                 alone. May be null.
    */
   public ResourceRegistration(
       final Subtype subtype,

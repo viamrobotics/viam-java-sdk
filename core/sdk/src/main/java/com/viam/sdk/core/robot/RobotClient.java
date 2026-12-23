@@ -196,8 +196,8 @@ public class RobotClient implements Closeable {
    * resource's client. A name served under several APIs gives one composite over the client of each
    * API; get one API out of it with {@link CompositeResource#asType(Resource, Class)}.
    *
-   * @param name the name of the resource, e.g. {@code dev}
-   * @return the resource
+   * @param name The name of the resource, e.g. {@code dev}
+   * @return The resource
    */
   public Resource getResourceByName(final String name) {
     return manager.getResourceByName(name);

@@ -147,6 +147,16 @@ class CompositeResourceTest {
     }
 
     @Test
+    fun asTypeFindsAnArmByItsInterfaceAndItsClass() {
+        ResourceManager(emptyList())
+        val armSub = mock(Arm::class.java, withSettings().useConstructor("dev").defaultAnswer(CALLS_REAL_METHODS))
+        val composite = CompositeResource.compose(armSub, FakeResource(sensor, "dev"))
+
+        assertSame(armSub, CompositeResource.asType(composite, ArmApi::class.java))
+        assertSame(armSub, CompositeResource.asType(composite, Arm::class.java))
+    }
+
+    @Test
     fun asTypeSaysWhyItFails() {
         ResourceManager(emptyList())
         val composite = CompositeResource.compose(FakeResource(camera, "dev"), FakeResource(sensor, "dev"))
@@ -217,16 +227,6 @@ class CompositeResourceTest {
         assertEquals(listOf(camera, sensor), CompositeResource.apisOf(found))
         assertSame(sensorSub, CompositeResource.subresourceForApi(found, sensor).get())
         assertEquals("r:dev", found.name.name)
-    }
-
-    @Test
-    fun asTypeWorksForEveryBuiltInApiByItsInterfaceAndItsClass() {
-        ResourceManager(emptyList())
-        val armSub = mock(Arm::class.java, withSettings().useConstructor("dev").defaultAnswer(CALLS_REAL_METHODS))
-        val composite = CompositeResource.compose(armSub, FakeResource(sensor, "dev"))
-
-        assertSame(armSub, CompositeResource.asType(composite, ArmApi::class.java))
-        assertSame(armSub, CompositeResource.asType(composite, Arm::class.java))
     }
 
     @Test
